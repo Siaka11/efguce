@@ -1,0 +1,9 @@
+{
+  "devAuth": {
+    "banner": "Development authentication — fake accounts, do not use in production.",
+    "panel": {
+      "title": "dev-auth profile — seed accounts",
+      "hintFill": "Click to fill the form (password ≡ username)."
+    }
+  }
+}

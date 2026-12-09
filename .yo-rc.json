@@ -1,0 +1,1200 @@
+{
+  "@guce/generator-guce": {
+    "guceConfig": {
+      "generator": {
+        "project": {
+          "name": "guce-ef",
+          "groupId": "ci.guce.app",
+          "version": "1.0.0",
+          "description": "guce-ef - Application GUCE",
+          "projectType": "application",
+          "basePackage": "ci.guce.app.guceef"
+        }
+      },
+      "database": {
+        "dialect": "postgresql",
+        "host": "localhost",
+        "port": 5432,
+        "dbName": "gucedb",
+        "schema": "public",
+        "user": "efguce",
+        "password": "12345678",
+        "includeTables": [],
+        "excludeTables": [],
+        "typeOverrides": {}
+      },
+      "devDatabase": {
+        "dialect": "postgresql",
+        "host": "localhost",
+        "port": 5432,
+        "dbName": "guce-ef",
+        "schema": "public",
+        "user": "guce-ef",
+        "password": "changeme"
+      },
+      "security": {
+        "authMode": "oidc",
+        "provider": "keycloak",
+        "model": "rbac",
+        "realm": "guce",
+        "clientId": "guce-ef-client",
+        "roles": [
+          "ROLE_ADMIN",
+          "ROLE_USER",
+          "ROLE_OPERATOR"
+        ],
+        "permissions": {},
+        "fieldSecurity": {}
+      },
+      "kafka": {
+        "enabled": false
+      },
+      "cache": {
+        "provider": "none"
+      },
+      "serviceDiscovery": {
+        "type": "no"
+      },
+      "packaging": "jar",
+      "migration": {
+        "enabled": false,
+        "tool": "liquibase"
+      },
+      "entities": {
+        "Exchange": {
+          "tableName": "exchange",
+          "label": "Exchange",
+          "labelPlural": "Exchanges",
+          "primaryKey": "id",
+          "primaryKeyType": "Long",
+          "fields": [
+            {
+              "name": "version",
+              "type": "Long",
+              "columnName": "version",
+              "dbType": "int8"
+            },
+            {
+              "name": "bankApprovalDate",
+              "type": "LocalDateTime",
+              "columnName": "bank_approval_date",
+              "dbType": "timestamp"
+            },
+            {
+              "name": "operType",
+              "type": "String",
+              "columnName": "oper_type",
+              "dbType": "varchar",
+              "constraints": {
+                "maxLength": 50
+              }
+            },
+            {
+              "name": "provenanceDestinationBank",
+              "type": "String",
+              "columnName": "provenance_destination_bank",
+              "dbType": "varchar",
+              "constraints": {
+                "maxLength": 255
+              }
+            },
+            {
+              "name": "operation",
+              "type": "String",
+              "columnName": "operation",
+              "dbType": "varchar",
+              "constraints": {
+                "maxLength": 100
+              }
+            },
+            {
+              "name": "cntryExpNam",
+              "type": "String",
+              "columnName": "cntry_exp_nam",
+              "dbType": "varchar",
+              "constraints": {
+                "maxLength": 150
+              }
+            },
+            {
+              "name": "nationalityName",
+              "type": "String",
+              "columnName": "nationality_name",
+              "dbType": "varchar",
+              "constraints": {
+                "maxLength": 150
+              }
+            },
+            {
+              "name": "countprovdestcode",
+              "type": "String",
+              "columnName": "countprovdestcode",
+              "dbType": "varchar",
+              "constraints": {
+                "maxLength": 10
+              }
+            },
+            {
+              "name": "currencyPayCode",
+              "type": "String",
+              "columnName": "currency_pay_code",
+              "dbType": "varchar",
+              "constraints": {
+                "maxLength": 10
+              }
+            },
+            {
+              "name": "authorizedBy",
+              "type": "String",
+              "columnName": "authorized_by",
+              "dbType": "varchar",
+              "constraints": {
+                "maxLength": 100
+              }
+            },
+            {
+              "name": "tvfId",
+              "type": "Long",
+              "columnName": "tvf_id",
+              "dbType": "int8"
+            },
+            {
+              "name": "requestDate",
+              "type": "LocalDateTime",
+              "columnName": "request_date",
+              "dbType": "timestamp"
+            },
+            {
+              "name": "amountMentionedCurrency",
+              "type": "BigDecimal",
+              "columnName": "amount_mentioned_currency",
+              "dbType": "numeric"
+            },
+            {
+              "name": "treatmentLevel",
+              "type": "String",
+              "columnName": "treatment_level",
+              "dbType": "varchar",
+              "constraints": {
+                "maxLength": 50
+              }
+            },
+            {
+              "name": "regSeq",
+              "type": "String",
+              "columnName": "reg_seq",
+              "dbType": "varchar",
+              "constraints": {
+                "maxLength": 50
+              }
+            },
+            {
+              "name": "sadIncoTerm",
+              "type": "String",
+              "columnName": "sad_inco_term",
+              "dbType": "varchar",
+              "constraints": {
+                "maxLength": 20
+              }
+            },
+            {
+              "name": "finalCurrRate",
+              "type": "BigDecimal",
+              "columnName": "final_curr_rate",
+              "dbType": "numeric"
+            },
+            {
+              "name": "exFeesPaidByExpAbroad",
+              "type": "BigDecimal",
+              "columnName": "ex_fees_paid_by_exp_abroad",
+              "dbType": "numeric"
+            },
+            {
+              "name": "sadTypDec",
+              "type": "String",
+              "columnName": "sad_typ_dec",
+              "dbType": "varchar",
+              "constraints": {
+                "maxLength": 50
+              }
+            },
+            {
+              "name": "registrationNumberBank",
+              "type": "String",
+              "columnName": "registration_number_bank",
+              "dbType": "varchar",
+              "constraints": {
+                "maxLength": 100
+              }
+            },
+            {
+              "name": "accountbenef",
+              "type": "String",
+              "columnName": "accountbenef",
+              "dbType": "varchar",
+              "constraints": {
+                "maxLength": 100
+              }
+            },
+            {
+              "name": "exportationTitleNo",
+              "type": "String",
+              "columnName": "exportation_title_no",
+              "dbType": "varchar",
+              "constraints": {
+                "maxLength": 100
+              }
+            },
+            {
+              "name": "boardDate",
+              "type": "LocalDateTime",
+              "columnName": "board_date",
+              "dbType": "timestamp"
+            },
+            {
+              "name": "requestedBy",
+              "type": "String",
+              "columnName": "requested_by",
+              "dbType": "varchar",
+              "constraints": {
+                "maxLength": 100
+              }
+            },
+            {
+              "name": "convertedCif",
+              "type": "BigDecimal",
+              "columnName": "converted_cif",
+              "dbType": "numeric"
+            },
+            {
+              "name": "balanceAs",
+              "type": "BigDecimal",
+              "columnName": "balance_as",
+              "dbType": "numeric"
+            },
+            {
+              "name": "currencyPayRate",
+              "type": "BigDecimal",
+              "columnName": "currency_pay_rate",
+              "dbType": "numeric"
+            },
+            {
+              "name": "reqYer",
+              "type": "Integer",
+              "columnName": "req_yer",
+              "dbType": "int4"
+            },
+            {
+              "name": "tvfInstanceId",
+              "type": "Long",
+              "columnName": "tvf_instance_id",
+              "dbType": "int8"
+            },
+            {
+              "name": "basedOn",
+              "type": "String",
+              "columnName": "based_on",
+              "dbType": "varchar",
+              "constraints": {
+                "maxLength": 100
+              }
+            },
+            {
+              "name": "tvfDate",
+              "type": "LocalDateTime",
+              "columnName": "tvf_date",
+              "dbType": "timestamp"
+            },
+            {
+              "name": "sadAttDat",
+              "type": "LocalDateTime",
+              "columnName": "sad_att_dat",
+              "dbType": "timestamp"
+            },
+            {
+              "name": "currencyName",
+              "type": "String",
+              "columnName": "currency_name",
+              "dbType": "varchar",
+              "constraints": {
+                "maxLength": 100
+              }
+            },
+            {
+              "name": "exFeesPaidByExpCi",
+              "type": "BigDecimal",
+              "columnName": "ex_fees_paid_by_exp_ci",
+              "dbType": "numeric"
+            },
+            {
+              "name": "approvalDate",
+              "type": "LocalDateTime",
+              "columnName": "approval_date",
+              "dbType": "timestamp"
+            },
+            {
+              "name": "tvfNumber",
+              "type": "String",
+              "columnName": "tvf_number",
+              "dbType": "varchar",
+              "constraints": {
+                "maxLength": 100
+              }
+            },
+            {
+              "name": "geoArea",
+              "type": "String",
+              "columnName": "geo_area",
+              "dbType": "varchar",
+              "constraints": {
+                "maxLength": 50
+              }
+            },
+            {
+              "name": "amountInLetter",
+              "type": "String",
+              "columnName": "amount_in_letter",
+              "dbType": "text"
+            },
+            {
+              "name": "currencyCode",
+              "type": "String",
+              "columnName": "currency_code",
+              "dbType": "varchar",
+              "constraints": {
+                "maxLength": 10
+              }
+            },
+            {
+              "name": "nationality",
+              "type": "String",
+              "columnName": "nationality",
+              "dbType": "varchar",
+              "constraints": {
+                "maxLength": 50
+              }
+            },
+            {
+              "name": "sadInstanceId",
+              "type": "Long",
+              "columnName": "sad_instance_id",
+              "dbType": "int8"
+            },
+            {
+              "name": "cleranceOfficeCode",
+              "type": "String",
+              "columnName": "clerance_office_code",
+              "dbType": "varchar",
+              "constraints": {
+                "maxLength": 50
+              }
+            },
+            {
+              "name": "registrationDateBank",
+              "type": "LocalDateTime",
+              "columnName": "registration_date_bank",
+              "dbType": "timestamp"
+            },
+            {
+              "name": "resident",
+              "type": "Boolean",
+              "columnName": "resident",
+              "dbType": "bool"
+            },
+            {
+              "name": "requestType",
+              "type": "String",
+              "columnName": "request_type",
+              "dbType": "varchar",
+              "constraints": {
+                "maxLength": 50
+              }
+            },
+            {
+              "name": "domiciliationNumber",
+              "type": "String",
+              "columnName": "domiciliation_number",
+              "dbType": "varchar",
+              "constraints": {
+                "maxLength": 100
+              }
+            },
+            {
+              "name": "departmentInCharge",
+              "type": "String",
+              "columnName": "department_in_charge",
+              "dbType": "varchar",
+              "constraints": {
+                "maxLength": 100
+              }
+            },
+            {
+              "name": "geoAreaName",
+              "type": "String",
+              "columnName": "geo_area_name",
+              "dbType": "varchar",
+              "constraints": {
+                "maxLength": 150
+              }
+            },
+            {
+              "name": "expirationDate",
+              "type": "LocalDateTime",
+              "columnName": "expiration_date",
+              "dbType": "timestamp"
+            },
+            {
+              "name": "commentHeader",
+              "type": "String",
+              "columnName": "comment_header",
+              "dbType": "text"
+            },
+            {
+              "name": "sadStatus",
+              "type": "String",
+              "columnName": "sad_status",
+              "dbType": "varchar",
+              "constraints": {
+                "maxLength": 50
+              }
+            },
+            {
+              "name": "lastTransactionDate",
+              "type": "LocalDateTime",
+              "columnName": "last_transaction_date",
+              "dbType": "timestamp"
+            },
+            {
+              "name": "userGroup",
+              "type": "String",
+              "columnName": "user_group",
+              "dbType": "varchar",
+              "constraints": {
+                "maxLength": 100
+              }
+            },
+            {
+              "name": "domiciliationBankName",
+              "type": "String",
+              "columnName": "domiciliation_bank_name",
+              "dbType": "varchar",
+              "constraints": {
+                "maxLength": 255
+              }
+            },
+            {
+              "name": "sadInvAmtFcx",
+              "type": "BigDecimal",
+              "columnName": "sad_inv_amt_fcx",
+              "dbType": "numeric"
+            },
+            {
+              "name": "beneficiaryNameAddress",
+              "type": "String",
+              "columnName": "beneficiary_name_address",
+              "dbType": "text"
+            },
+            {
+              "name": "countprovdestname",
+              "type": "String",
+              "columnName": "countprovdestname",
+              "dbType": "varchar",
+              "constraints": {
+                "maxLength": 150
+              }
+            },
+            {
+              "name": "finalAmountDevise",
+              "type": "BigDecimal",
+              "columnName": "final_amount_devise",
+              "dbType": "numeric"
+            },
+            {
+              "name": "countdestname",
+              "type": "String",
+              "columnName": "countdestname",
+              "dbType": "varchar",
+              "constraints": {
+                "maxLength": 150
+              }
+            },
+            {
+              "name": "userOwner",
+              "type": "String",
+              "columnName": "user_owner",
+              "dbType": "varchar",
+              "constraints": {
+                "maxLength": 100
+              }
+            },
+            {
+              "name": "domiciliationBankCode",
+              "type": "String",
+              "columnName": "domiciliation_bank_code",
+              "dbType": "varchar",
+              "constraints": {
+                "maxLength": 50
+              }
+            },
+            {
+              "name": "domiciliationDate",
+              "type": "LocalDateTime",
+              "columnName": "domiciliation_date",
+              "dbType": "timestamp"
+            },
+            {
+              "name": "importFrom",
+              "type": "String",
+              "columnName": "import_from",
+              "dbType": "varchar",
+              "constraints": {
+                "maxLength": 150
+              }
+            },
+            {
+              "name": "finalCurrCode",
+              "type": "String",
+              "columnName": "final_curr_code",
+              "dbType": "varchar",
+              "constraints": {
+                "maxLength": 10
+              }
+            },
+            {
+              "name": "currencyRate",
+              "type": "BigDecimal",
+              "columnName": "currency_rate",
+              "dbType": "numeric"
+            },
+            {
+              "name": "countdestcode",
+              "type": "String",
+              "columnName": "countdestcode",
+              "dbType": "varchar",
+              "constraints": {
+                "maxLength": 10
+              }
+            },
+            {
+              "name": "numberAtt",
+              "type": "String",
+              "columnName": "number_att",
+              "dbType": "varchar",
+              "constraints": {
+                "maxLength": 100
+              }
+            },
+            {
+              "name": "sadAttCod",
+              "type": "String",
+              "columnName": "sad_att_cod",
+              "dbType": "varchar",
+              "constraints": {
+                "maxLength": 50
+              }
+            },
+            {
+              "name": "finalAmount",
+              "type": "BigDecimal",
+              "columnName": "final_amount",
+              "dbType": "numeric"
+            },
+            {
+              "name": "evaluationReport",
+              "type": "String",
+              "columnName": "evaluation_report",
+              "dbType": "text"
+            },
+            {
+              "name": "bankCode",
+              "type": "String",
+              "columnName": "bank_code",
+              "dbType": "varchar",
+              "constraints": {
+                "maxLength": 50
+              }
+            },
+            {
+              "name": "cntryExpCod",
+              "type": "String",
+              "columnName": "cntry_exp_cod",
+              "dbType": "varchar",
+              "constraints": {
+                "maxLength": 10
+              }
+            },
+            {
+              "name": "sadAttRef",
+              "type": "String",
+              "columnName": "sad_att_ref",
+              "dbType": "varchar",
+              "constraints": {
+                "maxLength": 100
+              }
+            },
+            {
+              "name": "cleranceOfficeName",
+              "type": "String",
+              "columnName": "clerance_office_name",
+              "dbType": "varchar",
+              "constraints": {
+                "maxLength": 150
+              }
+            },
+            {
+              "name": "declarationNumber",
+              "type": "String",
+              "columnName": "declaration_number",
+              "dbType": "varchar",
+              "constraints": {
+                "maxLength": 100
+              }
+            },
+            {
+              "name": "operTypeName",
+              "type": "String",
+              "columnName": "oper_type_name",
+              "dbType": "varchar",
+              "constraints": {
+                "maxLength": 150
+              }
+            },
+            {
+              "name": "comments",
+              "type": "String",
+              "columnName": "comments",
+              "dbType": "text"
+            },
+            {
+              "name": "declarationSerial",
+              "type": "String",
+              "columnName": "declaration_serial",
+              "dbType": "varchar",
+              "constraints": {
+                "maxLength": 50
+              }
+            },
+            {
+              "name": "importerNameAddress",
+              "type": "String",
+              "columnName": "importer_name_address",
+              "dbType": "text"
+            },
+            {
+              "name": "declarationId",
+              "type": "Long",
+              "columnName": "declaration_id",
+              "dbType": "int8"
+            },
+            {
+              "name": "amountNationalCurrency",
+              "type": "BigDecimal",
+              "columnName": "amount_national_currency",
+              "dbType": "numeric"
+            },
+            {
+              "name": "importerCode",
+              "type": "String",
+              "columnName": "importer_code",
+              "dbType": "varchar",
+              "constraints": {
+                "maxLength": 50
+              }
+            },
+            {
+              "name": "benefAddr",
+              "type": "String",
+              "columnName": "benef_addr",
+              "dbType": "text"
+            },
+            {
+              "name": "exporterCode",
+              "type": "String",
+              "columnName": "exporter_code",
+              "dbType": "varchar",
+              "constraints": {
+                "maxLength": 50
+              }
+            },
+            {
+              "name": "currencyPayName",
+              "type": "String",
+              "columnName": "currency_pay_name",
+              "dbType": "varchar",
+              "constraints": {
+                "maxLength": 100
+              }
+            },
+            {
+              "name": "bnkaccnumcreddebited",
+              "type": "String",
+              "columnName": "bnkaccnumcreddebited",
+              "dbType": "varchar",
+              "constraints": {
+                "maxLength": 100
+              }
+            },
+            {
+              "name": "authorizationDate",
+              "type": "LocalDateTime",
+              "columnName": "authorization_date",
+              "dbType": "timestamp"
+            },
+            {
+              "name": "sadTtlAmtCif",
+              "type": "BigDecimal",
+              "columnName": "sad_ttl_amt_cif",
+              "dbType": "numeric"
+            },
+            {
+              "name": "goodsValuesInXof",
+              "type": "BigDecimal",
+              "columnName": "goods_values_in_xof",
+              "dbType": "numeric"
+            },
+            {
+              "name": "numberOfexecutions",
+              "type": "Integer",
+              "columnName": "number_ofexecutions",
+              "dbType": "int4"
+            },
+            {
+              "name": "amountFinalInLetter",
+              "type": "String",
+              "columnName": "amount_final_in_letter",
+              "dbType": "text"
+            },
+            {
+              "name": "requestNo",
+              "type": "String",
+              "columnName": "request_no",
+              "dbType": "varchar",
+              "constraints": {
+                "maxLength": 100
+              }
+            },
+            {
+              "name": "declarantCode",
+              "type": "String",
+              "columnName": "declarant_code",
+              "dbType": "varchar",
+              "constraints": {
+                "maxLength": 50
+              }
+            },
+            {
+              "name": "exporterNameAddress",
+              "type": "String",
+              "columnName": "exporter_name_address",
+              "dbType": "text"
+            },
+            {
+              "name": "benefName",
+              "type": "String",
+              "columnName": "benef_name",
+              "dbType": "varchar",
+              "constraints": {
+                "maxLength": 255
+              }
+            },
+            {
+              "name": "approvedBy",
+              "type": "String",
+              "columnName": "approved_by",
+              "dbType": "varchar",
+              "constraints": {
+                "maxLength": 100
+              }
+            },
+            {
+              "name": "status",
+              "type": "String",
+              "columnName": "status",
+              "dbType": "varchar",
+              "constraints": {
+                "maxLength": 50
+              }
+            },
+            {
+              "name": "declarantNameAddress",
+              "type": "String",
+              "columnName": "declarant_name_address",
+              "dbType": "text"
+            },
+            {
+              "name": "reqSeq",
+              "type": "String",
+              "columnName": "req_seq",
+              "dbType": "varchar",
+              "constraints": {
+                "maxLength": 50
+              }
+            },
+            {
+              "name": "year",
+              "type": "Integer",
+              "columnName": "year",
+              "dbType": "int4"
+            },
+            {
+              "name": "declarationDate",
+              "type": "LocalDateTime",
+              "columnName": "declaration_date",
+              "dbType": "timestamp"
+            },
+            {
+              "name": "bankName",
+              "type": "String",
+              "columnName": "bank_name",
+              "dbType": "varchar",
+              "constraints": {
+                "maxLength": 255
+              }
+            },
+            {
+              "name": "isFinalAmount",
+              "type": "Boolean",
+              "columnName": "is_final_amount",
+              "dbType": "bool"
+            },
+            {
+              "name": "decRmgBalAmt",
+              "type": "BigDecimal",
+              "columnName": "dec_rmg_bal_amt",
+              "dbType": "numeric"
+            },
+            {
+              "name": "decRmgBalAmtNat",
+              "type": "BigDecimal",
+              "columnName": "dec_rmg_bal_amt_nat",
+              "dbType": "numeric"
+            },
+            {
+              "name": "decRmgBalTransAmt",
+              "type": "BigDecimal",
+              "columnName": "dec_rmg_bal_trans_amt",
+              "dbType": "numeric"
+            },
+            {
+              "name": "decRmgBalTransAmtNat",
+              "type": "BigDecimal",
+              "columnName": "dec_rmg_bal_trans_amt_nat",
+              "dbType": "numeric"
+            },
+            {
+              "name": "areaCode",
+              "type": "String",
+              "columnName": "area_code",
+              "dbType": "varchar",
+              "constraints": {
+                "maxLength": 50
+              }
+            },
+            {
+              "name": "countryCode",
+              "type": "String",
+              "columnName": "country_code",
+              "dbType": "varchar",
+              "constraints": {
+                "maxLength": 10
+              }
+            },
+            {
+              "name": "areaName",
+              "type": "String",
+              "columnName": "area_name",
+              "dbType": "varchar",
+              "constraints": {
+                "maxLength": 150
+              }
+            },
+            {
+              "name": "countryName",
+              "type": "String",
+              "columnName": "country_name",
+              "dbType": "varchar",
+              "constraints": {
+                "maxLength": 150
+              }
+            },
+            {
+              "name": "isReleaseOrder",
+              "type": "Boolean",
+              "columnName": "is_release_order",
+              "dbType": "bool"
+            },
+            {
+              "name": "specialImporter",
+              "type": "String",
+              "columnName": "special_importer",
+              "dbType": "varchar",
+              "constraints": {
+                "maxLength": 100
+              }
+            },
+            {
+              "name": "repatDate",
+              "type": "LocalDateTime",
+              "columnName": "repat_date",
+              "dbType": "timestamp"
+            },
+            {
+              "name": "repatDelay",
+              "type": "Integer",
+              "columnName": "repat_delay",
+              "dbType": "int4"
+            },
+            {
+              "name": "newDate",
+              "type": "LocalDateTime",
+              "columnName": "new_date",
+              "dbType": "timestamp"
+            },
+            {
+              "name": "repatDateExpired",
+              "type": "Boolean",
+              "columnName": "repat_date_expired",
+              "dbType": "bool"
+            },
+            {
+              "name": "firstRepatRef",
+              "type": "String",
+              "columnName": "first_repat_ref",
+              "dbType": "varchar",
+              "constraints": {
+                "maxLength": 100
+              }
+            },
+            {
+              "name": "isPrvnceDestntnBankAutoSet",
+              "type": "Boolean",
+              "columnName": "is_prvnce_destntn_bank_auto_set",
+              "dbType": "bool"
+            },
+            {
+              "name": "isPrvnceDestntnCountryAutoSet",
+              "type": "Boolean",
+              "columnName": "is_prvnce_destntn_country_auto_set",
+              "dbType": "bool"
+            },
+            {
+              "name": "accountBenefSubInfoBankCod",
+              "type": "String",
+              "columnName": "account_benef_sub_info_bank_cod",
+              "dbType": "varchar",
+              "constraints": {
+                "maxLength": 50
+              }
+            },
+            {
+              "name": "accountBenefSubInfoBranchCod",
+              "type": "String",
+              "columnName": "account_benef_sub_info_branch_cod",
+              "dbType": "varchar",
+              "constraints": {
+                "maxLength": 50
+              }
+            },
+            {
+              "name": "accountBenefSubInfoNmbrAccnt",
+              "type": "String",
+              "columnName": "account_benef_sub_info_nmbr_accnt",
+              "dbType": "varchar",
+              "constraints": {
+                "maxLength": 50
+              }
+            },
+            {
+              "name": "accountBenefSubInfoRibKey",
+              "type": "String",
+              "columnName": "account_benef_sub_info_rib_key",
+              "dbType": "varchar",
+              "constraints": {
+                "maxLength": 10
+              }
+            },
+            {
+              "name": "impMail",
+              "type": "String",
+              "columnName": "imp_mail",
+              "dbType": "varchar",
+              "constraints": {
+                "maxLength": 150
+              }
+            },
+            {
+              "name": "decMail",
+              "type": "String",
+              "columnName": "dec_mail",
+              "dbType": "varchar",
+              "constraints": {
+                "maxLength": 150
+              }
+            },
+            {
+              "name": "isSentToFtp",
+              "type": "Boolean",
+              "columnName": "is_sent_to_ftp",
+              "dbType": "bool"
+            },
+            {
+              "name": "sentToFtpDate",
+              "type": "LocalDateTime",
+              "columnName": "sent_to_ftp_date",
+              "dbType": "timestamp"
+            },
+            {
+              "name": "numRetries",
+              "type": "Integer",
+              "columnName": "num_retries",
+              "dbType": "int4"
+            },
+            {
+              "name": "reachedMaxTries",
+              "type": "Boolean",
+              "columnName": "reached_max_tries",
+              "dbType": "bool"
+            },
+            {
+              "name": "sentToSydamDate",
+              "type": "LocalDateTime",
+              "columnName": "sent_to_sydam_date",
+              "dbType": "timestamp"
+            },
+            {
+              "name": "gwsMsg",
+              "type": "String",
+              "columnName": "gws_msg",
+              "dbType": "text"
+            },
+            {
+              "name": "state",
+              "type": "String",
+              "columnName": "state",
+              "dbType": "varchar",
+              "constraints": {
+                "maxLength": 50
+              }
+            },
+            {
+              "name": "settlmntMode",
+              "type": "String",
+              "columnName": "settlmnt_mode",
+              "dbType": "varchar",
+              "constraints": {
+                "maxLength": 50
+              }
+            },
+            {
+              "name": "wasLasttrySndTsydmSucss",
+              "type": "Boolean",
+              "columnName": "was_lasttry_snd_tsydm_sucss",
+              "dbType": "bool"
+            },
+            {
+              "name": "lasttrySndTsydmdate",
+              "type": "LocalDateTime",
+              "columnName": "lasttry_snd_tsydmdate",
+              "dbType": "timestamp"
+            },
+            {
+              "name": "stateAftrUpdtsndg",
+              "type": "String",
+              "columnName": "state_aftr_updtsndg",
+              "dbType": "varchar",
+              "constraints": {
+                "maxLength": 50
+              }
+            },
+            {
+              "name": "gwsMsgAftrUpdtsndg",
+              "type": "String",
+              "columnName": "gws_msg_aftr_updtsndg",
+              "dbType": "text"
+            },
+            {
+              "name": "expMail",
+              "type": "String",
+              "columnName": "exp_mail",
+              "dbType": "varchar",
+              "constraints": {
+                "maxLength": 150
+              }
+            },
+            {
+              "name": "execMod",
+              "type": "String",
+              "columnName": "exec_mod",
+              "dbType": "varchar",
+              "constraints": {
+                "maxLength": 50
+              }
+            },
+            {
+              "name": "goodsCategory",
+              "type": "String",
+              "columnName": "goods_category",
+              "dbType": "varchar",
+              "constraints": {
+                "maxLength": 100
+              }
+            },
+            {
+              "name": "ttType",
+              "type": "String",
+              "columnName": "tt_type",
+              "dbType": "varchar",
+              "constraints": {
+                "maxLength": 50
+              }
+            },
+            {
+              "name": "letterOfCredit",
+              "type": "String",
+              "columnName": "letter_of_credit",
+              "dbType": "varchar",
+              "constraints": {
+                "maxLength": 100
+              }
+            }
+          ]
+        }
+      },
+      "observability": {
+        "logging": {
+          "format": "json",
+          "correlationId": true
+        },
+        "metrics": {
+          "enabled": true,
+          "businessMetrics": []
+        },
+        "dashboard": {
+          "enabled": true
+        }
+      },
+      "generation": {
+        "outputDir": "./guce-ef",
+        "artifacts": {
+          "backend": true,
+          "frontend": true,
+          "docker": true,
+          "cicd": true,
+          "docs": true
+        }
+      },
+      "conventions": {
+        "naming": "camelCase",
+        "pagination": {
+          "defaultSize": 10,
+          "maxSize": 100
+        }
+      },
+      "attachments": {
+        "storage": {
+          "driver": "database"
+        }
+      }
+    }
+  }
+}

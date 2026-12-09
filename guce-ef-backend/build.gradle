@@ -1,0 +1,249 @@
+plugins {
+    // Spring Boot 4.0.x — current GA (Spring Framework 7 + Hibernate 7 +
+    // Jakarta EE 11). Requires Java 17+; project targets Java 21 below.
+    // Jackson stays 2.x by default (Jackson 3 is opt-in).
+    id 'org.springframework.boot' version '4.0.6'
+    // NOTE: the legacy `io.spring.dependency-management` plugin is intentionally
+    // NOT applied. It is POM-only and ignores the Gradle Module Metadata that
+    // Spring Framework 7 / Spring Boot 4.0 publish, which makes it silently drop
+    // runtime-scoped modules (notably `spring-web`) from the runtime classpath —
+    // the app then fails to boot with
+    // `NoClassDefFoundError: org/springframework/web/WebApplicationInitializer`.
+    // Dependency management is provided by Gradle's native `platform()` BOM in
+    // the dependencies block below instead.
+    id 'groovy'
+    id 'jacoco'
+}
+
+group = 'ci.guce.app'
+version = '1.0.0'
+
+// ===================================================================
+// Profile management (inspired by JHipster)
+//
+// By default the "dev" profile is active.
+// Use -Pprod to activate the "prod" profile:
+//   ./gradlew bootRun -Pprod
+//   ./gradlew bootJar -Pprod
+// ===================================================================
+ext {
+    springProfiles = project.hasProperty('prod') ? 'prod' : 'dev'
+}
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_21
+    targetCompatibility = JavaVersion.VERSION_21
+}
+
+repositories {
+    mavenCentral()
+    maven { url 'https://jaspersoft.jfrog.io/jaspersoft/third-party-ce-artifacts/' }
+
+    // Nexus interne GUCE — héberge la lib `ci.guce.plugins:guce-header-layout`
+    // (RFC GUCE-009). URL par défaut surchargeable via la propriété Gradle
+    // `nexusUrl` (passée en `-PnexusUrl=...` ou définie dans
+    // `~/.gradle/gradle.properties`). Si le dépôt exige une authentification,
+    // définir `wfRepoUsername` / `wfRepoPassword` dans
+    // `~/.gradle/gradle.properties` (passables aussi via `-PwfRepoUsername=...`).
+    maven {
+        name = 'GuceNexus'
+        url = project.findProperty('nexusUrl')
+            ?: 'https://nexus.guce.gouv.ci/repository/maven-releases/'
+        if (project.hasProperty('wfRepoUsername')) {
+            credentials {
+                username = project.findProperty('wfRepoUsername')
+                password = project.findProperty('wfRepoPassword')
+            }
+        }
+    }
+}
+
+// ===================================================================
+// Groovy version pinning
+//
+// Le BOM Spring Boot 4 recommande `org.apache.groovy:*` en 5.x. Or :
+//   - le générateur GUCE émet du code Groovy 4 (`implementation groovy-all:4.0.24`)
+//   - Spock 2.4 n'a pas de variant Groovy 5 GA
+//   - certaines libs internes (ex : `guce-header-layout`) référencent des
+//     classes runtime présentes en Groovy 4 mais déplacées en Groovy 5
+//     (ex : `org.apache.groovy.runtime.ObjectUtil`)
+//
+// On force donc Groovy à 4.0.24 via `resolutionStrategy.eachDependency`, qui
+// prime sur les contraintes du `platform()` BOM. C'est l'unique mécanisme : la
+// propriété conventionnelle `ext['groovy.version']` n'était lue que par le plugin
+// `io.spring.dependency-management` (retiré, voir le bloc plugins) et n'a aucun
+// effet avec le BOM natif Gradle.
+// ===================================================================
+configurations.all {
+    resolutionStrategy.eachDependency { details ->
+        if (details.requested.group == 'org.apache.groovy') {
+            details.useVersion '4.0.24'
+        }
+    }
+}
+
+
+dependencies {
+    // Dependency management via Gradle's native BOM platform (replaces the
+    // legacy io.spring.dependency-management plugin — see the plugins block).
+    // Applied to every configuration that does NOT extend `implementation`
+    // (annotationProcessor, developmentOnly, and providedRuntime for WAR) so all
+    // version-less Spring dependencies still resolve.
+    def springBootBom = platform('org.springframework.boot:spring-boot-dependencies:4.0.6')
+    implementation springBootBom
+    annotationProcessor springBootBom
+    developmentOnly springBootBom
+
+    // Spring Boot Core
+    implementation 'org.springframework.boot:spring-boot-starter-web'
+    implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+    implementation 'org.springframework.boot:spring-boot-starter-validation'
+    implementation 'org.springframework.boot:spring-boot-starter-actuator'
+    implementation 'org.springframework.boot:spring-boot-starter-cache'
+
+    // Security - Keycloak OIDC
+    implementation 'org.springframework.boot:spring-boot-starter-security'
+    implementation 'org.springframework.boot:spring-boot-starter-oauth2-resource-server'
+
+    // Header inter-applications du portail GUCE — RFC GUCE-009.
+    // Auto-config du loader de catalogue HTTP, du parser `module = url [= hide]`,
+    // et de l'endpoint `GET /api/v1/layout/menus` filtré par rôle JWT.
+    // Conf de l'URL du catalogue via env var `GUCE_LAYOUT_CATALOG_URL`.
+    implementation 'ci.guce.plugins:guce-header-layout:1.0.1'
+
+    // Groovy 4.0.x — last branch supporting Java 21+ and binary-compatible
+    // with Spring Framework 6.2 / Spock 2.4.
+    implementation 'org.apache.groovy:groovy-all:4.0.24'
+
+    // Database Driver (Production)
+    runtimeOnly 'org.postgresql:postgresql'
+
+
+
+
+
+    // Swagger / OpenAPI — 3.x is the line built against Spring Framework 7.
+    implementation 'org.springdoc:springdoc-openapi-starter-webmvc-ui:3.0.0'
+
+    // Jasper Reports
+    implementation 'net.sf.jasperreports:jasperreports:6.20.6'
+
+    // Jackson
+    implementation 'com.fasterxml.jackson.datatype:jackson-datatype-jsr310'
+
+    // Logging — 8.x is the stable line for Logback 1.5 (shipped by SB 3.5).
+    implementation 'net.logstash.logback:logstash-logback-encoder:8.0'
+
+    // Caching
+
+
+    // Dev tools
+    developmentOnly 'org.springframework.boot:spring-boot-devtools'
+
+    // Test dependencies
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+    // Spring Boot 4.0 split the test slices out of spring-boot-test-autoconfigure
+    // into per-technology modules under NEW package roots, and
+    // spring-boot-starter-test no longer carries them transitively. Pull the
+    // specific slices the generated specs use:
+    //   - spring-boot-webmvc-test    → @WebMvcTest + MockMvc (ControllerSpec)
+    //   - spring-boot-data-jpa-test  → @DataJpaTest (RepositorySpec)
+    //   - spring-boot-resttestclient → TestRestTemplate (@SpringBootTest RANDOM_PORT)
+    // (The all-in-one alternative, spring-boot-starter-test-classic, drags in
+    // ~25 test modules — cassandra, neo4j, r2dbc, graphql… — none of which we
+    // use, so we stay modular and lean here.)
+    testImplementation 'org.springframework.boot:spring-boot-webmvc-test'
+    testImplementation 'org.springframework.boot:spring-boot-data-jpa-test'
+    testImplementation 'org.springframework.boot:spring-boot-resttestclient'
+    // TestRestTemplate's autoconfig builds it via RestTemplateBuilder, which SB4
+    // moved into spring-boot-restclient (not pulled transitively by
+    // resttestclient) — add it so @AutoConfigureTestRestTemplate can wire.
+    testImplementation 'org.springframework.boot:spring-boot-restclient'
+    testImplementation 'org.springframework.security:spring-security-test'
+    // SB4 moved the MockMvc Spring Security integration (the auto-applied
+    // springSecurity() builder customizer that bridges @WithMockUser /
+    // @WithAnonymousUser into the @WebMvcTest MockMvc) into this module. Without
+    // it the slice's filter chain never sees the test SecurityContext, so
+    // @WithMockUser requests are rejected with 401.
+    testImplementation 'org.springframework.boot:spring-boot-security-test'
+    // Spock 2.4 final ships against Groovy 4.0 — aligned with the runtime above.
+    testImplementation 'org.spockframework:spock-core:2.4-M5-groovy-4.0'
+    testImplementation 'org.spockframework:spock-spring:2.4-M5-groovy-4.0'
+
+    // H2 for @DataJpaTest / @SpringBootTest. Always on the test classpath even
+    // when the dev profile uses Postgres/Oracle so repository/integration
+    // tests stay hermetic and don't require a running DB.
+    testRuntimeOnly 'com.h2database:h2'
+}
+
+// Groovy compilation
+tasks.withType(GroovyCompile).configureEach {
+    groovyOptions.optimizationOptions.indy = true
+    // Emit parameter names so Spring MVC can resolve @RequestParam / @PathVariable
+    // arguments by reflection when an explicit name is not given.
+    groovyOptions.parameters = true
+}
+
+// ===================================================================
+// Spring profile activation (JHipster pattern)
+// - bootRun passes --spring.profiles.active to the JVM
+// - processResources replaces @spring.profiles.active@ in YAML files
+// ===================================================================
+bootRun {
+    args = ["--spring.profiles.active=${springProfiles}"]
+}
+
+processResources {
+    inputs.property('version', version)
+    inputs.property('springProfiles', springProfiles)
+    filesMatching('**/application.yml') {
+        filter {
+            it.replace('@project.version@', version)
+        }
+        filter {
+            it.replace('@spring.profiles.active@', springProfiles)
+        }
+    }
+}
+
+// Test configuration
+tasks.named('test') {
+    useJUnitPlatform()
+    finalizedBy jacocoTestReport
+}
+
+jacocoTestReport {
+    dependsOn test
+    reports {
+        xml.required = true
+        html.required = true
+    }
+}
+
+// Quality Gate: minimum 80% coverage
+jacocoTestCoverageVerification {
+    violationRules {
+        rule {
+            limit {
+                minimum = 0.80
+            }
+        }
+    }
+}
+
+// Spring Boot JAR configuration
+bootJar {
+    archiveFileName = "guce-ef-backend-${version}.jar"
+}
+
+// SonarQube integration
+if (project.hasProperty('sonar')) {
+    apply plugin: 'org.sonarqube'
+    sonar {
+        properties {
+            property 'sonar.projectKey', 'ci.guce.app:guce-ef'
+            property 'sonar.projectName', 'guce-ef'
+            property 'sonar.coverage.jacoco.xmlReportPaths', 'build/reports/jacoco/test/jacocoTestReport.xml'
+        }
+    }
+}

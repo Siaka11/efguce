@@ -1,0 +1,60 @@
+{
+  "monitoring": {
+    "title": "Métriques applicatives",
+    "refresh": "Rafraîchir",
+    "lastFetched": "Mis à jour à",
+    "forbidden": "Accès réservé aux administrateurs.",
+    "error": "Impossible de récupérer les métriques.",
+    "empty": "Aucune donnée",
+    "navLabel": "Monitoring",
+    "jvm": {
+      "title": "JVM",
+      "memory": "Mémoire",
+      "committed": "Réservé"
+    },
+    "threads": {
+      "title": "Threads",
+      "total": "Total",
+      "runnable": "Runnable",
+      "timedWaiting": "Timed Waiting",
+      "waiting": "Waiting",
+      "blocked": "Blocked"
+    },
+    "system": {
+      "title": "Système",
+      "uptime": "Uptime",
+      "startTime": "Démarrage",
+      "processCpu": "CPU process",
+      "systemCpu": "CPU système",
+      "cpuCount": "CPUs",
+      "load1m": "Charge 1m",
+      "filesMax": "Fichiers max",
+      "filesOpen": "Fichiers ouverts"
+    },
+    "gc": {
+      "title": "Garbage Collection",
+      "liveSize": "Live data size",
+      "promoted": "Promu / Alloué",
+      "classes": "Classes",
+      "count": "Count",
+      "mean": "Mean"
+    },
+    "http": {
+      "title": "Requêtes HTTP (millisecondes)",
+      "total": "Total des requêtes",
+      "code": "Code",
+      "count": "Count",
+      "mean": "Mean",
+      "max": "Max"
+    },
+    "cache": {
+      "title": "Caches",
+      "name": "Nom",
+      "hits": "Hits",
+      "misses": "Misses",
+      "gets": "Gets",
+      "hitPct": "% Hits",
+      "missPct": "% Misses"
+    }
+  }
+}

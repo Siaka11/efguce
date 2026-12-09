@@ -1,0 +1,3923 @@
+databaseChangeLog:
+  # ──────────────────────────────────────────────────
+  # Added entity: Exchange
+  # Table: exchange
+  # ──────────────────────────────────────────────────
+  - changeSet:
+      id: "Exchange-initial-table-20261204105231"
+      author: guce
+      validCheckSum:
+        - ANY
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - tableExists:
+                tableName: exchange
+      changes:
+        - createTable:
+            tableName: exchange
+            columns:
+              # Primary Key
+              - column:
+                  name: id
+                  type: bigint
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              # version
+              - column:
+                  name: version
+                  type: bigint
+                  constraints:
+                    nullable: true
+              # bankApprovalDate
+              - column:
+                  name: bank_approval_date
+                  type: ${datetimeType}
+                  constraints:
+                    nullable: true
+              # operType
+              - column:
+                  name: oper_type
+                  type: varchar(255)
+                  constraints:
+                    nullable: true
+              # provenanceDestinationBank
+              - column:
+                  name: provenance_destination_bank
+                  type: varchar(255)
+                  constraints:
+                    nullable: true
+              # operation
+              - column:
+                  name: operation
+                  type: varchar(255)
+                  constraints:
+                    nullable: true
+              # cntryExpNam
+              - column:
+                  name: cntry_exp_nam
+                  type: varchar(255)
+                  constraints:
+                    nullable: true
+              # nationalityName
+              - column:
+                  name: nationality_name
+                  type: varchar(255)
+                  constraints:
+                    nullable: true
+              # countprovdestcode
+              - column:
+                  name: countprovdestcode
+                  type: varchar(255)
+                  constraints:
+                    nullable: true
+              # currencyPayCode
+              - column:
+                  name: currency_pay_code
+                  type: varchar(255)
+                  constraints:
+                    nullable: true
+              # authorizedBy
+              - column:
+                  name: authorized_by
+                  type: varchar(255)
+                  constraints:
+                    nullable: true
+              # tvfId
+              - column:
+                  name: tvf_id
+                  type: bigint
+                  constraints:
+                    nullable: true
+              # requestDate
+              - column:
+                  name: request_date
+                  type: ${datetimeType}
+                  constraints:
+                    nullable: true
+              # amountMentionedCurrency
+              - column:
+                  name: amount_mentioned_currency
+                  type: decimal(21,2)
+                  constraints:
+                    nullable: true
+              # treatmentLevel
+              - column:
+                  name: treatment_level
+                  type: varchar(255)
+                  constraints:
+                    nullable: true
+              # regSeq
+              - column:
+                  name: reg_seq
+                  type: varchar(255)
+                  constraints:
+                    nullable: true
+              # sadIncoTerm
+              - column:
+                  name: sad_inco_term
+                  type: varchar(255)
+                  constraints:
+                    nullable: true
+              # finalCurrRate
+              - column:
+                  name: final_curr_rate
+                  type: decimal(21,2)
+                  constraints:
+                    nullable: true
+              # exFeesPaidByExpAbroad
+              - column:
+                  name: ex_fees_paid_by_exp_abroad
+                  type: decimal(21,2)
+                  constraints:
+                    nullable: true
+              # sadTypDec
+              - column:
+                  name: sad_typ_dec
+                  type: varchar(255)
+                  constraints:
+                    nullable: true
+              # registrationNumberBank
+              - column:
+                  name: registration_number_bank
+                  type: varchar(255)
+                  constraints:
+                    nullable: true
+              # accountbenef
+              - column:
+                  name: accountbenef
+                  type: varchar(255)
+                  constraints:
+                    nullable: true
+              # exportationTitleNo
+              - column:
+                  name: exportation_title_no
+                  type: varchar(255)
+                  constraints:
+                    nullable: true
+              # boardDate
+              - column:
+                  name: board_date
+                  type: ${datetimeType}
+                  constraints:
+                    nullable: true
+              # requestedBy
+              - column:
+                  name: requested_by
+                  type: varchar(255)
+                  constraints:
+                    nullable: true
+              # convertedCif
+              - column:
+                  name: converted_cif
+                  type: decimal(21,2)
+                  constraints:
+                    nullable: true
+              # balanceAs
+              - column:
+                  name: balance_as
+                  type: decimal(21,2)
+                  constraints:
+                    nullable: true
+              # currencyPayRate
+              - column:
+                  name: currency_pay_rate
+                  type: decimal(21,2)
+                  constraints:
+                    nullable: true
+              # reqYer
+              - column:
+                  name: req_yer
+                  type: integer
+                  constraints:
+                    nullable: true
+              # tvfInstanceId
+              - column:
+                  name: tvf_instance_id
+                  type: bigint
+                  constraints:
+                    nullable: true
+              # basedOn
+              - column:
+                  name: based_on
+                  type: varchar(255)
+                  constraints:
+                    nullable: true
+              # tvfDate
+              - column:
+                  name: tvf_date
+                  type: ${datetimeType}
+                  constraints:
+                    nullable: true
+              # sadAttDat
+              - column:
+                  name: sad_att_dat
+                  type: ${datetimeType}
+                  constraints:
+                    nullable: true
+              # currencyName
+              - column:
+                  name: currency_name
+                  type: varchar(255)
+                  constraints:
+                    nullable: true
+              # exFeesPaidByExpCi
+              - column:
+                  name: ex_fees_paid_by_exp_ci
+                  type: decimal(21,2)
+                  constraints:
+                    nullable: true
+              # approvalDate
+              - column:
+                  name: approval_date
+                  type: ${datetimeType}
+                  constraints:
+                    nullable: true
+              # tvfNumber
+              - column:
+                  name: tvf_number
+                  type: varchar(255)
+                  constraints:
+                    nullable: true
+              # geoArea
+              - column:
+                  name: geo_area
+                  type: varchar(255)
+                  constraints:
+                    nullable: true
+              # amountInLetter
+              - column:
+                  name: amount_in_letter
+                  type: varchar(255)
+                  constraints:
+                    nullable: true
+              # currencyCode
+              - column:
+                  name: currency_code
+                  type: varchar(255)
+                  constraints:
+                    nullable: true
+              # nationality
+              - column:
+                  name: nationality
+                  type: varchar(255)
+                  constraints:
+                    nullable: true
+              # sadInstanceId
+              - column:
+                  name: sad_instance_id
+                  type: bigint
+                  constraints:
+                    nullable: true
+              # cleranceOfficeCode
+              - column:
+                  name: clerance_office_code
+                  type: varchar(255)
+                  constraints:
+                    nullable: true
+              # registrationDateBank
+              - column:
+                  name: registration_date_bank
+                  type: ${datetimeType}
+                  constraints:
+                    nullable: true
+              # resident
+              - column:
+                  name: resident
+                  type: boolean
+                  constraints:
+                    nullable: true
+              # requestType
+              - column:
+                  name: request_type
+                  type: varchar(255)
+                  constraints:
+                    nullable: true
+              # domiciliationNumber
+              - column:
+                  name: domiciliation_number
+                  type: varchar(255)
+                  constraints:
+                    nullable: true
+              # departmentInCharge
+              - column:
+                  name: department_in_charge
+                  type: varchar(255)
+                  constraints:
+                    nullable: true
+              # geoAreaName
+              - column:
+                  name: geo_area_name
+                  type: varchar(255)
+                  constraints:
+                    nullable: true
+              # expirationDate
+              - column:
+                  name: expiration_date
+                  type: ${datetimeType}
+                  constraints:
+                    nullable: true
+              # commentHeader
+              - column:
+                  name: comment_header
+                  type: varchar(255)
+                  constraints:
+                    nullable: true
+              # sadStatus
+              - column:
+                  name: sad_status
+                  type: varchar(255)
+                  constraints:
+                    nullable: true
+              # lastTransactionDate
+              - column:
+                  name: last_transaction_date
+                  type: ${datetimeType}
+                  constraints:
+                    nullable: true
+              # userGroup
+              - column:
+                  name: user_group
+                  type: varchar(255)
+                  constraints:
+                    nullable: true
+              # domiciliationBankName
+              - column:
+                  name: domiciliation_bank_name
+                  type: varchar(255)
+                  constraints:
+                    nullable: true
+              # sadInvAmtFcx
+              - column:
+                  name: sad_inv_amt_fcx
+                  type: decimal(21,2)
+                  constraints:
+                    nullable: true
+              # beneficiaryNameAddress
+              - column:
+                  name: beneficiary_name_address
+                  type: varchar(255)
+                  constraints:
+                    nullable: true
+              # countprovdestname
+              - column:
+                  name: countprovdestname
+                  type: varchar(255)
+                  constraints:
+                    nullable: true
+              # finalAmountDevise
+              - column:
+                  name: final_amount_devise
+                  type: decimal(21,2)
+                  constraints:
+                    nullable: true
+              # countdestname
+              - column:
+                  name: countdestname
+                  type: varchar(255)
+                  constraints:
+                    nullable: true
+              # userOwner
+              - column:
+                  name: user_owner
+                  type: varchar(255)
+                  constraints:
+                    nullable: true
+              # domiciliationBankCode
+              - column:
+                  name: domiciliation_bank_code
+                  type: varchar(255)
+                  constraints:
+                    nullable: true
+              # domiciliationDate
+              - column:
+                  name: domiciliation_date
+                  type: ${datetimeType}
+                  constraints:
+                    nullable: true
+              # importFrom
+              - column:
+                  name: import_from
+                  type: varchar(255)
+                  constraints:
+                    nullable: true
+              # finalCurrCode
+              - column:
+                  name: final_curr_code
+                  type: varchar(255)
+                  constraints:
+                    nullable: true
+              # currencyRate
+              - column:
+                  name: currency_rate
+                  type: decimal(21,2)
+                  constraints:
+                    nullable: true
+              # countdestcode
+              - column:
+                  name: countdestcode
+                  type: varchar(255)
+                  constraints:
+                    nullable: true
+              # numberAtt
+              - column:
+                  name: number_att
+                  type: varchar(255)
+                  constraints:
+                    nullable: true
+              # sadAttCod
+              - column:
+                  name: sad_att_cod
+                  type: varchar(255)
+                  constraints:
+                    nullable: true
+              # finalAmount
+              - column:
+                  name: final_amount
+                  type: decimal(21,2)
+                  constraints:
+                    nullable: true
+              # evaluationReport
+              - column:
+                  name: evaluation_report
+                  type: varchar(255)
+                  constraints:
+                    nullable: true
+              # bankCode
+              - column:
+                  name: bank_code
+                  type: varchar(255)
+                  constraints:
+                    nullable: true
+              # cntryExpCod
+              - column:
+                  name: cntry_exp_cod
+                  type: varchar(255)
+                  constraints:
+                    nullable: true
+              # sadAttRef
+              - column:
+                  name: sad_att_ref
+                  type: varchar(255)
+                  constraints:
+                    nullable: true
+              # cleranceOfficeName
+              - column:
+                  name: clerance_office_name
+                  type: varchar(255)
+                  constraints:
+                    nullable: true
+              # declarationNumber
+              - column:
+                  name: declaration_number
+                  type: varchar(255)
+                  constraints:
+                    nullable: true
+              # operTypeName
+              - column:
+                  name: oper_type_name
+                  type: varchar(255)
+                  constraints:
+                    nullable: true
+              # comments
+              - column:
+                  name: comments
+                  type: varchar(255)
+                  constraints:
+                    nullable: true
+              # declarationSerial
+              - column:
+                  name: declaration_serial
+                  type: varchar(255)
+                  constraints:
+                    nullable: true
+              # importerNameAddress
+              - column:
+                  name: importer_name_address
+                  type: varchar(255)
+                  constraints:
+                    nullable: true
+              # declarationId
+              - column:
+                  name: declaration_id
+                  type: bigint
+                  constraints:
+                    nullable: true
+              # amountNationalCurrency
+              - column:
+                  name: amount_national_currency
+                  type: decimal(21,2)
+                  constraints:
+                    nullable: true
+              # importerCode
+              - column:
+                  name: importer_code
+                  type: varchar(255)
+                  constraints:
+                    nullable: true
+              # benefAddr
+              - column:
+                  name: benef_addr
+                  type: varchar(255)
+                  constraints:
+                    nullable: true
+              # exporterCode
+              - column:
+                  name: exporter_code
+                  type: varchar(255)
+                  constraints:
+                    nullable: true
+              # currencyPayName
+              - column:
+                  name: currency_pay_name
+                  type: varchar(255)
+                  constraints:
+                    nullable: true
+              # bnkaccnumcreddebited
+              - column:
+                  name: bnkaccnumcreddebited
+                  type: varchar(255)
+                  constraints:
+                    nullable: true
+              # authorizationDate
+              - column:
+                  name: authorization_date
+                  type: ${datetimeType}
+                  constraints:
+                    nullable: true
+              # sadTtlAmtCif
+              - column:
+                  name: sad_ttl_amt_cif
+                  type: decimal(21,2)
+                  constraints:
+                    nullable: true
+              # goodsValuesInXof
+              - column:
+                  name: goods_values_in_xof
+                  type: decimal(21,2)
+                  constraints:
+                    nullable: true
+              # numberOfexecutions
+              - column:
+                  name: number_ofexecutions
+                  type: integer
+                  constraints:
+                    nullable: true
+              # amountFinalInLetter
+              - column:
+                  name: amount_final_in_letter
+                  type: varchar(255)
+                  constraints:
+                    nullable: true
+              # requestNo
+              - column:
+                  name: request_no
+                  type: varchar(255)
+                  constraints:
+                    nullable: true
+              # declarantCode
+              - column:
+                  name: declarant_code
+                  type: varchar(255)
+                  constraints:
+                    nullable: true
+              # exporterNameAddress
+              - column:
+                  name: exporter_name_address
+                  type: varchar(255)
+                  constraints:
+                    nullable: true
+              # benefName
+              - column:
+                  name: benef_name
+                  type: varchar(255)
+                  constraints:
+                    nullable: true
+              # approvedBy
+              - column:
+                  name: approved_by
+                  type: varchar(255)
+                  constraints:
+                    nullable: true
+              # status
+              - column:
+                  name: status
+                  type: varchar(255)
+                  constraints:
+                    nullable: true
+              # declarantNameAddress
+              - column:
+                  name: declarant_name_address
+                  type: varchar(255)
+                  constraints:
+                    nullable: true
+              # reqSeq
+              - column:
+                  name: req_seq
+                  type: varchar(255)
+                  constraints:
+                    nullable: true
+              # year
+              - column:
+                  name: year
+                  type: integer
+                  constraints:
+                    nullable: true
+              # declarationDate
+              - column:
+                  name: declaration_date
+                  type: ${datetimeType}
+                  constraints:
+                    nullable: true
+              # bankName
+              - column:
+                  name: bank_name
+                  type: varchar(255)
+                  constraints:
+                    nullable: true
+              # isFinalAmount
+              - column:
+                  name: is_final_amount
+                  type: boolean
+                  constraints:
+                    nullable: true
+              # decRmgBalAmt
+              - column:
+                  name: dec_rmg_bal_amt
+                  type: decimal(21,2)
+                  constraints:
+                    nullable: true
+              # decRmgBalAmtNat
+              - column:
+                  name: dec_rmg_bal_amt_nat
+                  type: decimal(21,2)
+                  constraints:
+                    nullable: true
+              # decRmgBalTransAmt
+              - column:
+                  name: dec_rmg_bal_trans_amt
+                  type: decimal(21,2)
+                  constraints:
+                    nullable: true
+              # decRmgBalTransAmtNat
+              - column:
+                  name: dec_rmg_bal_trans_amt_nat
+                  type: decimal(21,2)
+                  constraints:
+                    nullable: true
+              # areaCode
+              - column:
+                  name: area_code
+                  type: varchar(255)
+                  constraints:
+                    nullable: true
+              # countryCode
+              - column:
+                  name: country_code
+                  type: varchar(255)
+                  constraints:
+                    nullable: true
+              # areaName
+              - column:
+                  name: area_name
+                  type: varchar(255)
+                  constraints:
+                    nullable: true
+              # countryName
+              - column:
+                  name: country_name
+                  type: varchar(255)
+                  constraints:
+                    nullable: true
+              # isReleaseOrder
+              - column:
+                  name: is_release_order
+                  type: boolean
+                  constraints:
+                    nullable: true
+              # specialImporter
+              - column:
+                  name: special_importer
+                  type: varchar(255)
+                  constraints:
+                    nullable: true
+              # repatDate
+              - column:
+                  name: repat_date
+                  type: ${datetimeType}
+                  constraints:
+                    nullable: true
+              # repatDelay
+              - column:
+                  name: repat_delay
+                  type: integer
+                  constraints:
+                    nullable: true
+              # newDate
+              - column:
+                  name: new_date
+                  type: ${datetimeType}
+                  constraints:
+                    nullable: true
+              # repatDateExpired
+              - column:
+                  name: repat_date_expired
+                  type: boolean
+                  constraints:
+                    nullable: true
+              # firstRepatRef
+              - column:
+                  name: first_repat_ref
+                  type: varchar(255)
+                  constraints:
+                    nullable: true
+              # isPrvnceDestntnBankAutoSet
+              - column:
+                  name: is_prvnce_destntn_bank_auto_set
+                  type: boolean
+                  constraints:
+                    nullable: true
+              # isPrvnceDestntnCountryAutoSet
+              - column:
+                  name: is_prvnce_destntn_country_auto_set
+                  type: boolean
+                  constraints:
+                    nullable: true
+              # accountBenefSubInfoBankCod
+              - column:
+                  name: account_benef_sub_info_bank_cod
+                  type: varchar(255)
+                  constraints:
+                    nullable: true
+              # accountBenefSubInfoBranchCod
+              - column:
+                  name: account_benef_sub_info_branch_cod
+                  type: varchar(255)
+                  constraints:
+                    nullable: true
+              # accountBenefSubInfoNmbrAccnt
+              - column:
+                  name: account_benef_sub_info_nmbr_accnt
+                  type: varchar(255)
+                  constraints:
+                    nullable: true
+              # accountBenefSubInfoRibKey
+              - column:
+                  name: account_benef_sub_info_rib_key
+                  type: varchar(255)
+                  constraints:
+                    nullable: true
+              # impMail
+              - column:
+                  name: imp_mail
+                  type: varchar(255)
+                  constraints:
+                    nullable: true
+              # decMail
+              - column:
+                  name: dec_mail
+                  type: varchar(255)
+                  constraints:
+                    nullable: true
+              # isSentToFtp
+              - column:
+                  name: is_sent_to_ftp
+                  type: boolean
+                  constraints:
+                    nullable: true
+              # sentToFtpDate
+              - column:
+                  name: sent_to_ftp_date
+                  type: ${datetimeType}
+                  constraints:
+                    nullable: true
+              # numRetries
+              - column:
+                  name: num_retries
+                  type: integer
+                  constraints:
+                    nullable: true
+              # reachedMaxTries
+              - column:
+                  name: reached_max_tries
+                  type: boolean
+                  constraints:
+                    nullable: true
+              # sentToSydamDate
+              - column:
+                  name: sent_to_sydam_date
+                  type: ${datetimeType}
+                  constraints:
+                    nullable: true
+              # gwsMsg
+              - column:
+                  name: gws_msg
+                  type: varchar(255)
+                  constraints:
+                    nullable: true
+              # state
+              - column:
+                  name: state
+                  type: varchar(255)
+                  constraints:
+                    nullable: true
+              # settlmntMode
+              - column:
+                  name: settlmnt_mode
+                  type: varchar(255)
+                  constraints:
+                    nullable: true
+              # wasLasttrySndTsydmSucss
+              - column:
+                  name: was_lasttry_snd_tsydm_sucss
+                  type: boolean
+                  constraints:
+                    nullable: true
+              # lasttrySndTsydmdate
+              - column:
+                  name: lasttry_snd_tsydmdate
+                  type: ${datetimeType}
+                  constraints:
+                    nullable: true
+              # stateAftrUpdtsndg
+              - column:
+                  name: state_aftr_updtsndg
+                  type: varchar(255)
+                  constraints:
+                    nullable: true
+              # gwsMsgAftrUpdtsndg
+              - column:
+                  name: gws_msg_aftr_updtsndg
+                  type: varchar(255)
+                  constraints:
+                    nullable: true
+              # expMail
+              - column:
+                  name: exp_mail
+                  type: varchar(255)
+                  constraints:
+                    nullable: true
+              # execMod
+              - column:
+                  name: exec_mod
+                  type: varchar(255)
+                  constraints:
+                    nullable: true
+              # goodsCategory
+              - column:
+                  name: goods_category
+                  type: varchar(255)
+                  constraints:
+                    nullable: true
+              # ttType
+              - column:
+                  name: tt_type
+                  type: varchar(255)
+                  constraints:
+                    nullable: true
+              # letterOfCredit
+              - column:
+                  name: letter_of_credit
+                  type: varchar(255)
+                  constraints:
+                    nullable: true
+              # Audit fields
+              - column:
+                  name: CREATED_BY
+                  type: varchar(100)
+                  constraints:
+                    nullable: true
+              - column:
+                  name: CREATED_DATE
+                  type: ${datetimeType}
+                  defaultValueComputed: ${now}
+                  constraints:
+                    nullable: true
+              - column:
+                  name: LAST_MODIFIED_BY
+                  type: varchar(100)
+                  constraints:
+                    nullable: true
+              - column:
+                  name: LAST_MODIFIED_DATE
+                  type: ${datetimeType}
+                  constraints:
+                    nullable: true
+              - column:
+                  name: VERSION
+                  type: bigint
+                  defaultValueNumeric: 0
+                  constraints:
+                    nullable: true
+      rollback:
+        - dropTable:
+            tableName: exchange
+
+  # ──────────────────────────────────────────────────
+  # Indexes
+  # ──────────────────────────────────────────────────
+  - changeSet:
+      id: "Exchange-initial-index-idx_exchange_version-20261204105231"
+      author: guce
+      validCheckSum:
+        - ANY
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - indexExists:
+                indexName: idx_exchange_version
+      changes:
+        - createIndex:
+            tableName: exchange
+            indexName: idx_exchange_version
+            columns:
+              - column:
+                  name: version
+      rollback:
+        - dropIndex:
+            tableName: exchange
+            indexName: idx_exchange_version
+  - changeSet:
+      id: "Exchange-initial-index-idx_exchange_bank_approval_date-20261204105231"
+      author: guce
+      validCheckSum:
+        - ANY
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - indexExists:
+                indexName: idx_exchange_bank_approval_date
+      changes:
+        - createIndex:
+            tableName: exchange
+            indexName: idx_exchange_bank_approval_date
+            columns:
+              - column:
+                  name: bank_approval_date
+      rollback:
+        - dropIndex:
+            tableName: exchange
+            indexName: idx_exchange_bank_approval_date
+  - changeSet:
+      id: "Exchange-initial-index-idx_exchange_oper_type-20261204105231"
+      author: guce
+      validCheckSum:
+        - ANY
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - indexExists:
+                indexName: idx_exchange_oper_type
+      changes:
+        - createIndex:
+            tableName: exchange
+            indexName: idx_exchange_oper_type
+            columns:
+              - column:
+                  name: oper_type
+      rollback:
+        - dropIndex:
+            tableName: exchange
+            indexName: idx_exchange_oper_type
+  - changeSet:
+      id: "Exchange-initial-index-idx_exchange_provenance_destination_bank-20261204105231"
+      author: guce
+      validCheckSum:
+        - ANY
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - indexExists:
+                indexName: idx_exchange_provenance_destination_bank
+      changes:
+        - createIndex:
+            tableName: exchange
+            indexName: idx_exchange_provenance_destination_bank
+            columns:
+              - column:
+                  name: provenance_destination_bank
+      rollback:
+        - dropIndex:
+            tableName: exchange
+            indexName: idx_exchange_provenance_destination_bank
+  - changeSet:
+      id: "Exchange-initial-index-idx_exchange_operation-20261204105231"
+      author: guce
+      validCheckSum:
+        - ANY
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - indexExists:
+                indexName: idx_exchange_operation
+      changes:
+        - createIndex:
+            tableName: exchange
+            indexName: idx_exchange_operation
+            columns:
+              - column:
+                  name: operation
+      rollback:
+        - dropIndex:
+            tableName: exchange
+            indexName: idx_exchange_operation
+  - changeSet:
+      id: "Exchange-initial-index-idx_exchange_cntry_exp_nam-20261204105231"
+      author: guce
+      validCheckSum:
+        - ANY
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - indexExists:
+                indexName: idx_exchange_cntry_exp_nam
+      changes:
+        - createIndex:
+            tableName: exchange
+            indexName: idx_exchange_cntry_exp_nam
+            columns:
+              - column:
+                  name: cntry_exp_nam
+      rollback:
+        - dropIndex:
+            tableName: exchange
+            indexName: idx_exchange_cntry_exp_nam
+  - changeSet:
+      id: "Exchange-initial-index-idx_exchange_nationality_name-20261204105231"
+      author: guce
+      validCheckSum:
+        - ANY
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - indexExists:
+                indexName: idx_exchange_nationality_name
+      changes:
+        - createIndex:
+            tableName: exchange
+            indexName: idx_exchange_nationality_name
+            columns:
+              - column:
+                  name: nationality_name
+      rollback:
+        - dropIndex:
+            tableName: exchange
+            indexName: idx_exchange_nationality_name
+  - changeSet:
+      id: "Exchange-initial-index-idx_exchange_countprovdestcode-20261204105231"
+      author: guce
+      validCheckSum:
+        - ANY
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - indexExists:
+                indexName: idx_exchange_countprovdestcode
+      changes:
+        - createIndex:
+            tableName: exchange
+            indexName: idx_exchange_countprovdestcode
+            columns:
+              - column:
+                  name: countprovdestcode
+      rollback:
+        - dropIndex:
+            tableName: exchange
+            indexName: idx_exchange_countprovdestcode
+  - changeSet:
+      id: "Exchange-initial-index-idx_exchange_currency_pay_code-20261204105231"
+      author: guce
+      validCheckSum:
+        - ANY
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - indexExists:
+                indexName: idx_exchange_currency_pay_code
+      changes:
+        - createIndex:
+            tableName: exchange
+            indexName: idx_exchange_currency_pay_code
+            columns:
+              - column:
+                  name: currency_pay_code
+      rollback:
+        - dropIndex:
+            tableName: exchange
+            indexName: idx_exchange_currency_pay_code
+  - changeSet:
+      id: "Exchange-initial-index-idx_exchange_authorized_by-20261204105231"
+      author: guce
+      validCheckSum:
+        - ANY
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - indexExists:
+                indexName: idx_exchange_authorized_by
+      changes:
+        - createIndex:
+            tableName: exchange
+            indexName: idx_exchange_authorized_by
+            columns:
+              - column:
+                  name: authorized_by
+      rollback:
+        - dropIndex:
+            tableName: exchange
+            indexName: idx_exchange_authorized_by
+  - changeSet:
+      id: "Exchange-initial-index-idx_exchange_tvf_id-20261204105231"
+      author: guce
+      validCheckSum:
+        - ANY
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - indexExists:
+                indexName: idx_exchange_tvf_id
+      changes:
+        - createIndex:
+            tableName: exchange
+            indexName: idx_exchange_tvf_id
+            columns:
+              - column:
+                  name: tvf_id
+      rollback:
+        - dropIndex:
+            tableName: exchange
+            indexName: idx_exchange_tvf_id
+  - changeSet:
+      id: "Exchange-initial-index-idx_exchange_request_date-20261204105231"
+      author: guce
+      validCheckSum:
+        - ANY
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - indexExists:
+                indexName: idx_exchange_request_date
+      changes:
+        - createIndex:
+            tableName: exchange
+            indexName: idx_exchange_request_date
+            columns:
+              - column:
+                  name: request_date
+      rollback:
+        - dropIndex:
+            tableName: exchange
+            indexName: idx_exchange_request_date
+  - changeSet:
+      id: "Exchange-initial-index-idx_exchange_amount_mentioned_currency-20261204105231"
+      author: guce
+      validCheckSum:
+        - ANY
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - indexExists:
+                indexName: idx_exchange_amount_mentioned_currency
+      changes:
+        - createIndex:
+            tableName: exchange
+            indexName: idx_exchange_amount_mentioned_currency
+            columns:
+              - column:
+                  name: amount_mentioned_currency
+      rollback:
+        - dropIndex:
+            tableName: exchange
+            indexName: idx_exchange_amount_mentioned_currency
+  - changeSet:
+      id: "Exchange-initial-index-idx_exchange_treatment_level-20261204105231"
+      author: guce
+      validCheckSum:
+        - ANY
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - indexExists:
+                indexName: idx_exchange_treatment_level
+      changes:
+        - createIndex:
+            tableName: exchange
+            indexName: idx_exchange_treatment_level
+            columns:
+              - column:
+                  name: treatment_level
+      rollback:
+        - dropIndex:
+            tableName: exchange
+            indexName: idx_exchange_treatment_level
+  - changeSet:
+      id: "Exchange-initial-index-idx_exchange_reg_seq-20261204105231"
+      author: guce
+      validCheckSum:
+        - ANY
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - indexExists:
+                indexName: idx_exchange_reg_seq
+      changes:
+        - createIndex:
+            tableName: exchange
+            indexName: idx_exchange_reg_seq
+            columns:
+              - column:
+                  name: reg_seq
+      rollback:
+        - dropIndex:
+            tableName: exchange
+            indexName: idx_exchange_reg_seq
+  - changeSet:
+      id: "Exchange-initial-index-idx_exchange_sad_inco_term-20261204105231"
+      author: guce
+      validCheckSum:
+        - ANY
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - indexExists:
+                indexName: idx_exchange_sad_inco_term
+      changes:
+        - createIndex:
+            tableName: exchange
+            indexName: idx_exchange_sad_inco_term
+            columns:
+              - column:
+                  name: sad_inco_term
+      rollback:
+        - dropIndex:
+            tableName: exchange
+            indexName: idx_exchange_sad_inco_term
+  - changeSet:
+      id: "Exchange-initial-index-idx_exchange_final_curr_rate-20261204105231"
+      author: guce
+      validCheckSum:
+        - ANY
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - indexExists:
+                indexName: idx_exchange_final_curr_rate
+      changes:
+        - createIndex:
+            tableName: exchange
+            indexName: idx_exchange_final_curr_rate
+            columns:
+              - column:
+                  name: final_curr_rate
+      rollback:
+        - dropIndex:
+            tableName: exchange
+            indexName: idx_exchange_final_curr_rate
+  - changeSet:
+      id: "Exchange-initial-index-idx_exchange_ex_fees_paid_by_exp_abroad-20261204105231"
+      author: guce
+      validCheckSum:
+        - ANY
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - indexExists:
+                indexName: idx_exchange_ex_fees_paid_by_exp_abroad
+      changes:
+        - createIndex:
+            tableName: exchange
+            indexName: idx_exchange_ex_fees_paid_by_exp_abroad
+            columns:
+              - column:
+                  name: ex_fees_paid_by_exp_abroad
+      rollback:
+        - dropIndex:
+            tableName: exchange
+            indexName: idx_exchange_ex_fees_paid_by_exp_abroad
+  - changeSet:
+      id: "Exchange-initial-index-idx_exchange_sad_typ_dec-20261204105231"
+      author: guce
+      validCheckSum:
+        - ANY
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - indexExists:
+                indexName: idx_exchange_sad_typ_dec
+      changes:
+        - createIndex:
+            tableName: exchange
+            indexName: idx_exchange_sad_typ_dec
+            columns:
+              - column:
+                  name: sad_typ_dec
+      rollback:
+        - dropIndex:
+            tableName: exchange
+            indexName: idx_exchange_sad_typ_dec
+  - changeSet:
+      id: "Exchange-initial-index-idx_exchange_registration_number_bank-20261204105231"
+      author: guce
+      validCheckSum:
+        - ANY
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - indexExists:
+                indexName: idx_exchange_registration_number_bank
+      changes:
+        - createIndex:
+            tableName: exchange
+            indexName: idx_exchange_registration_number_bank
+            columns:
+              - column:
+                  name: registration_number_bank
+      rollback:
+        - dropIndex:
+            tableName: exchange
+            indexName: idx_exchange_registration_number_bank
+  - changeSet:
+      id: "Exchange-initial-index-idx_exchange_accountbenef-20261204105231"
+      author: guce
+      validCheckSum:
+        - ANY
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - indexExists:
+                indexName: idx_exchange_accountbenef
+      changes:
+        - createIndex:
+            tableName: exchange
+            indexName: idx_exchange_accountbenef
+            columns:
+              - column:
+                  name: accountbenef
+      rollback:
+        - dropIndex:
+            tableName: exchange
+            indexName: idx_exchange_accountbenef
+  - changeSet:
+      id: "Exchange-initial-index-idx_exchange_exportation_title_no-20261204105231"
+      author: guce
+      validCheckSum:
+        - ANY
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - indexExists:
+                indexName: idx_exchange_exportation_title_no
+      changes:
+        - createIndex:
+            tableName: exchange
+            indexName: idx_exchange_exportation_title_no
+            columns:
+              - column:
+                  name: exportation_title_no
+      rollback:
+        - dropIndex:
+            tableName: exchange
+            indexName: idx_exchange_exportation_title_no
+  - changeSet:
+      id: "Exchange-initial-index-idx_exchange_board_date-20261204105231"
+      author: guce
+      validCheckSum:
+        - ANY
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - indexExists:
+                indexName: idx_exchange_board_date
+      changes:
+        - createIndex:
+            tableName: exchange
+            indexName: idx_exchange_board_date
+            columns:
+              - column:
+                  name: board_date
+      rollback:
+        - dropIndex:
+            tableName: exchange
+            indexName: idx_exchange_board_date
+  - changeSet:
+      id: "Exchange-initial-index-idx_exchange_requested_by-20261204105231"
+      author: guce
+      validCheckSum:
+        - ANY
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - indexExists:
+                indexName: idx_exchange_requested_by
+      changes:
+        - createIndex:
+            tableName: exchange
+            indexName: idx_exchange_requested_by
+            columns:
+              - column:
+                  name: requested_by
+      rollback:
+        - dropIndex:
+            tableName: exchange
+            indexName: idx_exchange_requested_by
+  - changeSet:
+      id: "Exchange-initial-index-idx_exchange_converted_cif-20261204105231"
+      author: guce
+      validCheckSum:
+        - ANY
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - indexExists:
+                indexName: idx_exchange_converted_cif
+      changes:
+        - createIndex:
+            tableName: exchange
+            indexName: idx_exchange_converted_cif
+            columns:
+              - column:
+                  name: converted_cif
+      rollback:
+        - dropIndex:
+            tableName: exchange
+            indexName: idx_exchange_converted_cif
+  - changeSet:
+      id: "Exchange-initial-index-idx_exchange_balance_as-20261204105231"
+      author: guce
+      validCheckSum:
+        - ANY
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - indexExists:
+                indexName: idx_exchange_balance_as
+      changes:
+        - createIndex:
+            tableName: exchange
+            indexName: idx_exchange_balance_as
+            columns:
+              - column:
+                  name: balance_as
+      rollback:
+        - dropIndex:
+            tableName: exchange
+            indexName: idx_exchange_balance_as
+  - changeSet:
+      id: "Exchange-initial-index-idx_exchange_currency_pay_rate-20261204105231"
+      author: guce
+      validCheckSum:
+        - ANY
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - indexExists:
+                indexName: idx_exchange_currency_pay_rate
+      changes:
+        - createIndex:
+            tableName: exchange
+            indexName: idx_exchange_currency_pay_rate
+            columns:
+              - column:
+                  name: currency_pay_rate
+      rollback:
+        - dropIndex:
+            tableName: exchange
+            indexName: idx_exchange_currency_pay_rate
+  - changeSet:
+      id: "Exchange-initial-index-idx_exchange_req_yer-20261204105231"
+      author: guce
+      validCheckSum:
+        - ANY
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - indexExists:
+                indexName: idx_exchange_req_yer
+      changes:
+        - createIndex:
+            tableName: exchange
+            indexName: idx_exchange_req_yer
+            columns:
+              - column:
+                  name: req_yer
+      rollback:
+        - dropIndex:
+            tableName: exchange
+            indexName: idx_exchange_req_yer
+  - changeSet:
+      id: "Exchange-initial-index-idx_exchange_tvf_instance_id-20261204105231"
+      author: guce
+      validCheckSum:
+        - ANY
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - indexExists:
+                indexName: idx_exchange_tvf_instance_id
+      changes:
+        - createIndex:
+            tableName: exchange
+            indexName: idx_exchange_tvf_instance_id
+            columns:
+              - column:
+                  name: tvf_instance_id
+      rollback:
+        - dropIndex:
+            tableName: exchange
+            indexName: idx_exchange_tvf_instance_id
+  - changeSet:
+      id: "Exchange-initial-index-idx_exchange_based_on-20261204105231"
+      author: guce
+      validCheckSum:
+        - ANY
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - indexExists:
+                indexName: idx_exchange_based_on
+      changes:
+        - createIndex:
+            tableName: exchange
+            indexName: idx_exchange_based_on
+            columns:
+              - column:
+                  name: based_on
+      rollback:
+        - dropIndex:
+            tableName: exchange
+            indexName: idx_exchange_based_on
+  - changeSet:
+      id: "Exchange-initial-index-idx_exchange_tvf_date-20261204105231"
+      author: guce
+      validCheckSum:
+        - ANY
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - indexExists:
+                indexName: idx_exchange_tvf_date
+      changes:
+        - createIndex:
+            tableName: exchange
+            indexName: idx_exchange_tvf_date
+            columns:
+              - column:
+                  name: tvf_date
+      rollback:
+        - dropIndex:
+            tableName: exchange
+            indexName: idx_exchange_tvf_date
+  - changeSet:
+      id: "Exchange-initial-index-idx_exchange_sad_att_dat-20261204105231"
+      author: guce
+      validCheckSum:
+        - ANY
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - indexExists:
+                indexName: idx_exchange_sad_att_dat
+      changes:
+        - createIndex:
+            tableName: exchange
+            indexName: idx_exchange_sad_att_dat
+            columns:
+              - column:
+                  name: sad_att_dat
+      rollback:
+        - dropIndex:
+            tableName: exchange
+            indexName: idx_exchange_sad_att_dat
+  - changeSet:
+      id: "Exchange-initial-index-idx_exchange_currency_name-20261204105231"
+      author: guce
+      validCheckSum:
+        - ANY
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - indexExists:
+                indexName: idx_exchange_currency_name
+      changes:
+        - createIndex:
+            tableName: exchange
+            indexName: idx_exchange_currency_name
+            columns:
+              - column:
+                  name: currency_name
+      rollback:
+        - dropIndex:
+            tableName: exchange
+            indexName: idx_exchange_currency_name
+  - changeSet:
+      id: "Exchange-initial-index-idx_exchange_ex_fees_paid_by_exp_ci-20261204105231"
+      author: guce
+      validCheckSum:
+        - ANY
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - indexExists:
+                indexName: idx_exchange_ex_fees_paid_by_exp_ci
+      changes:
+        - createIndex:
+            tableName: exchange
+            indexName: idx_exchange_ex_fees_paid_by_exp_ci
+            columns:
+              - column:
+                  name: ex_fees_paid_by_exp_ci
+      rollback:
+        - dropIndex:
+            tableName: exchange
+            indexName: idx_exchange_ex_fees_paid_by_exp_ci
+  - changeSet:
+      id: "Exchange-initial-index-idx_exchange_approval_date-20261204105231"
+      author: guce
+      validCheckSum:
+        - ANY
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - indexExists:
+                indexName: idx_exchange_approval_date
+      changes:
+        - createIndex:
+            tableName: exchange
+            indexName: idx_exchange_approval_date
+            columns:
+              - column:
+                  name: approval_date
+      rollback:
+        - dropIndex:
+            tableName: exchange
+            indexName: idx_exchange_approval_date
+  - changeSet:
+      id: "Exchange-initial-index-idx_exchange_tvf_number-20261204105231"
+      author: guce
+      validCheckSum:
+        - ANY
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - indexExists:
+                indexName: idx_exchange_tvf_number
+      changes:
+        - createIndex:
+            tableName: exchange
+            indexName: idx_exchange_tvf_number
+            columns:
+              - column:
+                  name: tvf_number
+      rollback:
+        - dropIndex:
+            tableName: exchange
+            indexName: idx_exchange_tvf_number
+  - changeSet:
+      id: "Exchange-initial-index-idx_exchange_geo_area-20261204105231"
+      author: guce
+      validCheckSum:
+        - ANY
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - indexExists:
+                indexName: idx_exchange_geo_area
+      changes:
+        - createIndex:
+            tableName: exchange
+            indexName: idx_exchange_geo_area
+            columns:
+              - column:
+                  name: geo_area
+      rollback:
+        - dropIndex:
+            tableName: exchange
+            indexName: idx_exchange_geo_area
+  - changeSet:
+      id: "Exchange-initial-index-idx_exchange_amount_in_letter-20261204105231"
+      author: guce
+      validCheckSum:
+        - ANY
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - indexExists:
+                indexName: idx_exchange_amount_in_letter
+      changes:
+        - createIndex:
+            tableName: exchange
+            indexName: idx_exchange_amount_in_letter
+            columns:
+              - column:
+                  name: amount_in_letter
+      rollback:
+        - dropIndex:
+            tableName: exchange
+            indexName: idx_exchange_amount_in_letter
+  - changeSet:
+      id: "Exchange-initial-index-idx_exchange_currency_code-20261204105231"
+      author: guce
+      validCheckSum:
+        - ANY
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - indexExists:
+                indexName: idx_exchange_currency_code
+      changes:
+        - createIndex:
+            tableName: exchange
+            indexName: idx_exchange_currency_code
+            columns:
+              - column:
+                  name: currency_code
+      rollback:
+        - dropIndex:
+            tableName: exchange
+            indexName: idx_exchange_currency_code
+  - changeSet:
+      id: "Exchange-initial-index-idx_exchange_nationality-20261204105231"
+      author: guce
+      validCheckSum:
+        - ANY
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - indexExists:
+                indexName: idx_exchange_nationality
+      changes:
+        - createIndex:
+            tableName: exchange
+            indexName: idx_exchange_nationality
+            columns:
+              - column:
+                  name: nationality
+      rollback:
+        - dropIndex:
+            tableName: exchange
+            indexName: idx_exchange_nationality
+  - changeSet:
+      id: "Exchange-initial-index-idx_exchange_sad_instance_id-20261204105231"
+      author: guce
+      validCheckSum:
+        - ANY
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - indexExists:
+                indexName: idx_exchange_sad_instance_id
+      changes:
+        - createIndex:
+            tableName: exchange
+            indexName: idx_exchange_sad_instance_id
+            columns:
+              - column:
+                  name: sad_instance_id
+      rollback:
+        - dropIndex:
+            tableName: exchange
+            indexName: idx_exchange_sad_instance_id
+  - changeSet:
+      id: "Exchange-initial-index-idx_exchange_clerance_office_code-20261204105231"
+      author: guce
+      validCheckSum:
+        - ANY
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - indexExists:
+                indexName: idx_exchange_clerance_office_code
+      changes:
+        - createIndex:
+            tableName: exchange
+            indexName: idx_exchange_clerance_office_code
+            columns:
+              - column:
+                  name: clerance_office_code
+      rollback:
+        - dropIndex:
+            tableName: exchange
+            indexName: idx_exchange_clerance_office_code
+  - changeSet:
+      id: "Exchange-initial-index-idx_exchange_registration_date_bank-20261204105231"
+      author: guce
+      validCheckSum:
+        - ANY
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - indexExists:
+                indexName: idx_exchange_registration_date_bank
+      changes:
+        - createIndex:
+            tableName: exchange
+            indexName: idx_exchange_registration_date_bank
+            columns:
+              - column:
+                  name: registration_date_bank
+      rollback:
+        - dropIndex:
+            tableName: exchange
+            indexName: idx_exchange_registration_date_bank
+  - changeSet:
+      id: "Exchange-initial-index-idx_exchange_resident-20261204105231"
+      author: guce
+      validCheckSum:
+        - ANY
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - indexExists:
+                indexName: idx_exchange_resident
+      changes:
+        - createIndex:
+            tableName: exchange
+            indexName: idx_exchange_resident
+            columns:
+              - column:
+                  name: resident
+      rollback:
+        - dropIndex:
+            tableName: exchange
+            indexName: idx_exchange_resident
+  - changeSet:
+      id: "Exchange-initial-index-idx_exchange_request_type-20261204105231"
+      author: guce
+      validCheckSum:
+        - ANY
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - indexExists:
+                indexName: idx_exchange_request_type
+      changes:
+        - createIndex:
+            tableName: exchange
+            indexName: idx_exchange_request_type
+            columns:
+              - column:
+                  name: request_type
+      rollback:
+        - dropIndex:
+            tableName: exchange
+            indexName: idx_exchange_request_type
+  - changeSet:
+      id: "Exchange-initial-index-idx_exchange_domiciliation_number-20261204105231"
+      author: guce
+      validCheckSum:
+        - ANY
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - indexExists:
+                indexName: idx_exchange_domiciliation_number
+      changes:
+        - createIndex:
+            tableName: exchange
+            indexName: idx_exchange_domiciliation_number
+            columns:
+              - column:
+                  name: domiciliation_number
+      rollback:
+        - dropIndex:
+            tableName: exchange
+            indexName: idx_exchange_domiciliation_number
+  - changeSet:
+      id: "Exchange-initial-index-idx_exchange_department_in_charge-20261204105231"
+      author: guce
+      validCheckSum:
+        - ANY
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - indexExists:
+                indexName: idx_exchange_department_in_charge
+      changes:
+        - createIndex:
+            tableName: exchange
+            indexName: idx_exchange_department_in_charge
+            columns:
+              - column:
+                  name: department_in_charge
+      rollback:
+        - dropIndex:
+            tableName: exchange
+            indexName: idx_exchange_department_in_charge
+  - changeSet:
+      id: "Exchange-initial-index-idx_exchange_geo_area_name-20261204105231"
+      author: guce
+      validCheckSum:
+        - ANY
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - indexExists:
+                indexName: idx_exchange_geo_area_name
+      changes:
+        - createIndex:
+            tableName: exchange
+            indexName: idx_exchange_geo_area_name
+            columns:
+              - column:
+                  name: geo_area_name
+      rollback:
+        - dropIndex:
+            tableName: exchange
+            indexName: idx_exchange_geo_area_name
+  - changeSet:
+      id: "Exchange-initial-index-idx_exchange_expiration_date-20261204105231"
+      author: guce
+      validCheckSum:
+        - ANY
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - indexExists:
+                indexName: idx_exchange_expiration_date
+      changes:
+        - createIndex:
+            tableName: exchange
+            indexName: idx_exchange_expiration_date
+            columns:
+              - column:
+                  name: expiration_date
+      rollback:
+        - dropIndex:
+            tableName: exchange
+            indexName: idx_exchange_expiration_date
+  - changeSet:
+      id: "Exchange-initial-index-idx_exchange_comment_header-20261204105231"
+      author: guce
+      validCheckSum:
+        - ANY
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - indexExists:
+                indexName: idx_exchange_comment_header
+      changes:
+        - createIndex:
+            tableName: exchange
+            indexName: idx_exchange_comment_header
+            columns:
+              - column:
+                  name: comment_header
+      rollback:
+        - dropIndex:
+            tableName: exchange
+            indexName: idx_exchange_comment_header
+  - changeSet:
+      id: "Exchange-initial-index-idx_exchange_sad_status-20261204105231"
+      author: guce
+      validCheckSum:
+        - ANY
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - indexExists:
+                indexName: idx_exchange_sad_status
+      changes:
+        - createIndex:
+            tableName: exchange
+            indexName: idx_exchange_sad_status
+            columns:
+              - column:
+                  name: sad_status
+      rollback:
+        - dropIndex:
+            tableName: exchange
+            indexName: idx_exchange_sad_status
+  - changeSet:
+      id: "Exchange-initial-index-idx_exchange_last_transaction_date-20261204105231"
+      author: guce
+      validCheckSum:
+        - ANY
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - indexExists:
+                indexName: idx_exchange_last_transaction_date
+      changes:
+        - createIndex:
+            tableName: exchange
+            indexName: idx_exchange_last_transaction_date
+            columns:
+              - column:
+                  name: last_transaction_date
+      rollback:
+        - dropIndex:
+            tableName: exchange
+            indexName: idx_exchange_last_transaction_date
+  - changeSet:
+      id: "Exchange-initial-index-idx_exchange_user_group-20261204105231"
+      author: guce
+      validCheckSum:
+        - ANY
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - indexExists:
+                indexName: idx_exchange_user_group
+      changes:
+        - createIndex:
+            tableName: exchange
+            indexName: idx_exchange_user_group
+            columns:
+              - column:
+                  name: user_group
+      rollback:
+        - dropIndex:
+            tableName: exchange
+            indexName: idx_exchange_user_group
+  - changeSet:
+      id: "Exchange-initial-index-idx_exchange_domiciliation_bank_name-20261204105231"
+      author: guce
+      validCheckSum:
+        - ANY
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - indexExists:
+                indexName: idx_exchange_domiciliation_bank_name
+      changes:
+        - createIndex:
+            tableName: exchange
+            indexName: idx_exchange_domiciliation_bank_name
+            columns:
+              - column:
+                  name: domiciliation_bank_name
+      rollback:
+        - dropIndex:
+            tableName: exchange
+            indexName: idx_exchange_domiciliation_bank_name
+  - changeSet:
+      id: "Exchange-initial-index-idx_exchange_sad_inv_amt_fcx-20261204105231"
+      author: guce
+      validCheckSum:
+        - ANY
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - indexExists:
+                indexName: idx_exchange_sad_inv_amt_fcx
+      changes:
+        - createIndex:
+            tableName: exchange
+            indexName: idx_exchange_sad_inv_amt_fcx
+            columns:
+              - column:
+                  name: sad_inv_amt_fcx
+      rollback:
+        - dropIndex:
+            tableName: exchange
+            indexName: idx_exchange_sad_inv_amt_fcx
+  - changeSet:
+      id: "Exchange-initial-index-idx_exchange_beneficiary_name_address-20261204105231"
+      author: guce
+      validCheckSum:
+        - ANY
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - indexExists:
+                indexName: idx_exchange_beneficiary_name_address
+      changes:
+        - createIndex:
+            tableName: exchange
+            indexName: idx_exchange_beneficiary_name_address
+            columns:
+              - column:
+                  name: beneficiary_name_address
+      rollback:
+        - dropIndex:
+            tableName: exchange
+            indexName: idx_exchange_beneficiary_name_address
+  - changeSet:
+      id: "Exchange-initial-index-idx_exchange_countprovdestname-20261204105231"
+      author: guce
+      validCheckSum:
+        - ANY
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - indexExists:
+                indexName: idx_exchange_countprovdestname
+      changes:
+        - createIndex:
+            tableName: exchange
+            indexName: idx_exchange_countprovdestname
+            columns:
+              - column:
+                  name: countprovdestname
+      rollback:
+        - dropIndex:
+            tableName: exchange
+            indexName: idx_exchange_countprovdestname
+  - changeSet:
+      id: "Exchange-initial-index-idx_exchange_final_amount_devise-20261204105231"
+      author: guce
+      validCheckSum:
+        - ANY
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - indexExists:
+                indexName: idx_exchange_final_amount_devise
+      changes:
+        - createIndex:
+            tableName: exchange
+            indexName: idx_exchange_final_amount_devise
+            columns:
+              - column:
+                  name: final_amount_devise
+      rollback:
+        - dropIndex:
+            tableName: exchange
+            indexName: idx_exchange_final_amount_devise
+  - changeSet:
+      id: "Exchange-initial-index-idx_exchange_countdestname-20261204105231"
+      author: guce
+      validCheckSum:
+        - ANY
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - indexExists:
+                indexName: idx_exchange_countdestname
+      changes:
+        - createIndex:
+            tableName: exchange
+            indexName: idx_exchange_countdestname
+            columns:
+              - column:
+                  name: countdestname
+      rollback:
+        - dropIndex:
+            tableName: exchange
+            indexName: idx_exchange_countdestname
+  - changeSet:
+      id: "Exchange-initial-index-idx_exchange_user_owner-20261204105231"
+      author: guce
+      validCheckSum:
+        - ANY
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - indexExists:
+                indexName: idx_exchange_user_owner
+      changes:
+        - createIndex:
+            tableName: exchange
+            indexName: idx_exchange_user_owner
+            columns:
+              - column:
+                  name: user_owner
+      rollback:
+        - dropIndex:
+            tableName: exchange
+            indexName: idx_exchange_user_owner
+  - changeSet:
+      id: "Exchange-initial-index-idx_exchange_domiciliation_bank_code-20261204105231"
+      author: guce
+      validCheckSum:
+        - ANY
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - indexExists:
+                indexName: idx_exchange_domiciliation_bank_code
+      changes:
+        - createIndex:
+            tableName: exchange
+            indexName: idx_exchange_domiciliation_bank_code
+            columns:
+              - column:
+                  name: domiciliation_bank_code
+      rollback:
+        - dropIndex:
+            tableName: exchange
+            indexName: idx_exchange_domiciliation_bank_code
+  - changeSet:
+      id: "Exchange-initial-index-idx_exchange_domiciliation_date-20261204105231"
+      author: guce
+      validCheckSum:
+        - ANY
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - indexExists:
+                indexName: idx_exchange_domiciliation_date
+      changes:
+        - createIndex:
+            tableName: exchange
+            indexName: idx_exchange_domiciliation_date
+            columns:
+              - column:
+                  name: domiciliation_date
+      rollback:
+        - dropIndex:
+            tableName: exchange
+            indexName: idx_exchange_domiciliation_date
+  - changeSet:
+      id: "Exchange-initial-index-idx_exchange_import_from-20261204105231"
+      author: guce
+      validCheckSum:
+        - ANY
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - indexExists:
+                indexName: idx_exchange_import_from
+      changes:
+        - createIndex:
+            tableName: exchange
+            indexName: idx_exchange_import_from
+            columns:
+              - column:
+                  name: import_from
+      rollback:
+        - dropIndex:
+            tableName: exchange
+            indexName: idx_exchange_import_from
+  - changeSet:
+      id: "Exchange-initial-index-idx_exchange_final_curr_code-20261204105231"
+      author: guce
+      validCheckSum:
+        - ANY
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - indexExists:
+                indexName: idx_exchange_final_curr_code
+      changes:
+        - createIndex:
+            tableName: exchange
+            indexName: idx_exchange_final_curr_code
+            columns:
+              - column:
+                  name: final_curr_code
+      rollback:
+        - dropIndex:
+            tableName: exchange
+            indexName: idx_exchange_final_curr_code
+  - changeSet:
+      id: "Exchange-initial-index-idx_exchange_currency_rate-20261204105231"
+      author: guce
+      validCheckSum:
+        - ANY
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - indexExists:
+                indexName: idx_exchange_currency_rate
+      changes:
+        - createIndex:
+            tableName: exchange
+            indexName: idx_exchange_currency_rate
+            columns:
+              - column:
+                  name: currency_rate
+      rollback:
+        - dropIndex:
+            tableName: exchange
+            indexName: idx_exchange_currency_rate
+  - changeSet:
+      id: "Exchange-initial-index-idx_exchange_countdestcode-20261204105231"
+      author: guce
+      validCheckSum:
+        - ANY
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - indexExists:
+                indexName: idx_exchange_countdestcode
+      changes:
+        - createIndex:
+            tableName: exchange
+            indexName: idx_exchange_countdestcode
+            columns:
+              - column:
+                  name: countdestcode
+      rollback:
+        - dropIndex:
+            tableName: exchange
+            indexName: idx_exchange_countdestcode
+  - changeSet:
+      id: "Exchange-initial-index-idx_exchange_number_att-20261204105231"
+      author: guce
+      validCheckSum:
+        - ANY
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - indexExists:
+                indexName: idx_exchange_number_att
+      changes:
+        - createIndex:
+            tableName: exchange
+            indexName: idx_exchange_number_att
+            columns:
+              - column:
+                  name: number_att
+      rollback:
+        - dropIndex:
+            tableName: exchange
+            indexName: idx_exchange_number_att
+  - changeSet:
+      id: "Exchange-initial-index-idx_exchange_sad_att_cod-20261204105231"
+      author: guce
+      validCheckSum:
+        - ANY
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - indexExists:
+                indexName: idx_exchange_sad_att_cod
+      changes:
+        - createIndex:
+            tableName: exchange
+            indexName: idx_exchange_sad_att_cod
+            columns:
+              - column:
+                  name: sad_att_cod
+      rollback:
+        - dropIndex:
+            tableName: exchange
+            indexName: idx_exchange_sad_att_cod
+  - changeSet:
+      id: "Exchange-initial-index-idx_exchange_final_amount-20261204105231"
+      author: guce
+      validCheckSum:
+        - ANY
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - indexExists:
+                indexName: idx_exchange_final_amount
+      changes:
+        - createIndex:
+            tableName: exchange
+            indexName: idx_exchange_final_amount
+            columns:
+              - column:
+                  name: final_amount
+      rollback:
+        - dropIndex:
+            tableName: exchange
+            indexName: idx_exchange_final_amount
+  - changeSet:
+      id: "Exchange-initial-index-idx_exchange_evaluation_report-20261204105231"
+      author: guce
+      validCheckSum:
+        - ANY
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - indexExists:
+                indexName: idx_exchange_evaluation_report
+      changes:
+        - createIndex:
+            tableName: exchange
+            indexName: idx_exchange_evaluation_report
+            columns:
+              - column:
+                  name: evaluation_report
+      rollback:
+        - dropIndex:
+            tableName: exchange
+            indexName: idx_exchange_evaluation_report
+  - changeSet:
+      id: "Exchange-initial-index-idx_exchange_bank_code-20261204105231"
+      author: guce
+      validCheckSum:
+        - ANY
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - indexExists:
+                indexName: idx_exchange_bank_code
+      changes:
+        - createIndex:
+            tableName: exchange
+            indexName: idx_exchange_bank_code
+            columns:
+              - column:
+                  name: bank_code
+      rollback:
+        - dropIndex:
+            tableName: exchange
+            indexName: idx_exchange_bank_code
+  - changeSet:
+      id: "Exchange-initial-index-idx_exchange_cntry_exp_cod-20261204105231"
+      author: guce
+      validCheckSum:
+        - ANY
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - indexExists:
+                indexName: idx_exchange_cntry_exp_cod
+      changes:
+        - createIndex:
+            tableName: exchange
+            indexName: idx_exchange_cntry_exp_cod
+            columns:
+              - column:
+                  name: cntry_exp_cod
+      rollback:
+        - dropIndex:
+            tableName: exchange
+            indexName: idx_exchange_cntry_exp_cod
+  - changeSet:
+      id: "Exchange-initial-index-idx_exchange_sad_att_ref-20261204105231"
+      author: guce
+      validCheckSum:
+        - ANY
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - indexExists:
+                indexName: idx_exchange_sad_att_ref
+      changes:
+        - createIndex:
+            tableName: exchange
+            indexName: idx_exchange_sad_att_ref
+            columns:
+              - column:
+                  name: sad_att_ref
+      rollback:
+        - dropIndex:
+            tableName: exchange
+            indexName: idx_exchange_sad_att_ref
+  - changeSet:
+      id: "Exchange-initial-index-idx_exchange_clerance_office_name-20261204105231"
+      author: guce
+      validCheckSum:
+        - ANY
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - indexExists:
+                indexName: idx_exchange_clerance_office_name
+      changes:
+        - createIndex:
+            tableName: exchange
+            indexName: idx_exchange_clerance_office_name
+            columns:
+              - column:
+                  name: clerance_office_name
+      rollback:
+        - dropIndex:
+            tableName: exchange
+            indexName: idx_exchange_clerance_office_name
+  - changeSet:
+      id: "Exchange-initial-index-idx_exchange_declaration_number-20261204105231"
+      author: guce
+      validCheckSum:
+        - ANY
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - indexExists:
+                indexName: idx_exchange_declaration_number
+      changes:
+        - createIndex:
+            tableName: exchange
+            indexName: idx_exchange_declaration_number
+            columns:
+              - column:
+                  name: declaration_number
+      rollback:
+        - dropIndex:
+            tableName: exchange
+            indexName: idx_exchange_declaration_number
+  - changeSet:
+      id: "Exchange-initial-index-idx_exchange_oper_type_name-20261204105231"
+      author: guce
+      validCheckSum:
+        - ANY
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - indexExists:
+                indexName: idx_exchange_oper_type_name
+      changes:
+        - createIndex:
+            tableName: exchange
+            indexName: idx_exchange_oper_type_name
+            columns:
+              - column:
+                  name: oper_type_name
+      rollback:
+        - dropIndex:
+            tableName: exchange
+            indexName: idx_exchange_oper_type_name
+  - changeSet:
+      id: "Exchange-initial-index-idx_exchange_comments-20261204105231"
+      author: guce
+      validCheckSum:
+        - ANY
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - indexExists:
+                indexName: idx_exchange_comments
+      changes:
+        - createIndex:
+            tableName: exchange
+            indexName: idx_exchange_comments
+            columns:
+              - column:
+                  name: comments
+      rollback:
+        - dropIndex:
+            tableName: exchange
+            indexName: idx_exchange_comments
+  - changeSet:
+      id: "Exchange-initial-index-idx_exchange_declaration_serial-20261204105231"
+      author: guce
+      validCheckSum:
+        - ANY
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - indexExists:
+                indexName: idx_exchange_declaration_serial
+      changes:
+        - createIndex:
+            tableName: exchange
+            indexName: idx_exchange_declaration_serial
+            columns:
+              - column:
+                  name: declaration_serial
+      rollback:
+        - dropIndex:
+            tableName: exchange
+            indexName: idx_exchange_declaration_serial
+  - changeSet:
+      id: "Exchange-initial-index-idx_exchange_importer_name_address-20261204105231"
+      author: guce
+      validCheckSum:
+        - ANY
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - indexExists:
+                indexName: idx_exchange_importer_name_address
+      changes:
+        - createIndex:
+            tableName: exchange
+            indexName: idx_exchange_importer_name_address
+            columns:
+              - column:
+                  name: importer_name_address
+      rollback:
+        - dropIndex:
+            tableName: exchange
+            indexName: idx_exchange_importer_name_address
+  - changeSet:
+      id: "Exchange-initial-index-idx_exchange_declaration_id-20261204105231"
+      author: guce
+      validCheckSum:
+        - ANY
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - indexExists:
+                indexName: idx_exchange_declaration_id
+      changes:
+        - createIndex:
+            tableName: exchange
+            indexName: idx_exchange_declaration_id
+            columns:
+              - column:
+                  name: declaration_id
+      rollback:
+        - dropIndex:
+            tableName: exchange
+            indexName: idx_exchange_declaration_id
+  - changeSet:
+      id: "Exchange-initial-index-idx_exchange_amount_national_currency-20261204105231"
+      author: guce
+      validCheckSum:
+        - ANY
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - indexExists:
+                indexName: idx_exchange_amount_national_currency
+      changes:
+        - createIndex:
+            tableName: exchange
+            indexName: idx_exchange_amount_national_currency
+            columns:
+              - column:
+                  name: amount_national_currency
+      rollback:
+        - dropIndex:
+            tableName: exchange
+            indexName: idx_exchange_amount_national_currency
+  - changeSet:
+      id: "Exchange-initial-index-idx_exchange_importer_code-20261204105231"
+      author: guce
+      validCheckSum:
+        - ANY
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - indexExists:
+                indexName: idx_exchange_importer_code
+      changes:
+        - createIndex:
+            tableName: exchange
+            indexName: idx_exchange_importer_code
+            columns:
+              - column:
+                  name: importer_code
+      rollback:
+        - dropIndex:
+            tableName: exchange
+            indexName: idx_exchange_importer_code
+  - changeSet:
+      id: "Exchange-initial-index-idx_exchange_benef_addr-20261204105231"
+      author: guce
+      validCheckSum:
+        - ANY
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - indexExists:
+                indexName: idx_exchange_benef_addr
+      changes:
+        - createIndex:
+            tableName: exchange
+            indexName: idx_exchange_benef_addr
+            columns:
+              - column:
+                  name: benef_addr
+      rollback:
+        - dropIndex:
+            tableName: exchange
+            indexName: idx_exchange_benef_addr
+  - changeSet:
+      id: "Exchange-initial-index-idx_exchange_exporter_code-20261204105231"
+      author: guce
+      validCheckSum:
+        - ANY
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - indexExists:
+                indexName: idx_exchange_exporter_code
+      changes:
+        - createIndex:
+            tableName: exchange
+            indexName: idx_exchange_exporter_code
+            columns:
+              - column:
+                  name: exporter_code
+      rollback:
+        - dropIndex:
+            tableName: exchange
+            indexName: idx_exchange_exporter_code
+  - changeSet:
+      id: "Exchange-initial-index-idx_exchange_currency_pay_name-20261204105231"
+      author: guce
+      validCheckSum:
+        - ANY
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - indexExists:
+                indexName: idx_exchange_currency_pay_name
+      changes:
+        - createIndex:
+            tableName: exchange
+            indexName: idx_exchange_currency_pay_name
+            columns:
+              - column:
+                  name: currency_pay_name
+      rollback:
+        - dropIndex:
+            tableName: exchange
+            indexName: idx_exchange_currency_pay_name
+  - changeSet:
+      id: "Exchange-initial-index-idx_exchange_bnkaccnumcreddebited-20261204105231"
+      author: guce
+      validCheckSum:
+        - ANY
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - indexExists:
+                indexName: idx_exchange_bnkaccnumcreddebited
+      changes:
+        - createIndex:
+            tableName: exchange
+            indexName: idx_exchange_bnkaccnumcreddebited
+            columns:
+              - column:
+                  name: bnkaccnumcreddebited
+      rollback:
+        - dropIndex:
+            tableName: exchange
+            indexName: idx_exchange_bnkaccnumcreddebited
+  - changeSet:
+      id: "Exchange-initial-index-idx_exchange_authorization_date-20261204105231"
+      author: guce
+      validCheckSum:
+        - ANY
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - indexExists:
+                indexName: idx_exchange_authorization_date
+      changes:
+        - createIndex:
+            tableName: exchange
+            indexName: idx_exchange_authorization_date
+            columns:
+              - column:
+                  name: authorization_date
+      rollback:
+        - dropIndex:
+            tableName: exchange
+            indexName: idx_exchange_authorization_date
+  - changeSet:
+      id: "Exchange-initial-index-idx_exchange_sad_ttl_amt_cif-20261204105231"
+      author: guce
+      validCheckSum:
+        - ANY
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - indexExists:
+                indexName: idx_exchange_sad_ttl_amt_cif
+      changes:
+        - createIndex:
+            tableName: exchange
+            indexName: idx_exchange_sad_ttl_amt_cif
+            columns:
+              - column:
+                  name: sad_ttl_amt_cif
+      rollback:
+        - dropIndex:
+            tableName: exchange
+            indexName: idx_exchange_sad_ttl_amt_cif
+  - changeSet:
+      id: "Exchange-initial-index-idx_exchange_goods_values_in_xof-20261204105231"
+      author: guce
+      validCheckSum:
+        - ANY
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - indexExists:
+                indexName: idx_exchange_goods_values_in_xof
+      changes:
+        - createIndex:
+            tableName: exchange
+            indexName: idx_exchange_goods_values_in_xof
+            columns:
+              - column:
+                  name: goods_values_in_xof
+      rollback:
+        - dropIndex:
+            tableName: exchange
+            indexName: idx_exchange_goods_values_in_xof
+  - changeSet:
+      id: "Exchange-initial-index-idx_exchange_number_ofexecutions-20261204105231"
+      author: guce
+      validCheckSum:
+        - ANY
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - indexExists:
+                indexName: idx_exchange_number_ofexecutions
+      changes:
+        - createIndex:
+            tableName: exchange
+            indexName: idx_exchange_number_ofexecutions
+            columns:
+              - column:
+                  name: number_ofexecutions
+      rollback:
+        - dropIndex:
+            tableName: exchange
+            indexName: idx_exchange_number_ofexecutions
+  - changeSet:
+      id: "Exchange-initial-index-idx_exchange_amount_final_in_letter-20261204105231"
+      author: guce
+      validCheckSum:
+        - ANY
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - indexExists:
+                indexName: idx_exchange_amount_final_in_letter
+      changes:
+        - createIndex:
+            tableName: exchange
+            indexName: idx_exchange_amount_final_in_letter
+            columns:
+              - column:
+                  name: amount_final_in_letter
+      rollback:
+        - dropIndex:
+            tableName: exchange
+            indexName: idx_exchange_amount_final_in_letter
+  - changeSet:
+      id: "Exchange-initial-index-idx_exchange_request_no-20261204105231"
+      author: guce
+      validCheckSum:
+        - ANY
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - indexExists:
+                indexName: idx_exchange_request_no
+      changes:
+        - createIndex:
+            tableName: exchange
+            indexName: idx_exchange_request_no
+            columns:
+              - column:
+                  name: request_no
+      rollback:
+        - dropIndex:
+            tableName: exchange
+            indexName: idx_exchange_request_no
+  - changeSet:
+      id: "Exchange-initial-index-idx_exchange_declarant_code-20261204105231"
+      author: guce
+      validCheckSum:
+        - ANY
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - indexExists:
+                indexName: idx_exchange_declarant_code
+      changes:
+        - createIndex:
+            tableName: exchange
+            indexName: idx_exchange_declarant_code
+            columns:
+              - column:
+                  name: declarant_code
+      rollback:
+        - dropIndex:
+            tableName: exchange
+            indexName: idx_exchange_declarant_code
+  - changeSet:
+      id: "Exchange-initial-index-idx_exchange_exporter_name_address-20261204105231"
+      author: guce
+      validCheckSum:
+        - ANY
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - indexExists:
+                indexName: idx_exchange_exporter_name_address
+      changes:
+        - createIndex:
+            tableName: exchange
+            indexName: idx_exchange_exporter_name_address
+            columns:
+              - column:
+                  name: exporter_name_address
+      rollback:
+        - dropIndex:
+            tableName: exchange
+            indexName: idx_exchange_exporter_name_address
+  - changeSet:
+      id: "Exchange-initial-index-idx_exchange_benef_name-20261204105231"
+      author: guce
+      validCheckSum:
+        - ANY
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - indexExists:
+                indexName: idx_exchange_benef_name
+      changes:
+        - createIndex:
+            tableName: exchange
+            indexName: idx_exchange_benef_name
+            columns:
+              - column:
+                  name: benef_name
+      rollback:
+        - dropIndex:
+            tableName: exchange
+            indexName: idx_exchange_benef_name
+  - changeSet:
+      id: "Exchange-initial-index-idx_exchange_approved_by-20261204105231"
+      author: guce
+      validCheckSum:
+        - ANY
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - indexExists:
+                indexName: idx_exchange_approved_by
+      changes:
+        - createIndex:
+            tableName: exchange
+            indexName: idx_exchange_approved_by
+            columns:
+              - column:
+                  name: approved_by
+      rollback:
+        - dropIndex:
+            tableName: exchange
+            indexName: idx_exchange_approved_by
+  - changeSet:
+      id: "Exchange-initial-index-idx_exchange_status-20261204105231"
+      author: guce
+      validCheckSum:
+        - ANY
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - indexExists:
+                indexName: idx_exchange_status
+      changes:
+        - createIndex:
+            tableName: exchange
+            indexName: idx_exchange_status
+            columns:
+              - column:
+                  name: status
+      rollback:
+        - dropIndex:
+            tableName: exchange
+            indexName: idx_exchange_status
+  - changeSet:
+      id: "Exchange-initial-index-idx_exchange_declarant_name_address-20261204105231"
+      author: guce
+      validCheckSum:
+        - ANY
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - indexExists:
+                indexName: idx_exchange_declarant_name_address
+      changes:
+        - createIndex:
+            tableName: exchange
+            indexName: idx_exchange_declarant_name_address
+            columns:
+              - column:
+                  name: declarant_name_address
+      rollback:
+        - dropIndex:
+            tableName: exchange
+            indexName: idx_exchange_declarant_name_address
+  - changeSet:
+      id: "Exchange-initial-index-idx_exchange_req_seq-20261204105231"
+      author: guce
+      validCheckSum:
+        - ANY
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - indexExists:
+                indexName: idx_exchange_req_seq
+      changes:
+        - createIndex:
+            tableName: exchange
+            indexName: idx_exchange_req_seq
+            columns:
+              - column:
+                  name: req_seq
+      rollback:
+        - dropIndex:
+            tableName: exchange
+            indexName: idx_exchange_req_seq
+  - changeSet:
+      id: "Exchange-initial-index-idx_exchange_year-20261204105231"
+      author: guce
+      validCheckSum:
+        - ANY
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - indexExists:
+                indexName: idx_exchange_year
+      changes:
+        - createIndex:
+            tableName: exchange
+            indexName: idx_exchange_year
+            columns:
+              - column:
+                  name: year
+      rollback:
+        - dropIndex:
+            tableName: exchange
+            indexName: idx_exchange_year
+  - changeSet:
+      id: "Exchange-initial-index-idx_exchange_declaration_date-20261204105231"
+      author: guce
+      validCheckSum:
+        - ANY
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - indexExists:
+                indexName: idx_exchange_declaration_date
+      changes:
+        - createIndex:
+            tableName: exchange
+            indexName: idx_exchange_declaration_date
+            columns:
+              - column:
+                  name: declaration_date
+      rollback:
+        - dropIndex:
+            tableName: exchange
+            indexName: idx_exchange_declaration_date
+  - changeSet:
+      id: "Exchange-initial-index-idx_exchange_bank_name-20261204105231"
+      author: guce
+      validCheckSum:
+        - ANY
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - indexExists:
+                indexName: idx_exchange_bank_name
+      changes:
+        - createIndex:
+            tableName: exchange
+            indexName: idx_exchange_bank_name
+            columns:
+              - column:
+                  name: bank_name
+      rollback:
+        - dropIndex:
+            tableName: exchange
+            indexName: idx_exchange_bank_name
+  - changeSet:
+      id: "Exchange-initial-index-idx_exchange_is_final_amount-20261204105231"
+      author: guce
+      validCheckSum:
+        - ANY
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - indexExists:
+                indexName: idx_exchange_is_final_amount
+      changes:
+        - createIndex:
+            tableName: exchange
+            indexName: idx_exchange_is_final_amount
+            columns:
+              - column:
+                  name: is_final_amount
+      rollback:
+        - dropIndex:
+            tableName: exchange
+            indexName: idx_exchange_is_final_amount
+  - changeSet:
+      id: "Exchange-initial-index-idx_exchange_dec_rmg_bal_amt-20261204105231"
+      author: guce
+      validCheckSum:
+        - ANY
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - indexExists:
+                indexName: idx_exchange_dec_rmg_bal_amt
+      changes:
+        - createIndex:
+            tableName: exchange
+            indexName: idx_exchange_dec_rmg_bal_amt
+            columns:
+              - column:
+                  name: dec_rmg_bal_amt
+      rollback:
+        - dropIndex:
+            tableName: exchange
+            indexName: idx_exchange_dec_rmg_bal_amt
+  - changeSet:
+      id: "Exchange-initial-index-idx_exchange_dec_rmg_bal_amt_nat-20261204105231"
+      author: guce
+      validCheckSum:
+        - ANY
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - indexExists:
+                indexName: idx_exchange_dec_rmg_bal_amt_nat
+      changes:
+        - createIndex:
+            tableName: exchange
+            indexName: idx_exchange_dec_rmg_bal_amt_nat
+            columns:
+              - column:
+                  name: dec_rmg_bal_amt_nat
+      rollback:
+        - dropIndex:
+            tableName: exchange
+            indexName: idx_exchange_dec_rmg_bal_amt_nat
+  - changeSet:
+      id: "Exchange-initial-index-idx_exchange_dec_rmg_bal_trans_amt-20261204105231"
+      author: guce
+      validCheckSum:
+        - ANY
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - indexExists:
+                indexName: idx_exchange_dec_rmg_bal_trans_amt
+      changes:
+        - createIndex:
+            tableName: exchange
+            indexName: idx_exchange_dec_rmg_bal_trans_amt
+            columns:
+              - column:
+                  name: dec_rmg_bal_trans_amt
+      rollback:
+        - dropIndex:
+            tableName: exchange
+            indexName: idx_exchange_dec_rmg_bal_trans_amt
+  - changeSet:
+      id: "Exchange-initial-index-idx_exchange_dec_rmg_bal_trans_amt_nat-20261204105231"
+      author: guce
+      validCheckSum:
+        - ANY
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - indexExists:
+                indexName: idx_exchange_dec_rmg_bal_trans_amt_nat
+      changes:
+        - createIndex:
+            tableName: exchange
+            indexName: idx_exchange_dec_rmg_bal_trans_amt_nat
+            columns:
+              - column:
+                  name: dec_rmg_bal_trans_amt_nat
+      rollback:
+        - dropIndex:
+            tableName: exchange
+            indexName: idx_exchange_dec_rmg_bal_trans_amt_nat
+  - changeSet:
+      id: "Exchange-initial-index-idx_exchange_area_code-20261204105231"
+      author: guce
+      validCheckSum:
+        - ANY
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - indexExists:
+                indexName: idx_exchange_area_code
+      changes:
+        - createIndex:
+            tableName: exchange
+            indexName: idx_exchange_area_code
+            columns:
+              - column:
+                  name: area_code
+      rollback:
+        - dropIndex:
+            tableName: exchange
+            indexName: idx_exchange_area_code
+  - changeSet:
+      id: "Exchange-initial-index-idx_exchange_country_code-20261204105231"
+      author: guce
+      validCheckSum:
+        - ANY
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - indexExists:
+                indexName: idx_exchange_country_code
+      changes:
+        - createIndex:
+            tableName: exchange
+            indexName: idx_exchange_country_code
+            columns:
+              - column:
+                  name: country_code
+      rollback:
+        - dropIndex:
+            tableName: exchange
+            indexName: idx_exchange_country_code
+  - changeSet:
+      id: "Exchange-initial-index-idx_exchange_area_name-20261204105231"
+      author: guce
+      validCheckSum:
+        - ANY
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - indexExists:
+                indexName: idx_exchange_area_name
+      changes:
+        - createIndex:
+            tableName: exchange
+            indexName: idx_exchange_area_name
+            columns:
+              - column:
+                  name: area_name
+      rollback:
+        - dropIndex:
+            tableName: exchange
+            indexName: idx_exchange_area_name
+  - changeSet:
+      id: "Exchange-initial-index-idx_exchange_country_name-20261204105231"
+      author: guce
+      validCheckSum:
+        - ANY
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - indexExists:
+                indexName: idx_exchange_country_name
+      changes:
+        - createIndex:
+            tableName: exchange
+            indexName: idx_exchange_country_name
+            columns:
+              - column:
+                  name: country_name
+      rollback:
+        - dropIndex:
+            tableName: exchange
+            indexName: idx_exchange_country_name
+  - changeSet:
+      id: "Exchange-initial-index-idx_exchange_is_release_order-20261204105231"
+      author: guce
+      validCheckSum:
+        - ANY
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - indexExists:
+                indexName: idx_exchange_is_release_order
+      changes:
+        - createIndex:
+            tableName: exchange
+            indexName: idx_exchange_is_release_order
+            columns:
+              - column:
+                  name: is_release_order
+      rollback:
+        - dropIndex:
+            tableName: exchange
+            indexName: idx_exchange_is_release_order
+  - changeSet:
+      id: "Exchange-initial-index-idx_exchange_special_importer-20261204105231"
+      author: guce
+      validCheckSum:
+        - ANY
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - indexExists:
+                indexName: idx_exchange_special_importer
+      changes:
+        - createIndex:
+            tableName: exchange
+            indexName: idx_exchange_special_importer
+            columns:
+              - column:
+                  name: special_importer
+      rollback:
+        - dropIndex:
+            tableName: exchange
+            indexName: idx_exchange_special_importer
+  - changeSet:
+      id: "Exchange-initial-index-idx_exchange_repat_date-20261204105231"
+      author: guce
+      validCheckSum:
+        - ANY
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - indexExists:
+                indexName: idx_exchange_repat_date
+      changes:
+        - createIndex:
+            tableName: exchange
+            indexName: idx_exchange_repat_date
+            columns:
+              - column:
+                  name: repat_date
+      rollback:
+        - dropIndex:
+            tableName: exchange
+            indexName: idx_exchange_repat_date
+  - changeSet:
+      id: "Exchange-initial-index-idx_exchange_repat_delay-20261204105231"
+      author: guce
+      validCheckSum:
+        - ANY
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - indexExists:
+                indexName: idx_exchange_repat_delay
+      changes:
+        - createIndex:
+            tableName: exchange
+            indexName: idx_exchange_repat_delay
+            columns:
+              - column:
+                  name: repat_delay
+      rollback:
+        - dropIndex:
+            tableName: exchange
+            indexName: idx_exchange_repat_delay
+  - changeSet:
+      id: "Exchange-initial-index-idx_exchange_new_date-20261204105231"
+      author: guce
+      validCheckSum:
+        - ANY
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - indexExists:
+                indexName: idx_exchange_new_date
+      changes:
+        - createIndex:
+            tableName: exchange
+            indexName: idx_exchange_new_date
+            columns:
+              - column:
+                  name: new_date
+      rollback:
+        - dropIndex:
+            tableName: exchange
+            indexName: idx_exchange_new_date
+  - changeSet:
+      id: "Exchange-initial-index-idx_exchange_repat_date_expired-20261204105231"
+      author: guce
+      validCheckSum:
+        - ANY
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - indexExists:
+                indexName: idx_exchange_repat_date_expired
+      changes:
+        - createIndex:
+            tableName: exchange
+            indexName: idx_exchange_repat_date_expired
+            columns:
+              - column:
+                  name: repat_date_expired
+      rollback:
+        - dropIndex:
+            tableName: exchange
+            indexName: idx_exchange_repat_date_expired
+  - changeSet:
+      id: "Exchange-initial-index-idx_exchange_first_repat_ref-20261204105231"
+      author: guce
+      validCheckSum:
+        - ANY
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - indexExists:
+                indexName: idx_exchange_first_repat_ref
+      changes:
+        - createIndex:
+            tableName: exchange
+            indexName: idx_exchange_first_repat_ref
+            columns:
+              - column:
+                  name: first_repat_ref
+      rollback:
+        - dropIndex:
+            tableName: exchange
+            indexName: idx_exchange_first_repat_ref
+  - changeSet:
+      id: "Exchange-initial-index-idx_exchange_is_prvnce_destntn_bank_auto_set-20261204105231"
+      author: guce
+      validCheckSum:
+        - ANY
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - indexExists:
+                indexName: idx_exchange_is_prvnce_destntn_bank_auto_set
+      changes:
+        - createIndex:
+            tableName: exchange
+            indexName: idx_exchange_is_prvnce_destntn_bank_auto_set
+            columns:
+              - column:
+                  name: is_prvnce_destntn_bank_auto_set
+      rollback:
+        - dropIndex:
+            tableName: exchange
+            indexName: idx_exchange_is_prvnce_destntn_bank_auto_set
+  - changeSet:
+      id: "Exchange-initial-index-idx_exchange_is_prvnce_destntn_country_auto_set-20261204105231"
+      author: guce
+      validCheckSum:
+        - ANY
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - indexExists:
+                indexName: idx_exchange_is_prvnce_destntn_country_auto_set
+      changes:
+        - createIndex:
+            tableName: exchange
+            indexName: idx_exchange_is_prvnce_destntn_country_auto_set
+            columns:
+              - column:
+                  name: is_prvnce_destntn_country_auto_set
+      rollback:
+        - dropIndex:
+            tableName: exchange
+            indexName: idx_exchange_is_prvnce_destntn_country_auto_set
+  - changeSet:
+      id: "Exchange-initial-index-idx_exchange_account_benef_sub_info_bank_cod-20261204105231"
+      author: guce
+      validCheckSum:
+        - ANY
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - indexExists:
+                indexName: idx_exchange_account_benef_sub_info_bank_cod
+      changes:
+        - createIndex:
+            tableName: exchange
+            indexName: idx_exchange_account_benef_sub_info_bank_cod
+            columns:
+              - column:
+                  name: account_benef_sub_info_bank_cod
+      rollback:
+        - dropIndex:
+            tableName: exchange
+            indexName: idx_exchange_account_benef_sub_info_bank_cod
+  - changeSet:
+      id: "Exchange-initial-index-idx_exchange_account_benef_sub_info_branch_cod-20261204105231"
+      author: guce
+      validCheckSum:
+        - ANY
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - indexExists:
+                indexName: idx_exchange_account_benef_sub_info_branch_cod
+      changes:
+        - createIndex:
+            tableName: exchange
+            indexName: idx_exchange_account_benef_sub_info_branch_cod
+            columns:
+              - column:
+                  name: account_benef_sub_info_branch_cod
+      rollback:
+        - dropIndex:
+            tableName: exchange
+            indexName: idx_exchange_account_benef_sub_info_branch_cod
+  - changeSet:
+      id: "Exchange-initial-index-idx_exchange_account_benef_sub_info_nmbr_accnt-20261204105231"
+      author: guce
+      validCheckSum:
+        - ANY
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - indexExists:
+                indexName: idx_exchange_account_benef_sub_info_nmbr_accnt
+      changes:
+        - createIndex:
+            tableName: exchange
+            indexName: idx_exchange_account_benef_sub_info_nmbr_accnt
+            columns:
+              - column:
+                  name: account_benef_sub_info_nmbr_accnt
+      rollback:
+        - dropIndex:
+            tableName: exchange
+            indexName: idx_exchange_account_benef_sub_info_nmbr_accnt
+  - changeSet:
+      id: "Exchange-initial-index-idx_exchange_account_benef_sub_info_rib_key-20261204105231"
+      author: guce
+      validCheckSum:
+        - ANY
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - indexExists:
+                indexName: idx_exchange_account_benef_sub_info_rib_key
+      changes:
+        - createIndex:
+            tableName: exchange
+            indexName: idx_exchange_account_benef_sub_info_rib_key
+            columns:
+              - column:
+                  name: account_benef_sub_info_rib_key
+      rollback:
+        - dropIndex:
+            tableName: exchange
+            indexName: idx_exchange_account_benef_sub_info_rib_key
+  - changeSet:
+      id: "Exchange-initial-index-idx_exchange_imp_mail-20261204105231"
+      author: guce
+      validCheckSum:
+        - ANY
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - indexExists:
+                indexName: idx_exchange_imp_mail
+      changes:
+        - createIndex:
+            tableName: exchange
+            indexName: idx_exchange_imp_mail
+            columns:
+              - column:
+                  name: imp_mail
+      rollback:
+        - dropIndex:
+            tableName: exchange
+            indexName: idx_exchange_imp_mail
+  - changeSet:
+      id: "Exchange-initial-index-idx_exchange_dec_mail-20261204105231"
+      author: guce
+      validCheckSum:
+        - ANY
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - indexExists:
+                indexName: idx_exchange_dec_mail
+      changes:
+        - createIndex:
+            tableName: exchange
+            indexName: idx_exchange_dec_mail
+            columns:
+              - column:
+                  name: dec_mail
+      rollback:
+        - dropIndex:
+            tableName: exchange
+            indexName: idx_exchange_dec_mail
+  - changeSet:
+      id: "Exchange-initial-index-idx_exchange_is_sent_to_ftp-20261204105231"
+      author: guce
+      validCheckSum:
+        - ANY
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - indexExists:
+                indexName: idx_exchange_is_sent_to_ftp
+      changes:
+        - createIndex:
+            tableName: exchange
+            indexName: idx_exchange_is_sent_to_ftp
+            columns:
+              - column:
+                  name: is_sent_to_ftp
+      rollback:
+        - dropIndex:
+            tableName: exchange
+            indexName: idx_exchange_is_sent_to_ftp
+  - changeSet:
+      id: "Exchange-initial-index-idx_exchange_sent_to_ftp_date-20261204105231"
+      author: guce
+      validCheckSum:
+        - ANY
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - indexExists:
+                indexName: idx_exchange_sent_to_ftp_date
+      changes:
+        - createIndex:
+            tableName: exchange
+            indexName: idx_exchange_sent_to_ftp_date
+            columns:
+              - column:
+                  name: sent_to_ftp_date
+      rollback:
+        - dropIndex:
+            tableName: exchange
+            indexName: idx_exchange_sent_to_ftp_date
+  - changeSet:
+      id: "Exchange-initial-index-idx_exchange_num_retries-20261204105231"
+      author: guce
+      validCheckSum:
+        - ANY
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - indexExists:
+                indexName: idx_exchange_num_retries
+      changes:
+        - createIndex:
+            tableName: exchange
+            indexName: idx_exchange_num_retries
+            columns:
+              - column:
+                  name: num_retries
+      rollback:
+        - dropIndex:
+            tableName: exchange
+            indexName: idx_exchange_num_retries
+  - changeSet:
+      id: "Exchange-initial-index-idx_exchange_reached_max_tries-20261204105231"
+      author: guce
+      validCheckSum:
+        - ANY
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - indexExists:
+                indexName: idx_exchange_reached_max_tries
+      changes:
+        - createIndex:
+            tableName: exchange
+            indexName: idx_exchange_reached_max_tries
+            columns:
+              - column:
+                  name: reached_max_tries
+      rollback:
+        - dropIndex:
+            tableName: exchange
+            indexName: idx_exchange_reached_max_tries
+  - changeSet:
+      id: "Exchange-initial-index-idx_exchange_sent_to_sydam_date-20261204105231"
+      author: guce
+      validCheckSum:
+        - ANY
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - indexExists:
+                indexName: idx_exchange_sent_to_sydam_date
+      changes:
+        - createIndex:
+            tableName: exchange
+            indexName: idx_exchange_sent_to_sydam_date
+            columns:
+              - column:
+                  name: sent_to_sydam_date
+      rollback:
+        - dropIndex:
+            tableName: exchange
+            indexName: idx_exchange_sent_to_sydam_date
+  - changeSet:
+      id: "Exchange-initial-index-idx_exchange_gws_msg-20261204105231"
+      author: guce
+      validCheckSum:
+        - ANY
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - indexExists:
+                indexName: idx_exchange_gws_msg
+      changes:
+        - createIndex:
+            tableName: exchange
+            indexName: idx_exchange_gws_msg
+            columns:
+              - column:
+                  name: gws_msg
+      rollback:
+        - dropIndex:
+            tableName: exchange
+            indexName: idx_exchange_gws_msg
+  - changeSet:
+      id: "Exchange-initial-index-idx_exchange_state-20261204105231"
+      author: guce
+      validCheckSum:
+        - ANY
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - indexExists:
+                indexName: idx_exchange_state
+      changes:
+        - createIndex:
+            tableName: exchange
+            indexName: idx_exchange_state
+            columns:
+              - column:
+                  name: state
+      rollback:
+        - dropIndex:
+            tableName: exchange
+            indexName: idx_exchange_state
+  - changeSet:
+      id: "Exchange-initial-index-idx_exchange_settlmnt_mode-20261204105231"
+      author: guce
+      validCheckSum:
+        - ANY
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - indexExists:
+                indexName: idx_exchange_settlmnt_mode
+      changes:
+        - createIndex:
+            tableName: exchange
+            indexName: idx_exchange_settlmnt_mode
+            columns:
+              - column:
+                  name: settlmnt_mode
+      rollback:
+        - dropIndex:
+            tableName: exchange
+            indexName: idx_exchange_settlmnt_mode
+  - changeSet:
+      id: "Exchange-initial-index-idx_exchange_was_lasttry_snd_tsydm_sucss-20261204105231"
+      author: guce
+      validCheckSum:
+        - ANY
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - indexExists:
+                indexName: idx_exchange_was_lasttry_snd_tsydm_sucss
+      changes:
+        - createIndex:
+            tableName: exchange
+            indexName: idx_exchange_was_lasttry_snd_tsydm_sucss
+            columns:
+              - column:
+                  name: was_lasttry_snd_tsydm_sucss
+      rollback:
+        - dropIndex:
+            tableName: exchange
+            indexName: idx_exchange_was_lasttry_snd_tsydm_sucss
+  - changeSet:
+      id: "Exchange-initial-index-idx_exchange_lasttry_snd_tsydmdate-20261204105231"
+      author: guce
+      validCheckSum:
+        - ANY
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - indexExists:
+                indexName: idx_exchange_lasttry_snd_tsydmdate
+      changes:
+        - createIndex:
+            tableName: exchange
+            indexName: idx_exchange_lasttry_snd_tsydmdate
+            columns:
+              - column:
+                  name: lasttry_snd_tsydmdate
+      rollback:
+        - dropIndex:
+            tableName: exchange
+            indexName: idx_exchange_lasttry_snd_tsydmdate
+  - changeSet:
+      id: "Exchange-initial-index-idx_exchange_state_aftr_updtsndg-20261204105231"
+      author: guce
+      validCheckSum:
+        - ANY
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - indexExists:
+                indexName: idx_exchange_state_aftr_updtsndg
+      changes:
+        - createIndex:
+            tableName: exchange
+            indexName: idx_exchange_state_aftr_updtsndg
+            columns:
+              - column:
+                  name: state_aftr_updtsndg
+      rollback:
+        - dropIndex:
+            tableName: exchange
+            indexName: idx_exchange_state_aftr_updtsndg
+  - changeSet:
+      id: "Exchange-initial-index-idx_exchange_gws_msg_aftr_updtsndg-20261204105231"
+      author: guce
+      validCheckSum:
+        - ANY
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - indexExists:
+                indexName: idx_exchange_gws_msg_aftr_updtsndg
+      changes:
+        - createIndex:
+            tableName: exchange
+            indexName: idx_exchange_gws_msg_aftr_updtsndg
+            columns:
+              - column:
+                  name: gws_msg_aftr_updtsndg
+      rollback:
+        - dropIndex:
+            tableName: exchange
+            indexName: idx_exchange_gws_msg_aftr_updtsndg
+  - changeSet:
+      id: "Exchange-initial-index-idx_exchange_exp_mail-20261204105231"
+      author: guce
+      validCheckSum:
+        - ANY
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - indexExists:
+                indexName: idx_exchange_exp_mail
+      changes:
+        - createIndex:
+            tableName: exchange
+            indexName: idx_exchange_exp_mail
+            columns:
+              - column:
+                  name: exp_mail
+      rollback:
+        - dropIndex:
+            tableName: exchange
+            indexName: idx_exchange_exp_mail
+  - changeSet:
+      id: "Exchange-initial-index-idx_exchange_exec_mod-20261204105231"
+      author: guce
+      validCheckSum:
+        - ANY
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - indexExists:
+                indexName: idx_exchange_exec_mod
+      changes:
+        - createIndex:
+            tableName: exchange
+            indexName: idx_exchange_exec_mod
+            columns:
+              - column:
+                  name: exec_mod
+      rollback:
+        - dropIndex:
+            tableName: exchange
+            indexName: idx_exchange_exec_mod
+  - changeSet:
+      id: "Exchange-initial-index-idx_exchange_goods_category-20261204105231"
+      author: guce
+      validCheckSum:
+        - ANY
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - indexExists:
+                indexName: idx_exchange_goods_category
+      changes:
+        - createIndex:
+            tableName: exchange
+            indexName: idx_exchange_goods_category
+            columns:
+              - column:
+                  name: goods_category
+      rollback:
+        - dropIndex:
+            tableName: exchange
+            indexName: idx_exchange_goods_category
+  - changeSet:
+      id: "Exchange-initial-index-idx_exchange_tt_type-20261204105231"
+      author: guce
+      validCheckSum:
+        - ANY
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - indexExists:
+                indexName: idx_exchange_tt_type
+      changes:
+        - createIndex:
+            tableName: exchange
+            indexName: idx_exchange_tt_type
+            columns:
+              - column:
+                  name: tt_type
+      rollback:
+        - dropIndex:
+            tableName: exchange
+            indexName: idx_exchange_tt_type
+  - changeSet:
+      id: "Exchange-initial-index-idx_exchange_letter_of_credit-20261204105231"
+      author: guce
+      validCheckSum:
+        - ANY
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - indexExists:
+                indexName: idx_exchange_letter_of_credit
+      changes:
+        - createIndex:
+            tableName: exchange
+            indexName: idx_exchange_letter_of_credit
+            columns:
+              - column:
+                  name: letter_of_credit
+      rollback:
+        - dropIndex:
+            tableName: exchange
+            indexName: idx_exchange_letter_of_credit

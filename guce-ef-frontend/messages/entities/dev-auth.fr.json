@@ -1,0 +1,9 @@
+{
+  "devAuth": {
+    "banner": "Authentification de développement — comptes factices, ne pas utiliser en production.",
+    "panel": {
+      "title": "Profil dev-auth — comptes seed",
+      "hintFill": "Cliquer pour remplir le formulaire (mot de passe ≡ utilisateur)."
+    }
+  }
+}

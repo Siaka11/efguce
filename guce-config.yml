@@ -1,0 +1,563 @@
+# GUCE Platform Code Generator - Configuration
+# Mis à jour par guce entity
+# Usage: guce generate -c guce-config.yml
+
+generator:
+  project:
+    name: guce-ef
+    groupId: ci.guce.app
+    version: 1.0.0
+    description: guce-ef - Application GUCE
+    projectType: application
+    basePackage: ci.guce.app.guceef
+database:
+  dialect: postgresql
+  host: localhost
+  port: 5432
+  dbName: gucedb
+  schema: public
+  user: efguce
+  password: '12345678'
+  includeTables: []
+  excludeTables: []
+  typeOverrides: {}
+devDatabase:
+  dialect: postgresql
+  host: localhost
+  port: 5432
+  dbName: guce-ef
+  schema: public
+  user: guce-ef
+  password: changeme
+security:
+  authMode: oidc
+  provider: keycloak
+  model: rbac
+  realm: DEV
+  clientId: EFGUCE
+  roles:
+    - ROLE_ADMIN
+    - ROLE_USER
+    - ROLE_OPERATOR
+  permissions: {}
+  fieldSecurity: {}
+kafka:
+  enabled: false
+cache:
+  provider: none
+serviceDiscovery:
+  type: 'no'
+packaging: jar
+migration:
+  enabled: true
+  tool: liquibase
+entities:
+  Exchange:
+    tableName: exchange
+    label: Exchange
+    labelPlural: Exchanges
+    primaryKey: id
+    primaryKeyType: Long
+    sequenceName: SEQ_exchange
+    fields:
+      - name: version
+        type: Long
+        columnName: version
+      - name: bankApprovalDate
+        type: LocalDateTime
+        columnName: bank_approval_date
+      - name: operType
+        type: String
+        columnName: oper_type
+      - name: provenanceDestinationBank
+        type: String
+        columnName: provenance_destination_bank
+      - name: operation
+        type: String
+        columnName: operation
+      - name: cntryExpNam
+        type: String
+        columnName: cntry_exp_nam
+      - name: nationalityName
+        type: String
+        columnName: nationality_name
+      - name: countprovdestcode
+        type: String
+        columnName: countprovdestcode
+      - name: currencyPayCode
+        type: String
+        columnName: currency_pay_code
+      - name: authorizedBy
+        type: String
+        columnName: authorized_by
+      - name: tvfId
+        type: Long
+        columnName: tvf_id
+      - name: requestDate
+        type: LocalDateTime
+        columnName: request_date
+      - name: amountMentionedCurrency
+        type: BigDecimal
+        columnName: amount_mentioned_currency
+      - name: treatmentLevel
+        type: String
+        columnName: treatment_level
+      - name: regSeq
+        type: String
+        columnName: reg_seq
+      - name: sadIncoTerm
+        type: String
+        columnName: sad_inco_term
+      - name: finalCurrRate
+        type: BigDecimal
+        columnName: final_curr_rate
+      - name: exFeesPaidByExpAbroad
+        type: BigDecimal
+        columnName: ex_fees_paid_by_exp_abroad
+      - name: sadTypDec
+        type: String
+        columnName: sad_typ_dec
+      - name: registrationNumberBank
+        type: String
+        columnName: registration_number_bank
+      - name: accountbenef
+        type: String
+        columnName: accountbenef
+      - name: exportationTitleNo
+        type: String
+        columnName: exportation_title_no
+      - name: boardDate
+        type: LocalDateTime
+        columnName: board_date
+      - name: requestedBy
+        type: String
+        columnName: requested_by
+      - name: convertedCif
+        type: BigDecimal
+        columnName: converted_cif
+      - name: balanceAs
+        type: BigDecimal
+        columnName: balance_as
+      - name: currencyPayRate
+        type: BigDecimal
+        columnName: currency_pay_rate
+      - name: reqYer
+        type: Integer
+        columnName: req_yer
+      - name: tvfInstanceId
+        type: Long
+        columnName: tvf_instance_id
+      - name: basedOn
+        type: String
+        columnName: based_on
+      - name: tvfDate
+        type: LocalDateTime
+        columnName: tvf_date
+      - name: sadAttDat
+        type: LocalDateTime
+        columnName: sad_att_dat
+      - name: currencyName
+        type: String
+        columnName: currency_name
+      - name: exFeesPaidByExpCi
+        type: BigDecimal
+        columnName: ex_fees_paid_by_exp_ci
+      - name: approvalDate
+        type: LocalDateTime
+        columnName: approval_date
+      - name: tvfNumber
+        type: String
+        columnName: tvf_number
+      - name: geoArea
+        type: String
+        columnName: geo_area
+      - name: amountInLetter
+        type: String
+        columnName: amount_in_letter
+      - name: currencyCode
+        type: String
+        columnName: currency_code
+      - name: nationality
+        type: String
+        columnName: nationality
+      - name: sadInstanceId
+        type: Long
+        columnName: sad_instance_id
+      - name: cleranceOfficeCode
+        type: String
+        columnName: clerance_office_code
+      - name: registrationDateBank
+        type: LocalDateTime
+        columnName: registration_date_bank
+      - name: resident
+        type: Boolean
+        columnName: resident
+      - name: requestType
+        type: String
+        columnName: request_type
+      - name: domiciliationNumber
+        type: String
+        columnName: domiciliation_number
+      - name: departmentInCharge
+        type: String
+        columnName: department_in_charge
+      - name: geoAreaName
+        type: String
+        columnName: geo_area_name
+      - name: expirationDate
+        type: LocalDateTime
+        columnName: expiration_date
+      - name: commentHeader
+        type: String
+        columnName: comment_header
+      - name: sadStatus
+        type: String
+        columnName: sad_status
+      - name: lastTransactionDate
+        type: LocalDateTime
+        columnName: last_transaction_date
+      - name: userGroup
+        type: String
+        columnName: user_group
+      - name: domiciliationBankName
+        type: String
+        columnName: domiciliation_bank_name
+      - name: sadInvAmtFcx
+        type: BigDecimal
+        columnName: sad_inv_amt_fcx
+      - name: beneficiaryNameAddress
+        type: String
+        columnName: beneficiary_name_address
+      - name: countprovdestname
+        type: String
+        columnName: countprovdestname
+      - name: finalAmountDevise
+        type: BigDecimal
+        columnName: final_amount_devise
+      - name: countdestname
+        type: String
+        columnName: countdestname
+      - name: userOwner
+        type: String
+        columnName: user_owner
+      - name: domiciliationBankCode
+        type: String
+        columnName: domiciliation_bank_code
+      - name: domiciliationDate
+        type: LocalDateTime
+        columnName: domiciliation_date
+      - name: importFrom
+        type: String
+        columnName: import_from
+      - name: finalCurrCode
+        type: String
+        columnName: final_curr_code
+      - name: currencyRate
+        type: BigDecimal
+        columnName: currency_rate
+      - name: countdestcode
+        type: String
+        columnName: countdestcode
+      - name: numberAtt
+        type: String
+        columnName: number_att
+      - name: sadAttCod
+        type: String
+        columnName: sad_att_cod
+      - name: finalAmount
+        type: BigDecimal
+        columnName: final_amount
+      - name: evaluationReport
+        type: String
+        columnName: evaluation_report
+      - name: bankCode
+        type: String
+        columnName: bank_code
+      - name: cntryExpCod
+        type: String
+        columnName: cntry_exp_cod
+      - name: sadAttRef
+        type: String
+        columnName: sad_att_ref
+      - name: cleranceOfficeName
+        type: String
+        columnName: clerance_office_name
+      - name: declarationNumber
+        type: String
+        columnName: declaration_number
+      - name: operTypeName
+        type: String
+        columnName: oper_type_name
+      - name: comments
+        type: String
+        columnName: comments
+      - name: declarationSerial
+        type: String
+        columnName: declaration_serial
+      - name: importerNameAddress
+        type: String
+        columnName: importer_name_address
+      - name: declarationId
+        type: Long
+        columnName: declaration_id
+      - name: amountNationalCurrency
+        type: BigDecimal
+        columnName: amount_national_currency
+      - name: importerCode
+        type: String
+        columnName: importer_code
+      - name: benefAddr
+        type: String
+        columnName: benef_addr
+      - name: exporterCode
+        type: String
+        columnName: exporter_code
+      - name: currencyPayName
+        type: String
+        columnName: currency_pay_name
+      - name: bnkaccnumcreddebited
+        type: String
+        columnName: bnkaccnumcreddebited
+      - name: authorizationDate
+        type: LocalDateTime
+        columnName: authorization_date
+      - name: sadTtlAmtCif
+        type: BigDecimal
+        columnName: sad_ttl_amt_cif
+      - name: goodsValuesInXof
+        type: BigDecimal
+        columnName: goods_values_in_xof
+      - name: numberOfexecutions
+        type: Integer
+        columnName: number_ofexecutions
+      - name: amountFinalInLetter
+        type: String
+        columnName: amount_final_in_letter
+      - name: requestNo
+        type: String
+        columnName: request_no
+      - name: declarantCode
+        type: String
+        columnName: declarant_code
+      - name: exporterNameAddress
+        type: String
+        columnName: exporter_name_address
+      - name: benefName
+        type: String
+        columnName: benef_name
+      - name: approvedBy
+        type: String
+        columnName: approved_by
+      - name: status
+        type: String
+        columnName: status
+      - name: declarantNameAddress
+        type: String
+        columnName: declarant_name_address
+      - name: reqSeq
+        type: String
+        columnName: req_seq
+      - name: year
+        type: Integer
+        columnName: year
+      - name: declarationDate
+        type: LocalDateTime
+        columnName: declaration_date
+      - name: bankName
+        type: String
+        columnName: bank_name
+      - name: isFinalAmount
+        type: Boolean
+        columnName: is_final_amount
+      - name: decRmgBalAmt
+        type: BigDecimal
+        columnName: dec_rmg_bal_amt
+      - name: decRmgBalAmtNat
+        type: BigDecimal
+        columnName: dec_rmg_bal_amt_nat
+      - name: decRmgBalTransAmt
+        type: BigDecimal
+        columnName: dec_rmg_bal_trans_amt
+      - name: decRmgBalTransAmtNat
+        type: BigDecimal
+        columnName: dec_rmg_bal_trans_amt_nat
+      - name: areaCode
+        type: String
+        columnName: area_code
+      - name: countryCode
+        type: String
+        columnName: country_code
+      - name: areaName
+        type: String
+        columnName: area_name
+      - name: countryName
+        type: String
+        columnName: country_name
+      - name: isReleaseOrder
+        type: Boolean
+        columnName: is_release_order
+      - name: specialImporter
+        type: String
+        columnName: special_importer
+      - name: repatDate
+        type: LocalDateTime
+        columnName: repat_date
+      - name: repatDelay
+        type: Integer
+        columnName: repat_delay
+      - name: newDate
+        type: LocalDateTime
+        columnName: new_date
+      - name: repatDateExpired
+        type: Boolean
+        columnName: repat_date_expired
+      - name: firstRepatRef
+        type: String
+        columnName: first_repat_ref
+      - name: isPrvnceDestntnBankAutoSet
+        type: Boolean
+        columnName: is_prvnce_destntn_bank_auto_set
+      - name: isPrvnceDestntnCountryAutoSet
+        type: Boolean
+        columnName: is_prvnce_destntn_country_auto_set
+      - name: accountBenefSubInfoBankCod
+        type: String
+        columnName: account_benef_sub_info_bank_cod
+      - name: accountBenefSubInfoBranchCod
+        type: String
+        columnName: account_benef_sub_info_branch_cod
+      - name: accountBenefSubInfoNmbrAccnt
+        type: String
+        columnName: account_benef_sub_info_nmbr_accnt
+      - name: accountBenefSubInfoRibKey
+        type: String
+        columnName: account_benef_sub_info_rib_key
+      - name: impMail
+        type: String
+        columnName: imp_mail
+      - name: decMail
+        type: String
+        columnName: dec_mail
+      - name: isSentToFtp
+        type: Boolean
+        columnName: is_sent_to_ftp
+      - name: sentToFtpDate
+        type: LocalDateTime
+        columnName: sent_to_ftp_date
+      - name: numRetries
+        type: Integer
+        columnName: num_retries
+      - name: reachedMaxTries
+        type: Boolean
+        columnName: reached_max_tries
+      - name: sentToSydamDate
+        type: LocalDateTime
+        columnName: sent_to_sydam_date
+      - name: gwsMsg
+        type: String
+        columnName: gws_msg
+      - name: state
+        type: String
+        columnName: state
+      - name: settlmntMode
+        type: String
+        columnName: settlmnt_mode
+      - name: wasLasttrySndTsydmSucss
+        type: Boolean
+        columnName: was_lasttry_snd_tsydm_sucss
+      - name: lasttrySndTsydmdate
+        type: LocalDateTime
+        columnName: lasttry_snd_tsydmdate
+      - name: stateAftrUpdtsndg
+        type: String
+        columnName: state_aftr_updtsndg
+      - name: gwsMsgAftrUpdtsndg
+        type: String
+        columnName: gws_msg_aftr_updtsndg
+      - name: expMail
+        type: String
+        columnName: exp_mail
+      - name: execMod
+        type: String
+        columnName: exec_mod
+      - name: goodsCategory
+        type: String
+        columnName: goods_category
+      - name: ttType
+        type: String
+        columnName: tt_type
+      - name: letterOfCredit
+        type: String
+        columnName: letter_of_credit
+    ui:
+      list:
+        columns:
+          - version
+          - bankApprovalDate
+          - operType
+          - provenanceDestinationBank
+          - operation
+          - cntryExpNam
+        sortable: true
+        searchable: true
+      form:
+        tabs:
+          - name: general
+            label: Informations générales
+            fields: >-
+              version, bankApprovalDate, operType, provenanceDestinationBank, operation, cntryExpNam, nationalityName,
+              countprovdestcode, currencyPayCode, authorizedBy, tvfId, requestDate, amountMentionedCurrency,
+              treatmentLevel, regSeq, sadIncoTerm, finalCurrRate, exFeesPaidByExpAbroad, sadTypDec,
+              registrationNumberBank, accountbenef, exportationTitleNo, boardDate, requestedBy, convertedCif, balanceAs,
+              currencyPayRate, reqYer, tvfInstanceId, basedOn, tvfDate, sadAttDat, currencyName, exFeesPaidByExpCi,
+              approvalDate, tvfNumber, geoArea, amountInLetter, currencyCode, nationality, sadInstanceId,
+              cleranceOfficeCode, registrationDateBank, resident, requestType, domiciliationNumber, departmentInCharge,
+              geoAreaName, expirationDate, commentHeader, sadStatus, lastTransactionDate, userGroup,
+              domiciliationBankName, sadInvAmtFcx, beneficiaryNameAddress, countprovdestname, finalAmountDevise,
+              countdestname, userOwner, domiciliationBankCode, domiciliationDate, importFrom, finalCurrCode,
+              currencyRate, countdestcode, numberAtt, sadAttCod, finalAmount, evaluationReport, bankCode, cntryExpCod,
+              sadAttRef, cleranceOfficeName, declarationNumber, operTypeName, comments, declarationSerial,
+              importerNameAddress, declarationId, amountNationalCurrency, importerCode, benefAddr, exporterCode,
+              currencyPayName, bnkaccnumcreddebited, authorizationDate, sadTtlAmtCif, goodsValuesInXof,
+              numberOfexecutions, amountFinalInLetter, requestNo, declarantCode, exporterNameAddress, benefName,
+              approvedBy, status, declarantNameAddress, reqSeq, year, declarationDate, bankName, isFinalAmount,
+              decRmgBalAmt, decRmgBalAmtNat, decRmgBalTransAmt, decRmgBalTransAmtNat, areaCode, countryCode, areaName,
+              countryName, isReleaseOrder, specialImporter, repatDate, repatDelay, newDate, repatDateExpired,
+              firstRepatRef, isPrvnceDestntnBankAutoSet, isPrvnceDestntnCountryAutoSet, accountBenefSubInfoBankCod,
+              accountBenefSubInfoBranchCod, accountBenefSubInfoNmbrAccnt, accountBenefSubInfoRibKey, impMail, decMail,
+              isSentToFtp, sentToFtpDate, numRetries, reachedMaxTries, sentToSydamDate, gwsMsg, state, settlmntMode,
+              wasLasttrySndTsydmSucss, lasttrySndTsydmdate, stateAftrUpdtsndg, gwsMsgAftrUpdtsndg, expMail, execMod,
+              goodsCategory, ttType, letterOfCredit
+    audit:
+      enabled: true
+      mode: all
+      trackAccess: false
+    changelogDate: '20261204105231'
+    liquibase:
+      enabled: true
+      type: createTable
+observability:
+  logging:
+    format: json
+    correlationId: true
+  metrics:
+    enabled: true
+    businessMetrics: []
+  dashboard:
+    enabled: true
+generation:
+  outputDir: D:\Modules\guce-ef
+  artifacts:
+    backend: true
+    frontend: true
+    docker: true
+    cicd: true
+    docs: true
+conventions:
+  naming: camelCase
+  pagination:
+    defaultSize: 10
+    maxSize: 100
+attachments:
+  storage:
+    driver: database

@@ -1,0 +1,46 @@
+# ─────────────────────────────────────────────────────────────────────
+# .dockerignore — applies to the frontend Docker build, whose context is the
+# repo root (see docker-compose: `context: .` + `dockerfile:
+# guce-ef-frontend/Dockerfile`).
+#
+# Keep the context lean and never leak host artifacts or secrets into the
+# image:
+#   - node_modules carries host-arch / glibc-vs-musl native binaries (incl.
+#     the SWC .node) that would clobber the deps freshly installed in the
+#     image's deps stage;
+#   - .next is a stale host build, rebuilt inside the image;
+#   - .env* may hold secrets — runtime config comes from compose/env instead.
+# Everything pnpm needs (root manifests + guce-ef-frontend
+# sources) stays in the context.
+# ─────────────────────────────────────────────────────────────────────
+
+# Dependencies & build output — reinstalled / rebuilt inside the image
+**/node_modules
+**/.next
+**/out
+**/dist
+**/build
+
+# The backend module is irrelevant to the frontend build context
+guce-ef-backend
+
+# VCS / IDE / OS noise
+.git
+.gitignore
+.gitattributes
+**/.idea
+**/.vscode
+**/.DS_Store
+
+# Secrets & local env — the image gets its config from compose/runtime env
+**/.env
+**/.env.*
+!**/.env.example
+
+# Logs, coverage, GUCE metadata, infra files not needed at build time
+**/*.log
+**/npm-debug.log*
+**/coverage
+**/.guce
+docker-compose.yml
+**/Dockerfile

@@ -1,0 +1,173 @@
+{
+  "public": {
+    "landing": {
+      "title": "guce-ef",
+      "subtitle": "guce-ef - Application GUCE",
+      "cta": "Accéder à mon espace"
+    }
+  },
+  "dashboard": {
+    "welcome": "Bienvenue, {name}",
+    "subtitle": "Vue d'ensemble de votre espace guce-ef."
+  },
+  "common": {
+    "actions": {
+      "create": "Créer",
+      "list": "Liste",
+      "save": "Enregistrer",
+      "cancel": "Annuler",
+      "delete": "Supprimer",
+      "edit": "Modifier",
+      "view": "Voir",
+      "search": "Rechercher",
+      "reset": "Réinitialiser",
+      "export": "Exporter",
+      "back": "Retour"
+    },
+    "messages": {
+      "loading": "Chargement…",
+      "error": "Une erreur est survenue.",
+      "noResults": "Aucun résultat.",
+      "saved": "Enregistré avec succès.",
+      "deleted": "Supprimé avec succès.",
+      "confirmDelete": "Confirmer la suppression ?"
+    },
+    "forms": {
+      "required": "Obligatoire",
+      "optional": "Optionnel",
+      "invalid": "Valeur invalide"
+    },
+    "draft": {
+      "available": "Un brouillon non sauvegardé est disponible pour ce formulaire.",
+      "restore": "Restaurer",
+      "discard": "Effacer",
+      "quotaWarning": "Le stockage local est plein — les saisies ne sont plus sauvegardées en brouillon. Pensez à valider rapidement.",
+      "unavailableWarning": "Le navigateur n'autorise pas le stockage local — votre saisie ne sera pas conservée en cas de rechargement.",
+      "crossTabWarning": "Ce formulaire a été modifié dans un autre onglet."
+    },
+    "leaveGuard": {
+      "title": "Modifications non enregistrées",
+      "body": "Vous avez des modifications non sauvegardées sur ce formulaire. Que souhaitez-vous faire ?",
+      "stay": "Rester sur la page",
+      "leave": "Quitter",
+      "leaveAndDiscard": "Quitter et effacer le brouillon"
+    }
+  },
+  "auth": {
+    "signIn": "Se connecter",
+    "signOut": "Se déconnecter",
+    "profile": "Voir profil",
+    "changePassword": "Changer mot de passe",
+    "forbidden": "Accès refusé",
+    "sessionExpired": "Votre session a expiré, veuillez vous reconnecter."
+  },
+  "signin": {
+    "title": "Connexion aux services GUCE",
+    "intro": "Pour accéder aux services GUCE, vous devez être un utilisateur enregistré dans le portail GUCE. Veuillez saisir vos paramètres de connexion ci-dessous.",
+    "username": "Utilisateur",
+    "password": "Mot de passe",
+    "forgotPassword": "Mot de passe oublié",
+    "submit": "Connexion",
+    "submitting": "Connexion…",
+    "requestAccount": "Demande de compte",
+    "rights": "GUCE CI. Tous droits réservés.",
+    "invalidCredentials": "Identifiants invalides."
+  },
+  "layout": {
+    "skipToContent": "Aller au contenu principal",
+    "openNavigation": "Ouvrir la navigation",
+    "userMenu": "Ouvrir le menu utilisateur",
+    "mainNavigation": "Navigation principale",
+    "dashboard": "Tableau de bord",
+    "localeSwitcher": "Changer de langue",
+    "themeToLight": "Passer en mode clair",
+    "themeToDark": "Passer en mode sombre",
+    "helpdesk": "Besoin d’aide ? Contactez le HelpDesk GUCE",
+    "helpdeskPhone": "+225 27 20 25 25 25",
+    "menu": "Menu"
+  },
+  "footer": {
+    "cgu": "CGU",
+    "privacy": "Confidentialité"
+  },
+  "workflow": {
+    "history": {
+      "tab": "Historique",
+      "empty": "Aucun mouvement enregistré.",
+      "error": "Impossible de charger l'historique.",
+      "count": "{count, plural, =0 {aucun mouvement} =1 {1 mouvement} other {# mouvements}}",
+      "creation": "Création",
+      "deletion": "Suppression"
+    }
+  },
+  "validation": {
+    "generic": "Valeur invalide.",
+    "NotBlank": "Ce champ est obligatoire.",
+    "NotNull": "Ce champ est obligatoire.",
+    "NotEmpty": "Ce champ est obligatoire.",
+    "Size": "La valeur doit faire entre {min} et {max} caractères.",
+    "Min": "La valeur doit être supérieure ou égale à {value}.",
+    "Max": "La valeur doit être inférieure ou égale à {value}.",
+    "DecimalMin": "La valeur doit être supérieure ou égale à {value}.",
+    "DecimalMax": "La valeur doit être inférieure ou égale à {value}.",
+    "Positive": "La valeur doit être strictement positive.",
+    "PositiveOrZero": "La valeur doit être positive ou nulle.",
+    "Negative": "La valeur doit être strictement négative.",
+    "NegativeOrZero": "La valeur doit être négative ou nulle.",
+    "Email": "Adresse e-mail invalide.",
+    "Pattern": "Format invalide.",
+    "Digits": "Format numérique invalide (max {integer} chiffres, {fraction} décimales).",
+    "Past": "La date doit être dans le passé.",
+    "PastOrPresent": "La date doit être passée ou présente.",
+    "Future": "La date doit être dans le futur.",
+    "FutureOrPresent": "La date doit être présente ou future.",
+    "AssertTrue": "Cette case doit être cochée.",
+    "AssertFalse": "Cette case ne doit pas être cochée."
+  },
+  "error": {
+    "generic": "Une erreur est survenue.",
+    "network": "Impossible de joindre le serveur.",
+    "notFound": "Ressource introuvable.",
+    "accessDenied": "Accès refusé.",
+    "badRequest": "Requête invalide.",
+    "conflict": "Conflit avec l'état actuel de la ressource.",
+    "internal": "Une erreur interne est survenue.",
+    "validation": {
+      "body": "Veuillez corriger les {count, plural, =1 {1 erreur} other {# erreurs}} ci-dessous.",
+      "constraint": "Contrainte de validation violée.",
+      "businessRule": "Règles métier non respectées ({count, plural, =1 {1 erreur} other {# erreurs}}).",
+      "generic": "Validation échouée."
+    },
+    "workflow": {
+      "invalidTransition": "Cette transition n'est pas autorisée.",
+      "unknownAction": "Action « {action} » inconnue pour {entityType}.",
+      "invalidSourceStatus": "Action « {operation} » impossible depuis l'état « {status} ».",
+      "missingRole": "Vous n'avez pas les droits requis pour cette action.",
+      "preconditionFailed": "Conditions préalables non remplies pour « {operation} ».",
+      "nothingToRollback": "Aucun mouvement à annuler."
+    },
+    "rimm": {
+      "unresolved": "Code(s) introuvable(s) dans le référentiel : {fields}.",
+      "unavailable": "Le service référentiel est temporairement indisponible (alias {alias})."
+    },
+    "attachment": {
+      "empty": "Le fichier sélectionné est vide.",
+      "tooLarge": "Le fichier dépasse la taille maximale autorisée ({maxSizeMb} Mo).",
+      "invalidExtension": "Extension non autorisée. Extensions acceptées : {allowed}.",
+      "corrupted": "Le contenu du fichier ne correspond pas à son extension.",
+      "notFound": "Pièce jointe introuvable.",
+      "malformedMultipart": "Requête multipart malformée."
+    }
+  },
+  "attachment": {
+    "download": "Télécharger",
+    "upload": {
+      "dropzone": "Glissez-déposez ou cliquez pour parcourir",
+      "constraints": "Formats : {extensions} · Taille max : {maxSizeMb} Mo",
+      "clear": "Retirer"
+    },
+    "edit": {
+      "noFileReplacement": "Pour remplacer le fichier, supprimez-le puis ajoutez-en un nouveau."
+    }
+  }
+}

@@ -1,0 +1,17 @@
+packages:
+  - 'guce-ef-frontend'
+  # Reserved for future shared packages (typed API client generated from
+  # OpenAPI, shared MUI components, i18n bundles, etc.).
+  - 'packages/*'
+
+# pnpm 11 ne lance plus les scripts de build des dépendances par défaut
+# (durcissement supply-chain) et a remplacé l'ancien `onlyBuiltDependencies`
+# par `allowBuilds` (map nom → booléen). Sans cette allow-list, pnpm injecte
+# des placeholders « set this to true or false » dans ce fichier et ré-émet
+# ERR_PNPM_IGNORED_BUILDS. On autorise les paquets natifs légitimes du frontend.
+allowBuilds:
+  '@parcel/watcher': true
+  '@swc/core': true
+  esbuild: true
+  sharp: true
+  unrs-resolver: true

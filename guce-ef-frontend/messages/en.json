@@ -1,0 +1,173 @@
+{
+  "public": {
+    "landing": {
+      "title": "guce-ef",
+      "subtitle": "guce-ef - Application GUCE",
+      "cta": "Sign in"
+    }
+  },
+  "dashboard": {
+    "welcome": "Welcome, {name}",
+    "subtitle": "Overview of your guce-ef workspace."
+  },
+  "common": {
+    "actions": {
+      "create": "Create",
+      "list": "List",
+      "save": "Save",
+      "cancel": "Cancel",
+      "delete": "Delete",
+      "edit": "Edit",
+      "view": "View",
+      "search": "Search",
+      "reset": "Reset",
+      "export": "Export",
+      "back": "Back"
+    },
+    "messages": {
+      "loading": "Loading…",
+      "error": "An error occurred.",
+      "noResults": "No results.",
+      "saved": "Saved successfully.",
+      "deleted": "Deleted successfully.",
+      "confirmDelete": "Confirm deletion?"
+    },
+    "forms": {
+      "required": "Required",
+      "optional": "Optional",
+      "invalid": "Invalid value"
+    },
+    "draft": {
+      "available": "An unsaved draft is available for this form.",
+      "restore": "Restore",
+      "discard": "Discard",
+      "quotaWarning": "Local storage is full — entries are no longer being saved as drafts. Please submit soon.",
+      "unavailableWarning": "The browser does not allow local storage — your input will not be preserved on reload.",
+      "crossTabWarning": "This form has been modified in another tab."
+    },
+    "leaveGuard": {
+      "title": "Unsaved changes",
+      "body": "You have unsaved changes on this form. What would you like to do?",
+      "stay": "Stay on this page",
+      "leave": "Leave",
+      "leaveAndDiscard": "Leave and discard draft"
+    }
+  },
+  "auth": {
+    "signIn": "Sign in",
+    "signOut": "Sign out",
+    "profile": "View profile",
+    "changePassword": "Change password",
+    "forbidden": "Access denied",
+    "sessionExpired": "Your session has expired, please sign in again."
+  },
+  "signin": {
+    "title": "Sign in to GUCE services",
+    "intro": "To access GUCE services, you must be a registered user of the GUCE portal. Please enter your credentials below.",
+    "username": "Username",
+    "password": "Password",
+    "forgotPassword": "Forgot password",
+    "submit": "Sign in",
+    "submitting": "Signing in…",
+    "requestAccount": "Request an account",
+    "rights": "GUCE CI. All rights reserved.",
+    "invalidCredentials": "Invalid credentials."
+  },
+  "layout": {
+    "skipToContent": "Skip to main content",
+    "openNavigation": "Open navigation",
+    "userMenu": "Open user menu",
+    "mainNavigation": "Main navigation",
+    "dashboard": "Dashboard",
+    "localeSwitcher": "Change language",
+    "themeToLight": "Switch to light mode",
+    "themeToDark": "Switch to dark mode",
+    "helpdesk": "Need help? Contact the GUCE HelpDesk",
+    "helpdeskPhone": "+225 27 20 25 25 25",
+    "menu": "Menu"
+  },
+  "footer": {
+    "cgu": "Terms",
+    "privacy": "Privacy"
+  },
+  "workflow": {
+    "history": {
+      "tab": "History",
+      "empty": "No movement recorded.",
+      "error": "Could not load history.",
+      "count": "{count, plural, =0 {no movements} =1 {1 movement} other {# movements}}",
+      "creation": "Creation",
+      "deletion": "Deletion"
+    }
+  },
+  "validation": {
+    "generic": "Invalid value.",
+    "NotBlank": "This field is required.",
+    "NotNull": "This field is required.",
+    "NotEmpty": "This field is required.",
+    "Size": "Value must be between {min} and {max} characters.",
+    "Min": "Value must be greater than or equal to {value}.",
+    "Max": "Value must be less than or equal to {value}.",
+    "DecimalMin": "Value must be greater than or equal to {value}.",
+    "DecimalMax": "Value must be less than or equal to {value}.",
+    "Positive": "Value must be strictly positive.",
+    "PositiveOrZero": "Value must be positive or zero.",
+    "Negative": "Value must be strictly negative.",
+    "NegativeOrZero": "Value must be negative or zero.",
+    "Email": "Invalid email address.",
+    "Pattern": "Invalid format.",
+    "Digits": "Invalid numeric format (max {integer} integer digits, {fraction} decimals).",
+    "Past": "Date must be in the past.",
+    "PastOrPresent": "Date must be past or present.",
+    "Future": "Date must be in the future.",
+    "FutureOrPresent": "Date must be present or future.",
+    "AssertTrue": "This box must be checked.",
+    "AssertFalse": "This box must not be checked."
+  },
+  "error": {
+    "generic": "An error occurred.",
+    "network": "Unable to reach the server.",
+    "notFound": "Resource not found.",
+    "accessDenied": "Access denied.",
+    "badRequest": "Invalid request.",
+    "conflict": "Conflict with the current state of the resource.",
+    "internal": "An internal error occurred.",
+    "validation": {
+      "body": "Please fix the {count, plural, =1 {1 error} other {# errors}} below.",
+      "constraint": "Validation constraint violated.",
+      "businessRule": "Business rules not satisfied ({count, plural, =1 {1 error} other {# errors}}).",
+      "generic": "Validation failed."
+    },
+    "workflow": {
+      "invalidTransition": "This transition is not allowed.",
+      "unknownAction": "Unknown action \"{action}\" for {entityType}.",
+      "invalidSourceStatus": "Action \"{operation}\" not allowed from status \"{status}\".",
+      "missingRole": "You do not have the required permissions for this action.",
+      "preconditionFailed": "Preconditions not met for \"{operation}\".",
+      "nothingToRollback": "No movement to roll back."
+    },
+    "rimm": {
+      "unresolved": "Code(s) not found in the reference data: {fields}.",
+      "unavailable": "The reference data service is temporarily unavailable (alias {alias})."
+    },
+    "attachment": {
+      "empty": "The selected file is empty.",
+      "tooLarge": "The file exceeds the maximum allowed size ({maxSizeMb} MB).",
+      "invalidExtension": "Extension not allowed. Accepted extensions: {allowed}.",
+      "corrupted": "The file content does not match its extension.",
+      "notFound": "Attachment not found.",
+      "malformedMultipart": "Malformed multipart request."
+    }
+  },
+  "attachment": {
+    "download": "Download",
+    "upload": {
+      "dropzone": "Drag and drop or click to browse",
+      "constraints": "Formats: {extensions} · Max size: {maxSizeMb} MB",
+      "clear": "Remove"
+    },
+    "edit": {
+      "noFileReplacement": "To replace the file, delete it and add a new one."
+    }
+  }
+}

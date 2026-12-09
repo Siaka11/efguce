@@ -1,0 +1,114 @@
+
+version: '3.9'
+
+services:
+  # ============================================
+  # Backend - Spring Boot Groovy
+  # ============================================
+  backend:
+    build:
+      context: ./guce-ef-backend
+      dockerfile: Dockerfile
+    image: guce-ef-backend:${VERSION:-latest}
+    container_name: guce-ef-backend
+    ports:
+      - "${BACKEND_PORT:-8080}:8080"
+    environment:
+      - SPRING_PROFILES_ACTIVE=${SPRING_PROFILE:-dev}
+      - DB_URL=jdbc:postgresql://postgres-db:5432/gucedb
+      - DB_USER=${DB_USER:-efguce}
+      - DB_PASSWORD=${DB_PASSWORD:-12345678}
+      - KEYCLOAK_ISSUER_URI=http://keycloak:8182/realms/dev
+      - KEYCLOAK_JWK_URI=http://keycloak:8080/realms/dev/protocol/openid-connect/certs
+      - CORS_ORIGINS=http://localhost:3000
+    depends_on:
+      postgres-db:
+        condition: service_healthy
+    networks:
+      - guce-ef-network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8182/guce-ef/actuator/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+
+  # ============================================
+  # Frontend - Next.js 16 (App Router, standalone Node runtime)
+  # Build context = repo root so pnpm can resolve the workspace lockfile.
+  # The Dockerfile itself lives inside guce-ef-frontend/ — the
+  # `dockerfile:` path is relative to the context, so the context stays root.
+  # ============================================
+  frontend:
+    build:
+      context: .
+      dockerfile: guce-ef-frontend/Dockerfile
+    image: guce-ef-frontend:${VERSION:-latest}
+    container_name: guce-ef-frontend
+    ports:
+      - "${FRONTEND_PORT:-3000}:3000"
+    environment:
+      # Server-side fetch from RSC + server actions hits the backend over the
+      # internal Docker network — no proxy hop needed. Authentication state
+      # lives in an httpOnly cookie set by the backend's AuthController, so
+      # the frontend has nothing else to configure.
+      - BACKEND_INTERNAL_URL=http://backend:8080/guce-ef
+      # Browser calls hit /api/* on the Next.js origin; the next.config.ts
+      # rewrite forwards them to ${BACKEND_URL}/guce-ef/api/*.
+      # With no Nginx in front, this must point at the backend service over
+      # the compose network (next.config appends the context path itself).
+      - BACKEND_URL=http://backend:8080
+    depends_on:
+      - backend
+    networks:
+      - guce-ef-network
+    restart: unless-stopped
+
+  # ============================================
+  # PostgreSQL Database
+  # ============================================
+  postgres-db:
+    image: postgres:16-alpine
+    container_name: guce-ef-postgres
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    environment:
+      - POSTGRES_DB=gucedb
+      - POSTGRES_USER=${DB_USER:-efguce}
+      - POSTGRES_PASSWORD=${DB_PASSWORD:-12345678}
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    networks:
+      - guce-ef-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-efguce} -d gucedb"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+
+
+
+  # ============================================
+  # Keycloak (Authentication & Authorization)
+  # ============================================
+  keycloak:
+    image: quay.io/keycloak/keycloak:23.0.4
+    container_name: guce-ef-keycloak
+    command: start-dev
+    ports:
+      - "${KEYCLOAK_PORT:-8180}:8080"
+    environment:
+      - KEYCLOAK_ADMIN=admin
+      - KEYCLOAK_ADMIN_PASSWORD=${KEYCLOAK_ADMIN_PASSWORD:-admin}
+    networks:
+      - guce-ef-network
+    restart: unless-stopped
+
+volumes:
+  postgres-data:
+
+networks:
+  guce-ef-network:
+    driver: bridge

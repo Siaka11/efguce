@@ -1,0 +1,34 @@
+{
+  "name": "guce-ef",
+  "version": "1.0.0",
+  "private": true,
+  "description": "guce-ef - Application GUCE",
+  "packageManager": "pnpm@11.5.1",
+  "engines": {
+    "node": ">=22.18.0",
+    "pnpm": ">=11.0.0"
+  },
+  "scripts": {
+    "dev": "pnpm --filter guce-ef-frontend dev",
+    "build": "pnpm --filter guce-ef-frontend build",
+    "preview": "pnpm --filter guce-ef-frontend preview",
+    "lint": "pnpm --filter guce-ef-frontend lint",
+    "test": "pnpm --filter guce-ef-frontend test",
+    "format": "pnpm --filter guce-ef-frontend format",
+    "dev:all": "concurrently -k -n backend,frontend -c blue,green \"pnpm backend:run\" \"pnpm dev\"",
+    "dev:dev-auth": "cross-env NEXT_PUBLIC_DEV_AUTH=true pnpm --filter guce-ef-frontend dev",
+    "dev:all:dev-auth": "concurrently -k -n backend,frontend -c blue,green \"pnpm backend:run:dev-auth\" \"pnpm dev:dev-auth\"",
+    "clean": "pnpm -r exec rm -rf node_modules dist",
+    "backend:run": "node scripts/gradle.mjs bootRun --args=\"--spring.profiles.active=dev\"",
+    "backend:run:dev-auth": "node scripts/gradle.mjs bootRun --args=\"--spring.profiles.active=dev,dev-auth\"",
+    "backend:build": "node scripts/gradle.mjs clean build",
+    "backend:test": "node scripts/gradle.mjs test",
+    "docker:build": "node scripts/docker-publish.mjs --no-push",
+    "docker:push": "node scripts/docker-publish.mjs --no-build",
+    "docker:publish": "node scripts/docker-publish.mjs"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0",
+    "cross-env": "^7.0.3"
+  }
+}

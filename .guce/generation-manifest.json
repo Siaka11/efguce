@@ -1,0 +1,935 @@
+{
+  "manifestVersion": 1,
+  "generatorVersion": "1.2.50",
+  "configVersion": null,
+  "projectName": "guce-ef",
+  "generatedAt": "2026-12-04T10:52:32.196Z",
+  "configHash": "2019214655d027e7146366ca3b4d63100a0c00e96858166d920968210494733b",
+  "durationMs": null,
+  "summary": {
+    "created": 1,
+    "updated": 14,
+    "unchanged": 14,
+    "skipped": 0,
+    "conflicts": 0
+  },
+  "files": {
+    "README.md": {
+      "sha256": "12e8f33f0c39515a22d8bbb8dd32e5dca87f476d87cb26fe57e6ace1ade901d9",
+      "templateRef": "app/templates/README.md.ejs",
+      "generator": "generate",
+      "generatedAt": "2026-12-04T09:43:20.401Z",
+      "size": 21845
+    },
+    "package.json": {
+      "sha256": "733305efc432240c2a75754718deb845a4116b683421e42b2488bf99fff513b6",
+      "templateRef": "app/templates/package.json.ejs",
+      "generator": "generate",
+      "generatedAt": "2026-12-04T09:43:20.419Z",
+      "size": 1518
+    },
+    "pnpm-workspace.yaml": {
+      "sha256": "141068e636d8f6bd12425e52bbd8d80aa278d9443cabfc388d87e855278d4b1b",
+      "templateRef": "app/templates/pnpm-workspace.yaml.ejs",
+      "generator": "generate",
+      "generatedAt": "2026-12-04T09:43:20.434Z",
+      "size": 686
+    },
+    "scripts/gradle.mjs": {
+      "sha256": "babaeffc7b189cdf5754572213d976f3b80c583ef71587c5b28de80a25ec1401",
+      "templateRef": "app/templates/scripts/gradle.mjs.ejs",
+      "generator": "generate",
+      "generatedAt": "2026-12-04T09:43:20.465Z",
+      "size": 2945
+    },
+    "scripts/docker-publish.mjs": {
+      "sha256": "6267b843f760dbe96d7c3e2a5339411a88509660cefc788db96a65b0cb7aa9e8",
+      "templateRef": "app/templates/scripts/docker-publish.mjs.ejs",
+      "generator": "generate",
+      "generatedAt": "2026-12-04T09:43:20.505Z",
+      "size": 5607
+    },
+    ".npmrc": {
+      "sha256": "2e5e5925d72325bda97da0acce70707b70e72a9f80bbb36657a9cd4a67e911f8",
+      "templateRef": "app/templates/_npmrc.ejs",
+      "generator": "generate",
+      "generatedAt": "2026-12-04T09:43:20.522Z",
+      "size": 1895
+    },
+    ".nvmrc": {
+      "sha256": "f14b4987904bcb5814e4459a057ed4d20f58a633152288a761214dcd28780b56",
+      "templateRef": "app/templates/_nvmrc.ejs",
+      "generator": "generate",
+      "generatedAt": "2026-12-04T09:43:20.527Z",
+      "size": 3
+    },
+    "guce-ef-backend/build.gradle": {
+      "sha256": "5ed5820e5f447835b73730a3b247a08cd1a7fe47c6c6dec8199f305066dacbbe",
+      "templateRef": "server/templates/build.gradle.ejs",
+      "generator": "server",
+      "generatedAt": "2026-12-04T09:43:20.553Z",
+      "size": 10458
+    },
+    "guce-ef-backend/src/main/resources/config/application.yml": {
+      "sha256": "a04ddbf481d96be58dabd9fcf718471c8f490d9c75ef8b273c3654606a642996",
+      "templateRef": "server/templates/application.yml.ejs",
+      "generator": "server",
+      "generatedAt": "2026-12-04T09:43:20.572Z",
+      "size": 6514
+    },
+    "guce-ef-backend/src/main/resources/config/application-dev.yml": {
+      "sha256": "22bf58ca60ae21347e01b7a42103a95246590f70274198dea9ec89c8949d4db8",
+      "templateRef": "server/templates/application-dev.yml.ejs",
+      "generator": "server",
+      "generatedAt": "2026-12-04T09:43:20.602Z",
+      "size": 3882
+    },
+    "guce-ef-backend/src/main/resources/config/application-prod.yml": {
+      "sha256": "088d422d5aeeb62c7b231760ad46c60365f9bcea87116cb2ca9ef479e127353b",
+      "templateRef": "server/templates/application-prod.yml.ejs",
+      "generator": "server",
+      "generatedAt": "2026-12-04T09:43:20.630Z",
+      "size": 2828
+    },
+    "guce-ef-backend/src/main/groovy/ci/guce/app/guceef/config/ActiveProfilesInfoContributor.groovy": {
+      "sha256": "c6f3515fa6b6cb35e214fdc65c3af12ec5e300285d3eb971afa0250704d1b336",
+      "templateRef": "server/templates/ActiveProfilesInfoContributor.groovy.ejs",
+      "generator": "server",
+      "generatedAt": "2026-12-04T09:43:20.648Z",
+      "size": 1334
+    },
+    "guce-ef-backend/src/main/groovy/ci/guce/app/guceef/exception/GlobalExceptionHandler.groovy": {
+      "sha256": "6302d3bae5abfa05902966fea920906f03517a4f18279d2084a1e6afaf24fd2b",
+      "templateRef": "server/templates/ExceptionHandler.groovy.ejs",
+      "generator": "server",
+      "generatedAt": "2026-12-04T09:43:20.670Z",
+      "size": 12510
+    },
+    "guce-ef-backend/src/main/groovy/ci/guce/app/guceef/config/CorrelationIdFilter.groovy": {
+      "sha256": "a2d06db806ccf1b7d8e7998e492a37b8dc53b68be6f4a903f6bc62800243fe5a",
+      "templateRef": "server/templates/CorrelationIdFilter.groovy.ejs",
+      "generator": "server",
+      "generatedAt": "2026-12-04T09:43:20.686Z",
+      "size": 1382
+    },
+    "guce-ef-backend/src/main/groovy/ci/guce/app/guceef/config/CacheConfig.groovy": {
+      "sha256": "670f09660b72416de69f3a18958125a4278a5e7e904d104a7ae20746ba2f7fa4",
+      "templateRef": "server/templates/CacheConfig.groovy.ejs",
+      "generator": "server",
+      "generatedAt": "2026-12-04T09:43:20.703Z",
+      "size": 925
+    },
+    "guce-ef-backend/src/test/groovy/ci/guce/app/guceef/GuceEfApplicationIntegrationTest.groovy": {
+      "sha256": "e94b1731ec9a61084fd270c7f60ffd3cb735566fcdb78590085a9eaff5485e45",
+      "templateRef": "server/templates/IntegrationTest.groovy.ejs",
+      "generator": "server",
+      "generatedAt": "2026-12-04T09:43:20.722Z",
+      "size": 2566
+    },
+    "guce-ef-backend/src/main/groovy/ci/guce/app/guceef/validation/Rule.groovy": {
+      "sha256": "8a0cd4c1e77f6964bd21c5d347c2eb50b210eba18113a13eb7bfe956bd595c92",
+      "templateRef": "server/templates/Rule.groovy.ejs",
+      "generator": "server",
+      "generatedAt": "2026-12-04T09:43:20.738Z",
+      "size": 1635
+    },
+    "guce-ef-backend/src/main/groovy/ci/guce/app/guceef/validation/Operation.groovy": {
+      "sha256": "470a03409f3ba0c8f823ac87d66ac9ad910915780fa2fbcf825fa4af3f2243bf",
+      "templateRef": "server/templates/Operation.groovy.ejs",
+      "generator": "server",
+      "generatedAt": "2026-12-04T09:43:20.751Z",
+      "size": 351
+    },
+    "guce-ef-backend/src/main/groovy/ci/guce/app/guceef/validation/RuleErrors.groovy": {
+      "sha256": "b8c24e670b0aa60a9a91f7a643df4de545dd4bfaed07645a191a66c2eea20522",
+      "templateRef": "server/templates/RuleErrors.groovy.ejs",
+      "generator": "server",
+      "generatedAt": "2026-12-04T09:43:20.767Z",
+      "size": 5207
+    },
+    "guce-ef-backend/src/main/groovy/ci/guce/app/guceef/validation/RuleContext.groovy": {
+      "sha256": "e09183dec02ac761d45759608ec44e2890655d12b629565102b73bf2dc6da452",
+      "templateRef": "server/templates/RuleContext.groovy.ejs",
+      "generator": "server",
+      "generatedAt": "2026-12-04T09:43:20.780Z",
+      "size": 2319
+    },
+    "guce-ef-backend/src/main/groovy/ci/guce/app/guceef/validation/RuleEngine.groovy": {
+      "sha256": "314dd3892dd5658a35748bc5cddd08a8177654b43091f36bbfbb15f9b74b1c4f",
+      "templateRef": "server/templates/RuleEngine.groovy.ejs",
+      "generator": "server",
+      "generatedAt": "2026-12-04T09:43:20.798Z",
+      "size": 4307
+    },
+    "guce-ef-backend/src/main/groovy/ci/guce/app/guceef/validation/RuleViolationException.groovy": {
+      "sha256": "1181e4a5fb123519cacc0e065b6d108c3bb89569ebf83ce5cb396ece46c00e93",
+      "templateRef": "server/templates/RuleViolationException.groovy.ejs",
+      "generator": "server",
+      "generatedAt": "2026-12-04T09:43:20.811Z",
+      "size": 1736
+    },
+    "guce-ef-backend/src/test/groovy/ci/guce/app/guceef/validation/RuleEngineSpec.groovy": {
+      "sha256": "4aeb7c4a9ab110018e5058ba3ddacca36f20fe6466639f559a5a332a0c791e3a",
+      "templateRef": "server/templates/RuleEngineSpec.groovy.ejs",
+      "generator": "server",
+      "generatedAt": "2026-12-04T09:43:20.832Z",
+      "size": 2132
+    },
+    "guce-ef-backend/src/main/groovy/ci/guce/app/guceef/security/GuceAuthProperties.groovy": {
+      "sha256": "39eb6731b8327a53043cc9c297c3b8249faf1fc93bccfe0b4a6c317b42f29ef2",
+      "templateRef": "security/templates/GuceAuthProperties.groovy.ejs",
+      "generator": "server",
+      "generatedAt": "2026-12-04T09:43:20.846Z",
+      "size": 2184
+    },
+    "guce-ef-backend/src/main/groovy/ci/guce/app/guceef/security/SecurityConfig.groovy": {
+      "sha256": "c0a43e0f66636e4d554296aca30cc939c5cd1634844bc489da1ab64081920dc9",
+      "templateRef": "security/templates/SecurityConfig.groovy.ejs",
+      "generator": "server",
+      "generatedAt": "2026-12-04T09:43:20.865Z",
+      "size": 5638
+    },
+    "guce-ef-backend/src/main/groovy/ci/guce/app/guceef/security/KeycloakRoleConverter.groovy": {
+      "sha256": "ccb7dbc775ca4e5d620c3ef106314b1f9f29537a1d72a645dbfc68c6cf4f5ea7",
+      "templateRef": "security/templates/KeycloakRoleConverter.groovy.ejs",
+      "generator": "server",
+      "generatedAt": "2026-12-04T09:43:20.879Z",
+      "size": 1654
+    },
+    "guce-ef-backend/src/main/groovy/ci/guce/app/guceef/security/AuthController.groovy": {
+      "sha256": "8b18f923bc949e887be569e71414df734cbb14a83c197fc9bd8291ee7382153a",
+      "templateRef": "security/templates/AuthController.groovy.ejs",
+      "generator": "server",
+      "generatedAt": "2026-12-04T09:43:20.894Z",
+      "size": 11100
+    },
+    "guce-ef-backend/src/main/groovy/ci/guce/app/guceef/audit/AuditService.groovy": {
+      "sha256": "e6b6f733e7a32c5ea9b078689cce78b86444b864d75290d22d5a31981ee18361",
+      "templateRef": "audit/templates/AuditService.groovy.ejs",
+      "generator": "server",
+      "generatedAt": "2026-12-04T09:43:20.911Z",
+      "size": 2882
+    },
+    "guce-ef-backend/src/main/groovy/ci/guce/app/guceef/audit/AuditLog.groovy": {
+      "sha256": "0a833ee7e0c31030a57714be7a74e8b5bbc7718aa5b3e017aee8f688950ee0a5",
+      "templateRef": "audit/templates/AuditLog.groovy.ejs",
+      "generator": "server",
+      "generatedAt": "2026-12-04T09:43:20.923Z",
+      "size": 1154
+    },
+    "guce-ef-backend/src/main/groovy/ci/guce/app/guceef/audit/AuditLogRepository.groovy": {
+      "sha256": "9d3f092ddd0a08911adabfe2b6a86cdd2fd79a35c239e18245c5a3472113c5fb",
+      "templateRef": null,
+      "generator": "server",
+      "generatedAt": "2026-12-04T09:43:20.933Z",
+      "size": 228
+    },
+    "guce-ef-backend/src/main/groovy/ci/guce/app/guceef/GuceEfApplication.groovy": {
+      "sha256": "5f28eb1bd25f72e66916ab5b8ac3a430149bd8f63bc5cdb7c1e6381ee4c059f2",
+      "templateRef": null,
+      "generator": "server",
+      "generatedAt": "2026-12-04T09:43:20.943Z",
+      "size": 298
+    },
+    "guce-ef-backend/settings.gradle": {
+      "sha256": "7e7f5510e53893f5d8ff0c2fcfe429005b20beb8a4b0edac822c4b3aabb228f1",
+      "templateRef": null,
+      "generator": "server",
+      "generatedAt": "2026-12-04T09:43:20.955Z",
+      "size": 37
+    },
+    "guce-ef-backend/gradlew": {
+      "sha256": "fb68debc1b1acf8ec55dc0d5e5495e1dedd0bd6b61f304bee61613eeb2bd9b92",
+      "templateRef": null,
+      "generator": "server",
+      "generatedAt": "2026-12-04T09:43:20.981Z",
+      "size": 8618
+    },
+    "guce-ef-backend/gradlew.bat": {
+      "sha256": "fedad02c18e266ec094995a5751b7fe1eb6e74f66bf75db64fae2e50eb22c234",
+      "templateRef": null,
+      "generator": "server",
+      "generatedAt": "2026-12-04T09:43:20.998Z",
+      "size": 2896
+    },
+    "guce-ef-backend/gradle/wrapper/gradle-wrapper.jar": {
+      "sha256": "8d39714b0b36ec75774714e1f5b05d36c09bb03315bbe015ed838a23c1eaa1b4",
+      "templateRef": null,
+      "generator": "server",
+      "generatedAt": "2026-12-04T09:43:21.018Z",
+      "size": 78897
+    },
+    "guce-ef-backend/gradle/wrapper/gradle-wrapper.properties": {
+      "sha256": "f855a38f15e05a8375ddb6ea469f2be1c1daec015ce8cc2ad23800e5dc7259e5",
+      "templateRef": null,
+      "generator": "server",
+      "generatedAt": "2026-12-04T09:43:21.032Z",
+      "size": 252
+    },
+    "guce-ef-backend/src/main/groovy/ci/guce/app/guceef/model/entity/Exchange.groovy": {
+      "sha256": "38de935b1f48b973869e5e8cec7265fe02ccde2a3fdb5091321dc23b06dc4afd",
+      "templateRef": "entity-server/templates/Entity.groovy.ejs",
+      "generator": "entity-server",
+      "generatedAt": "2026-12-04T10:52:31.438Z",
+      "size": 11875
+    },
+    "guce-ef-backend/src/main/groovy/ci/guce/app/guceef/repository/ExchangeRepository.groovy": {
+      "sha256": "d57fc44bae78c9708531421f66e19861182a97c2f536b95c6c1a4989bd6bab60",
+      "templateRef": "entity-server/templates/Repository.groovy.ejs",
+      "generator": "entity-server",
+      "generatedAt": "2026-12-04T10:52:31.461Z",
+      "size": 2826
+    },
+    "guce-ef-backend/src/main/groovy/ci/guce/app/guceef/dto/projection/partial/ExchangeWithoutChildrenProjection.groovy": {
+      "sha256": "2d4cd5325418e1f5e35815070bc4afd7ec94d0e52680e66ade7bed79e5b384c2",
+      "templateRef": "entity-server/templates/WithoutChildrenProjection.groovy.ejs",
+      "generator": "entity-server",
+      "generatedAt": "2026-12-04T10:52:31.481Z",
+      "size": 5378
+    },
+    "guce-ef-backend/src/test/groovy/ci/guce/app/guceef/repository/ExchangeRepositorySpec.groovy": {
+      "sha256": "a850994c079cb9cca4f727813d25705b9e0432534ec4549c30c8201590244002",
+      "templateRef": "entity-server/templates/RepositorySpec.groovy.ejs",
+      "generator": "entity-server",
+      "generatedAt": "2026-12-04T10:52:31.705Z",
+      "size": 9112
+    },
+    "guce-ef-backend/src/main/groovy/ci/guce/app/guceef/devauth/DevAuthConfig.groovy": {
+      "sha256": "4df4495fc959eefb583119871b30fa895cf1e975e0d07be31d8237c681702cef",
+      "templateRef": "dev-auth/templates/DevAuthConfig.groovy.ejs",
+      "generator": "dev-auth",
+      "generatedAt": "2026-12-04T09:43:21.141Z",
+      "size": 3539
+    },
+    "guce-ef-backend/src/main/groovy/ci/guce/app/guceef/devauth/DevAuthUsersProperties.groovy": {
+      "sha256": "53e0fad2ab59bc1b6f061eeb8062cd383ad1c8103fbdc22510f66636d1cdaa47",
+      "templateRef": "dev-auth/templates/DevAuthUsersProperties.groovy.ejs",
+      "generator": "dev-auth",
+      "generatedAt": "2026-12-04T09:43:21.158Z",
+      "size": 961
+    },
+    "guce-ef-backend/src/main/groovy/ci/guce/app/guceef/devauth/DevAuthController.groovy": {
+      "sha256": "3eb4618ea476c01f0397f770256e0f0a9ee1d21eebd0b32f3a897158fc926ac6",
+      "templateRef": "dev-auth/templates/DevAuthController.groovy.ejs",
+      "generator": "dev-auth",
+      "generatedAt": "2026-12-04T09:43:21.178Z",
+      "size": 6428
+    },
+    "guce-ef-backend/src/main/groovy/ci/guce/app/guceef/devauth/OptionalJwtAuthenticationFilter.groovy": {
+      "sha256": "ac92e5fef670c14f973dc75e0dccaaa13f1e49a35deb1980d43109119690cda8",
+      "templateRef": "dev-auth/templates/OptionalJwtAuthenticationFilter.groovy.ejs",
+      "generator": "dev-auth",
+      "generatedAt": "2026-12-04T09:43:21.195Z",
+      "size": 3558
+    },
+    "guce-ef-backend/src/main/groovy/ci/guce/app/guceef/devauth/DevAuthSecurityConfig.groovy": {
+      "sha256": "51049326cb8c49e2da8db6c03033737d8fb1bf7544da92d115af477d73075605",
+      "templateRef": "dev-auth/templates/DevAuthSecurityConfig.groovy.ejs",
+      "generator": "dev-auth",
+      "generatedAt": "2026-12-04T09:43:21.212Z",
+      "size": 3111
+    },
+    "guce-ef-backend/src/main/resources/application-dev-auth.yml": {
+      "sha256": "8aa43e2e48c412339ce811971896e54b40b515ba78283bfb0823f6ba21d6c431",
+      "templateRef": "dev-auth/templates/application-dev-auth.yml.ejs",
+      "generator": "dev-auth",
+      "generatedAt": "2026-12-04T09:43:21.225Z",
+      "size": 987
+    },
+    "guce-ef-frontend/lib/dev-auth.ts": {
+      "sha256": "f6a2c36a4429da3c9a5a6486aeed6c3076372ce6c7f35ccfd1827971b91fb781",
+      "templateRef": "dev-auth/templates/frontend/dev-auth.ts.ejs",
+      "generator": "dev-auth",
+      "generatedAt": "2026-12-04T09:43:21.241Z",
+      "size": 820
+    },
+    "guce-ef-frontend/components/auth/DevAuthPanel.tsx": {
+      "sha256": "9efd190118b5200084da663130869a866dffb50d6dbdfb7c9fcaf47d900636e8",
+      "templateRef": "dev-auth/templates/frontend/DevAuthPanel.tsx.ejs",
+      "generator": "dev-auth",
+      "generatedAt": "2026-12-04T09:43:21.261Z",
+      "size": 4002
+    },
+    "guce-ef-frontend/components/auth/DevAuthBanner.tsx": {
+      "sha256": "733730082689c43ce62e47dfd345c57dba2a00d709ef3363fd36246d7849bc4e",
+      "templateRef": "dev-auth/templates/frontend/DevAuthBanner.tsx.ejs",
+      "generator": "dev-auth",
+      "generatedAt": "2026-12-04T09:43:21.275Z",
+      "size": 1396
+    },
+    "guce-ef-frontend/messages/entities/dev-auth.fr.json": {
+      "sha256": "f7d670312b079722a84c0c57f91e0805731af19ea48d3c29620c7eb519d65611",
+      "templateRef": "dev-auth/templates/frontend/dev-auth-i18n-fr.json.ejs",
+      "generator": "dev-auth",
+      "generatedAt": "2026-12-04T09:43:21.287Z",
+      "size": 287
+    },
+    "guce-ef-frontend/messages/entities/dev-auth.en.json": {
+      "sha256": "c6c12852cf98f09f21112523afdb9cda86e751c6b6ec9399a8276651476339d8",
+      "templateRef": "dev-auth/templates/frontend/dev-auth-i18n-en.json.ejs",
+      "generator": "dev-auth",
+      "generatedAt": "2026-12-04T09:43:21.305Z",
+      "size": 254
+    },
+    "guce-ef-frontend/package.json": {
+      "sha256": "04a559f37341ba37baa4c15a37b06cdba4d084c5aec4b087585d43a38964399d",
+      "templateRef": "client/templates/package.json.ejs",
+      "generator": "client",
+      "generatedAt": "2026-12-04T09:43:21.322Z",
+      "size": 1610
+    },
+    "guce-ef-frontend/next.config.ts": {
+      "sha256": "db023bde03afa2b7211c102de2f928c2e64e21033c3ed92a4f41132e9b9781c4",
+      "templateRef": "client/templates/next.config.ts.ejs",
+      "generator": "client",
+      "generatedAt": "2026-12-04T09:43:21.339Z",
+      "size": 2342
+    },
+    "guce-ef-frontend/tsconfig.json": {
+      "sha256": "65154f5761db722c0deea8214c40ce03677a70122a9f83210b1734b3c1517c12",
+      "templateRef": "client/templates/tsconfig.json.ejs",
+      "generator": "client",
+      "generatedAt": "2026-12-04T09:43:21.353Z",
+      "size": 713
+    },
+    "guce-ef-frontend/.env.example": {
+      "sha256": "fd71b43d24b38ad1b229dd815dfd4087fce3f595890357a9fe18a56fae3558f8",
+      "templateRef": "client/templates/.env.example.ejs",
+      "generator": "client",
+      "generatedAt": "2026-12-04T09:43:21.380Z",
+      "size": 3528
+    },
+    "guce-ef-frontend/next-env.d.ts": {
+      "sha256": "0f70629890b72a0a82e91972cc032c04b658b26c265373cb711cf576bfbf8fcc",
+      "templateRef": null,
+      "generator": "client",
+      "generatedAt": "2026-12-04T09:43:21.389Z",
+      "size": 296
+    },
+    "guce-ef-frontend/vitest.config.ts": {
+      "sha256": "cddcd8807871848d702898992f5c96e44bca0e7cc812cdca6fabc6870db2e726",
+      "templateRef": "client/templates/vitest.config.ts.ejs",
+      "generator": "client",
+      "generatedAt": "2026-12-04T09:43:21.418Z",
+      "size": 947
+    },
+    "guce-ef-frontend/vitest.setup.ts": {
+      "sha256": "4ace5446ddcb73df65819670bcbac23e1cd82643465b0a7d060549e53fab9ee6",
+      "templateRef": "client/templates/vitest.setup.ts.ejs",
+      "generator": "client",
+      "generatedAt": "2026-12-04T09:43:21.435Z",
+      "size": 1250
+    },
+    "guce-ef-frontend/app/layout.tsx": {
+      "sha256": "59ed985e46521e14035725b3242a0100942b5dd0767203643a1707bff9ce51ec",
+      "templateRef": "client/templates/app/layout.tsx.ejs",
+      "generator": "client",
+      "generatedAt": "2026-12-04T09:43:21.449Z",
+      "size": 2084
+    },
+    "guce-ef-frontend/app/page.tsx": {
+      "sha256": "d8d79c80ca7fc0cb7bd3ffa093281a5c7b1ee41d6cd8424198127fe21d1b7243",
+      "templateRef": "client/templates/app/page.tsx.ejs",
+      "generator": "client",
+      "generatedAt": "2026-12-04T09:43:21.466Z",
+      "size": 658
+    },
+    "guce-ef-frontend/app/not-found.tsx": {
+      "sha256": "27d270e8334e12c567cb1eda93264c25d5e7b1d6f19af06f063adfd0b9ee3c74",
+      "templateRef": "client/templates/app/not-found.tsx.ejs",
+      "generator": "client",
+      "generatedAt": "2026-12-04T09:43:21.480Z",
+      "size": 829
+    },
+    "guce-ef-frontend/app/error.tsx": {
+      "sha256": "30487f836390e92fef2611f203dedd7fc9ba36ab8c2fb4a0d20a6775f897836a",
+      "templateRef": "client/templates/app/error.tsx.ejs",
+      "generator": "client",
+      "generatedAt": "2026-12-04T09:43:21.493Z",
+      "size": 1071
+    },
+    "guce-ef-frontend/app/(authenticated)/layout.tsx": {
+      "sha256": "999d3dabed6e2ba9e3ddfe6dfb735e1deaa0233c63318b544bd2162b21fd5acb",
+      "templateRef": "client/templates/app/(authenticated)/layout.tsx.ejs",
+      "generator": "client",
+      "generatedAt": "2026-12-04T09:43:21.507Z",
+      "size": 2585
+    },
+    "guce-ef-frontend/app/(authenticated)/dashboard/page.tsx": {
+      "sha256": "baa9f65a67321d171fa6980c5a0a8919cc58bbe4da6c19bc6df328d701582515",
+      "templateRef": "client/templates/app/(authenticated)/dashboard/page.tsx.ejs",
+      "generator": "client",
+      "generatedAt": "2026-12-04T09:43:21.521Z",
+      "size": 1820
+    },
+    "guce-ef-frontend/app/(authenticated)/forbidden/page.tsx": {
+      "sha256": "2a5dcebdbec7dcd7c2f80e839344f4418c463a7c1fe46e7c9492646372b33ef9",
+      "templateRef": "client/templates/app/(authenticated)/forbidden/page.tsx.ejs",
+      "generator": "client",
+      "generatedAt": "2026-12-04T09:43:21.540Z",
+      "size": 774
+    },
+    "guce-ef-frontend/app/auth/signin/page.tsx": {
+      "sha256": "a80d7583c3ca7798cd35b1c966ab90a4d1e36cdee66e3088ff5596ce8c61e1c3",
+      "templateRef": "client/templates/app/auth/signin/page.tsx.ejs",
+      "generator": "client",
+      "generatedAt": "2026-12-04T09:43:21.560Z",
+      "size": 11228
+    },
+    "guce-ef-frontend/public/auth-globe.svg": {
+      "sha256": "73c4a09b1ca5e2bf04af8e422eb87276b919555b7b77c5f915432ac7dac0e19d",
+      "templateRef": "client/templates/public/auth-globe.svg.ejs",
+      "generator": "client",
+      "generatedAt": "2026-12-04T09:43:21.585Z",
+      "size": 83670
+    },
+    "guce-ef-frontend/lib/api-client.ts": {
+      "sha256": "870b1a9ad35081db84f7beb6067f5a5bd89be196bf2570d7c08e90b0d553b0a2",
+      "templateRef": "client/templates/lib/api-client.ts.ejs",
+      "generator": "client",
+      "generatedAt": "2026-12-04T09:43:21.604Z",
+      "size": 3369
+    },
+    "guce-ef-frontend/lib/api-client-browser.ts": {
+      "sha256": "7c145845bb24fb5fb95df25a00e177c7b180499d8b3894588886d5f775531095",
+      "templateRef": "client/templates/lib/api-client-browser.ts.ejs",
+      "generator": "client",
+      "generatedAt": "2026-12-04T09:43:21.618Z",
+      "size": 2398
+    },
+    "guce-ef-frontend/lib/QueryProvider.tsx": {
+      "sha256": "4f2bf579d1b58cdffdf1158fcd29540de880fe4533fc202a37c572d490b01f62",
+      "templateRef": "client/templates/lib/QueryProvider.tsx.ejs",
+      "generator": "client",
+      "generatedAt": "2026-12-04T09:43:21.632Z",
+      "size": 995
+    },
+    "guce-ef-frontend/lib/NotificationProvider.tsx": {
+      "sha256": "786b641b3b202c0947137d8694a41d0f0baa2ec375c89336f10a05eb1b56ce34",
+      "templateRef": "client/templates/lib/NotificationProvider.tsx.ejs",
+      "generator": "client",
+      "generatedAt": "2026-12-04T09:43:21.644Z",
+      "size": 344
+    },
+    "guce-ef-frontend/lib/i18n/request.ts": {
+      "sha256": "0d265304a86dd7633257d71c6e2a3c4ff01041c2196a834ff3d41cb8d3e2256d",
+      "templateRef": "client/templates/lib/i18n/request.ts.ejs",
+      "generator": "client",
+      "generatedAt": "2026-12-04T09:43:21.659Z",
+      "size": 3097
+    },
+    "guce-ef-frontend/messages/fr.json": {
+      "sha256": "4d59eec3ecfd1f47702f93ad53421b030eaed4f274098508c948daa99f859b1f",
+      "templateRef": "client/templates/messages/fr.json.ejs",
+      "generator": "client",
+      "generatedAt": "2026-12-04T09:43:21.679Z",
+      "size": 7075
+    },
+    "guce-ef-frontend/messages/en.json": {
+      "sha256": "5a32bf3aad59532279f14b2830f725a28e6f330178dbb2aaf077745b6a38430b",
+      "templateRef": "client/templates/messages/en.json.ejs",
+      "generator": "client",
+      "generatedAt": "2026-12-04T09:43:21.703Z",
+      "size": 6389
+    },
+    "guce-ef-frontend/proxy.ts": {
+      "sha256": "d1fb54947cf9bba8a0e3b0c1ee8a9643c3cbe4c7cefcd19f0481273c7b1b59c8",
+      "templateRef": "client/templates/proxy.ts.ejs",
+      "generator": "client",
+      "generatedAt": "2026-12-04T09:43:21.719Z",
+      "size": 3232
+    },
+    "guce-ef-frontend/components/layout/AppLayout.tsx": {
+      "sha256": "739e8e3f13454b915bf3ebbf97d09f1576137f32888baa9d8519c91d3885571b",
+      "templateRef": "client/templates/components/layout/AppLayout.tsx.ejs",
+      "generator": "client",
+      "generatedAt": "2026-12-04T09:43:21.737Z",
+      "size": 3366
+    },
+    "guce-ef-frontend/components/layout/TopHeader.tsx": {
+      "sha256": "3aa83dbe59041eb6d7393affb23622131bbe4eb6912c74126be0eba28ebfed93",
+      "templateRef": "client/templates/components/layout/TopHeader.tsx.ejs",
+      "generator": "client",
+      "generatedAt": "2026-12-04T09:43:21.752Z",
+      "size": 3113
+    },
+    "guce-ef-frontend/components/layout/AppHeader.tsx": {
+      "sha256": "e0d651457ef17708f52e0eb87111b97d3a21493df19cd9473cc5d8c912384939",
+      "templateRef": "client/templates/components/layout/AppHeader.tsx.ejs",
+      "generator": "client",
+      "generatedAt": "2026-12-04T09:43:21.767Z",
+      "size": 7042
+    },
+    "guce-ef-frontend/components/layout/Sidebar.tsx": {
+      "sha256": "0b6a0a8a38a915ef222f9a37069db406cf37ab6e7e3b0e5f041ff351860d984d",
+      "templateRef": "client/templates/components/layout/Sidebar.tsx.ejs",
+      "generator": "entity",
+      "generatedAt": "2026-12-04T10:52:31.367Z",
+      "size": 4414
+    },
+    "guce-ef-frontend/public/logo-guceci.png": {
+      "sha256": "e3f44ef1f0d35c9d1a2a70de0b4d18a34cf064f757880ea000d7a6510cf37691",
+      "templateRef": null,
+      "generator": "client",
+      "generatedAt": "2026-12-04T09:43:21.799Z",
+      "size": 159724
+    },
+    "guce-ef-frontend/public/logo-guceci-dark.png": {
+      "sha256": "512bb363aed04e570dea6a6f27bedffc061dc67a5bf4d6a0961f79a5e7ba05e3",
+      "templateRef": null,
+      "generator": "client",
+      "generatedAt": "2026-12-04T09:43:21.813Z",
+      "size": 161110
+    },
+    "guce-ef-frontend/public/logo-ci.png": {
+      "sha256": "b966cd8356feb98a48c4f49b7fc27e1b9b49c74112e3eb66ffc9d3f4f0a2e2dc",
+      "templateRef": null,
+      "generator": "client",
+      "generatedAt": "2026-12-04T09:43:21.838Z",
+      "size": 735825
+    },
+    "guce-ef-frontend/public/logo-ci-dark.png": {
+      "sha256": "f7250360851f66bde29cde71fd8a8c8b1583ed2ae4ca2a5472aa95070b528664",
+      "templateRef": null,
+      "generator": "client",
+      "generatedAt": "2026-12-04T09:43:21.865Z",
+      "size": 724837
+    },
+    "guce-ef-frontend/components/layout/LocaleSwitcher.tsx": {
+      "sha256": "fabb2090adb0ae6b7f436baa2aaa719e6b9425439c4e8ecb71a57c904798d3d8",
+      "templateRef": "client/templates/components/layout/LocaleSwitcher.tsx.ejs",
+      "generator": "client",
+      "generatedAt": "2026-12-04T09:43:21.879Z",
+      "size": 1263
+    },
+    "guce-ef-frontend/components/layout/LocaleSwitcher.test.tsx": {
+      "sha256": "594fc0279b378201dc02b980dc8165642e47393b36368725f84fc758f2b5c71f",
+      "templateRef": "client/templates/components/layout/LocaleSwitcher.test.tsx.ejs",
+      "generator": "client",
+      "generatedAt": "2026-12-04T09:43:21.894Z",
+      "size": 2203
+    },
+    "guce-ef-frontend/lib/i18n/use-t.ts": {
+      "sha256": "2c333dc5b5266ffeb4898cb9adfc04ad370d232c3af3e98655a38fdce6b3a2d2",
+      "templateRef": "client/templates/lib/i18n/use-t.ts.ejs",
+      "generator": "client",
+      "generatedAt": "2026-12-04T09:43:21.906Z",
+      "size": 2201
+    },
+    "guce-ef-frontend/hooks/useAuth.ts": {
+      "sha256": "3a15be73632a3ea5d3fd497286c1850c7f6666ebc3e3cd56227dcb171c253627",
+      "templateRef": "client/templates/hooks/useAuth.ts.ejs",
+      "generator": "client",
+      "generatedAt": "2026-12-04T09:43:21.920Z",
+      "size": 3464
+    },
+    "guce-ef-frontend/hooks/useProfileInfo.ts": {
+      "sha256": "bfe01b11224b6cd1636207b862a15f1f7db0213114ccd48130edfb6c79be3dda",
+      "templateRef": "client/templates/hooks/useProfileInfo.ts.ejs",
+      "generator": "client",
+      "generatedAt": "2026-12-04T09:43:21.933Z",
+      "size": 1562
+    },
+    "guce-ef-frontend/hooks/index.ts": {
+      "sha256": "937921cf814d3b269bfabf242a61f39cd99cf916036a54186cd23ba44567bf42",
+      "templateRef": "client/templates/hooks/index.ts.ejs",
+      "generator": "client",
+      "generatedAt": "2026-12-04T09:43:21.945Z",
+      "size": 1534
+    },
+    "guce-ef-frontend/lib/api-client-browser.test.ts": {
+      "sha256": "7d97cafefde79eb1fd57d5f88eb6f425ce7bef2e3709355d5c81019a0419b5cb",
+      "templateRef": "client/templates/lib/api-client-browser.test.ts.ejs",
+      "generator": "client",
+      "generatedAt": "2026-12-04T09:43:21.961Z",
+      "size": 1565
+    },
+    "guce-ef-frontend/components/common/index.ts": {
+      "sha256": "3c003d12b621cc276fca792f1b72b5b00f3e60ae9d7029d40c0d6ac077e2fd27",
+      "templateRef": "client/templates/components/common/index.ts.ejs",
+      "generator": "client",
+      "generatedAt": "2026-12-04T09:43:21.976Z",
+      "size": 1476
+    },
+    "guce-ef-backend/src/main/groovy/ci/guce/app/guceef/monitoring/MonitoringMetricsAssembler.groovy": {
+      "sha256": "b70c846ba0a4fdf58d2a24b07d50f680b6e46b8be34ae375dd82b61adce21178",
+      "templateRef": "monitoring/templates/MonitoringMetricsAssembler.groovy.ejs",
+      "generator": "monitoring",
+      "generatedAt": "2026-12-04T09:43:21.999Z",
+      "size": 10093
+    },
+    "guce-ef-backend/src/main/groovy/ci/guce/app/guceef/monitoring/MonitoringController.groovy": {
+      "sha256": "8e01c517f76ca158556d78bd79d18ca6180973a6e94712c59090391cba5bd489",
+      "templateRef": "monitoring/templates/MonitoringController.groovy.ejs",
+      "generator": "monitoring",
+      "generatedAt": "2026-12-04T09:43:22.014Z",
+      "size": 2347
+    },
+    "guce-ef-frontend/app/(authenticated)/monitoring/page.tsx": {
+      "sha256": "d5d8a385cb0e9f8ee7225626fe35f8d9ba654c745a6f4e466ca80ce162b8cc14",
+      "templateRef": "monitoring/templates/frontend/monitoring-page.tsx.ejs",
+      "generator": "monitoring",
+      "generatedAt": "2026-12-04T09:43:22.035Z",
+      "size": 391
+    },
+    "guce-ef-frontend/components/monitoring/MonitoringDashboard.tsx": {
+      "sha256": "3f02c8a5adeb1c56a86468049622288aad0b2a7a207d63021992213124fbbbc0",
+      "templateRef": "monitoring/templates/frontend/MonitoringDashboard.tsx.ejs",
+      "generator": "monitoring",
+      "generatedAt": "2026-12-04T09:43:22.057Z",
+      "size": 4087
+    },
+    "guce-ef-frontend/components/monitoring/JvmMetricsSection.tsx": {
+      "sha256": "219dd13e066615450e50baa4a304e803d221aaba7943f46e97e4565f7b04aa40",
+      "templateRef": "monitoring/templates/frontend/JvmMetricsSection.tsx.ejs",
+      "generator": "monitoring",
+      "generatedAt": "2026-12-04T09:43:22.076Z",
+      "size": 3942
+    },
+    "guce-ef-frontend/components/monitoring/SystemSection.tsx": {
+      "sha256": "dbb6b31edf9bed7c7d0ca4d34a2e2e0af318e74de271130dff0cd49f751e2c86",
+      "templateRef": "monitoring/templates/frontend/SystemSection.tsx.ejs",
+      "generator": "monitoring",
+      "generatedAt": "2026-12-04T09:43:22.093Z",
+      "size": 2949
+    },
+    "guce-ef-frontend/components/monitoring/GcSection.tsx": {
+      "sha256": "188c39672e11d547f12b7344e8c200a926ce03d0e89eb4046091598b9df13b31",
+      "templateRef": "monitoring/templates/frontend/GcSection.tsx.ejs",
+      "generator": "monitoring",
+      "generatedAt": "2026-12-04T09:43:22.112Z",
+      "size": 3487
+    },
+    "guce-ef-frontend/components/monitoring/HttpRequestsSection.tsx": {
+      "sha256": "ed0efe6dd65b3bc856dc9599ecc42db8ccc1a1bd9845b2d238660cbf02708e7e",
+      "templateRef": "monitoring/templates/frontend/HttpRequestsSection.tsx.ejs",
+      "generator": "monitoring",
+      "generatedAt": "2026-12-04T09:43:22.135Z",
+      "size": 3454
+    },
+    "guce-ef-frontend/components/monitoring/CacheSection.tsx": {
+      "sha256": "292ff4986c36a1fedcae72d5f5186bfec7be771fa80f5d2a5ecdc5c2cbe61622",
+      "templateRef": "monitoring/templates/frontend/CacheSection.tsx.ejs",
+      "generator": "monitoring",
+      "generatedAt": "2026-12-04T09:43:22.160Z",
+      "size": 2834
+    },
+    "guce-ef-frontend/lib/api/monitoring.ts": {
+      "sha256": "1a94078a6b17936e8e277ce6b61a2d7aa5ff81fbc1058733e18859ac41aa7a6b",
+      "templateRef": "monitoring/templates/frontend/monitoring.api.ts.ejs",
+      "generator": "monitoring",
+      "generatedAt": "2026-12-04T09:43:22.178Z",
+      "size": 1948
+    },
+    "guce-ef-frontend/lib/queries/monitoringQueries.ts": {
+      "sha256": "1ec7239e86de62d3bc4b673dec5d3b4e0234cf95cc4111e42695acdb10925854",
+      "templateRef": "monitoring/templates/frontend/monitoring.queries.ts.ejs",
+      "generator": "monitoring",
+      "generatedAt": "2026-12-04T09:43:22.194Z",
+      "size": 770
+    },
+    "guce-ef-frontend/messages/entities/monitoring.fr.json": {
+      "sha256": "95c071d7d558a9c7a496dae3e07da203597a0d4404ac0bb5c0892ed73051ee25",
+      "templateRef": "monitoring/templates/frontend/monitoring-i18n-fr.json.ejs",
+      "generator": "monitoring",
+      "generatedAt": "2026-12-04T09:43:22.211Z",
+      "size": 1503
+    },
+    "docker-compose.yml": {
+      "sha256": "6b9ba0f044af83adfc633c4733d211cc82185843ee8ff85ca6db630cd60ee419",
+      "templateRef": "docker/templates/docker-compose.yml.ejs",
+      "generator": "docker",
+      "generatedAt": "2026-12-04T09:43:22.240Z",
+      "size": 3785
+    },
+    "guce-ef-backend/Dockerfile": {
+      "sha256": "0567d8beaf98caadb6aee8c7c6bfca2acd4f555c364b5d3909ae2e08d1612a35",
+      "templateRef": "docker/templates/Dockerfile-backend.ejs",
+      "generator": "docker",
+      "generatedAt": "2026-12-04T09:43:22.264Z",
+      "size": 2182
+    },
+    "guce-ef-frontend/Dockerfile": {
+      "sha256": "6e7fd7009b48adbcdd5a9e9c2f9b16a0084a6393b79588e69180ca58779e1857",
+      "templateRef": "docker/templates/Dockerfile-frontend.ejs",
+      "generator": "docker",
+      "generatedAt": "2026-12-04T09:43:22.297Z",
+      "size": 3360
+    },
+    ".dockerignore": {
+      "sha256": "60a2f26d0195b09240978a917c6c03720315b6330ec53435435adb00209418b0",
+      "templateRef": "docker/templates/dockerignore-frontend.ejs",
+      "generator": "docker",
+      "generatedAt": "2026-12-04T09:43:22.316Z",
+      "size": 1645
+    },
+    "guce-ef-backend/src/main/groovy/ci/guce/app/guceef/dto/projection/full/FullExchangeProjection.groovy": {
+      "sha256": "91d4c369e05fc98a48c2bfec62ae876f4860f48da6bb3299a25321f4bc2ff235",
+      "templateRef": "entity-server/templates/FullProjection.groovy.ejs",
+      "generator": "entity-server",
+      "generatedAt": "2026-12-04T10:52:31.498Z",
+      "size": 897
+    },
+    "guce-ef-backend/src/main/groovy/ci/guce/app/guceef/dto/projection/search/SearchExchangeProjection.groovy": {
+      "sha256": "aca1452b61cfddaffd6228183d8e35e25d3ccc6c4a94af78c5e957401a3d34b5",
+      "templateRef": "entity-server/templates/SearchProjection.groovy.ejs",
+      "generator": "entity-server",
+      "generatedAt": "2026-12-04T10:52:31.516Z",
+      "size": 733
+    },
+    "guce-ef-backend/src/main/groovy/ci/guce/app/guceef/dto/mapper/ExchangeMapper.groovy": {
+      "sha256": "125b0dda7d9ce8ce7f673691fefbdc6ade31cf6b8cadd9e8081ba14747a362df",
+      "templateRef": "entity-server/templates/Mapper.groovy.ejs",
+      "generator": "entity-server",
+      "generatedAt": "2026-12-04T10:52:31.545Z",
+      "size": 17196
+    },
+    "guce-ef-backend/src/main/groovy/ci/guce/app/guceef/dto/request/ExchangeRequest.groovy": {
+      "sha256": "a54d34057fa861efd354e531c6d809feda16bdb0822c7b5c2c0e8aab5936aac9",
+      "templateRef": "entity-server/templates/Request.groovy.ejs",
+      "generator": "entity-server",
+      "generatedAt": "2026-12-04T10:52:31.581Z",
+      "size": 11019
+    },
+    "guce-ef-backend/src/main/groovy/ci/guce/app/guceef/service/ExchangeService.groovy": {
+      "sha256": "a83a0c6e98b0ed99d5d01f26d0d0dfdd7c1dbd594f1be23810de0aab24f89700",
+      "templateRef": "entity-server/templates/Service.groovy.ejs",
+      "generator": "entity-server",
+      "generatedAt": "2026-12-04T10:52:31.622Z",
+      "size": 5396
+    },
+    "guce-ef-backend/src/main/groovy/ci/guce/app/guceef/controller/ExchangeController.groovy": {
+      "sha256": "52692eed940d77d963b57e4cb2609299c708633393afaabc5c5a7220b4ccbcb2",
+      "templateRef": "entity-server/templates/Controller.groovy.ejs",
+      "generator": "entity-server",
+      "generatedAt": "2026-12-04T10:52:31.644Z",
+      "size": 5537
+    },
+    "guce-ef-backend/src/test/groovy/ci/guce/app/guceef/service/ExchangeServiceSpec.groovy": {
+      "sha256": "cad8af84bb74a67dfd505c7c8d4a95b8632140d178d6e8613a5162a3227eda66",
+      "templateRef": "entity-server/templates/ServiceSpec.groovy.ejs",
+      "generator": "entity-server",
+      "generatedAt": "2026-12-04T10:52:31.666Z",
+      "size": 3171
+    },
+    "guce-ef-backend/src/test/groovy/ci/guce/app/guceef/controller/ExchangeControllerSpec.groovy": {
+      "sha256": "4d03221c6c81f1a4f4d549b3e72216836cb2a30c72f422d324667208a132a981",
+      "templateRef": "entity-server/templates/ControllerSpec.groovy.ejs",
+      "generator": "entity-server",
+      "generatedAt": "2026-12-04T10:52:31.685Z",
+      "size": 4181
+    },
+    "guce-ef-backend/src/test/groovy/ci/guce/app/guceef/dto/mapper/ExchangeMapperSpec.groovy": {
+      "sha256": "8f6e8d796101de7ba13afb4fc1ff9fd18cf42bd9cc1f60f5a8296f9bf518fd19",
+      "templateRef": "entity-server/templates/MapperSpec.groovy.ejs",
+      "generator": "entity-server",
+      "generatedAt": "2026-12-04T10:52:31.696Z",
+      "size": 17143
+    },
+    "guce-ef-frontend/components/exchange/ExchangeListPage.tsx": {
+      "sha256": "9b796bcdd2111316f6f671f7ee889c232e5eeb57d344f15ffa160ce3c1e4529f",
+      "templateRef": "entity-client/templates/EntityListPage.tsx.ejs",
+      "generator": "entity-client",
+      "generatedAt": "2026-12-04T10:52:31.750Z",
+      "size": 87217
+    },
+    "guce-ef-frontend/components/exchange/ExchangeFormPage.tsx": {
+      "sha256": "8f7d01e77ee711440427706ab3749b3c04e9b42048955aefe1d1d4aa5d71273a",
+      "templateRef": "entity-client/templates/EntityFormPage.tsx.ejs",
+      "generator": "entity-client",
+      "generatedAt": "2026-12-04T10:52:31.820Z",
+      "size": 126729
+    },
+    "guce-ef-frontend/components/exchange/ExchangeDetailPage.tsx": {
+      "sha256": "d99593a48c4141847e434921f6e3694e0409c65b1f8d48f18c617a23cb811b62",
+      "templateRef": "entity-client/templates/EntityDetailPage.tsx.ejs",
+      "generator": "entity-client",
+      "generatedAt": "2026-12-04T10:52:31.866Z",
+      "size": 26910
+    },
+    "guce-ef-frontend/components/exchange/ExchangeListPage.test.tsx": {
+      "sha256": "81ad320b83c04094ec1266563d84f7237eae4ec292d2ae63cc3a69bd2f83e2c0",
+      "templateRef": "entity-client/templates/EntityListPage.test.tsx.ejs",
+      "generator": "entity-client",
+      "generatedAt": "2026-12-04T10:52:31.885Z",
+      "size": 1894
+    },
+    "guce-ef-frontend/components/exchange/ExchangeFormPage.test.tsx": {
+      "sha256": "fc847e0568360b971e986374bb9c7658ae28d2fc9136a350cd70d12febbb9158",
+      "templateRef": "entity-client/templates/EntityFormPage.test.tsx.ejs",
+      "generator": "entity-client",
+      "generatedAt": "2026-12-04T10:52:31.894Z",
+      "size": 1763
+    },
+    "guce-ef-frontend/app/(authenticated)/exchanges/page.tsx": {
+      "sha256": "05f5c860b00ffd6a500fe930dad8ec16e3ce57f20521db97fc246df38b572f74",
+      "templateRef": null,
+      "generator": "entity-client",
+      "generatedAt": "2026-12-04T10:52:31.899Z",
+      "size": 142
+    },
+    "guce-ef-frontend/app/(authenticated)/exchanges/new/page.tsx": {
+      "sha256": "bd64862b679b41116f736ffd74d223bcfa3e2b242da26791676706f2586eebd1",
+      "templateRef": null,
+      "generator": "entity-client",
+      "generatedAt": "2026-12-04T10:52:31.902Z",
+      "size": 142
+    },
+    "guce-ef-frontend/app/(authenticated)/exchanges/[id]/page.tsx": {
+      "sha256": "6611184f943a53b7fb569802992a4d58998f99e5a8028f0ae128d35c57cbf8b0",
+      "templateRef": null,
+      "generator": "entity-client",
+      "generatedAt": "2026-12-04T10:52:31.905Z",
+      "size": 144
+    },
+    "guce-ef-frontend/app/(authenticated)/exchanges/[id]/edit/page.tsx": {
+      "sha256": "bd64862b679b41116f736ffd74d223bcfa3e2b242da26791676706f2586eebd1",
+      "templateRef": null,
+      "generator": "entity-client",
+      "generatedAt": "2026-12-04T10:52:31.909Z",
+      "size": 142
+    },
+    "guce-ef-frontend/lib/types/exchange.ts": {
+      "sha256": "e0ed9b3554ae0eddc08a165a77a30eafeaa346ccfa545b83aada06421d25d927",
+      "templateRef": "entity-client/templates/EntityTypes.ts.ejs",
+      "generator": "entity-client",
+      "generatedAt": "2026-12-04T10:52:31.934Z",
+      "size": 10258
+    },
+    "guce-ef-frontend/hooks/use-exchange.ts": {
+      "sha256": "e73cec9eda51b357e05e96e5f175aa01fca21f36558c868863d7143a30140ad9",
+      "templateRef": "entity-client/templates/useEntity.ts.ejs",
+      "generator": "entity-client",
+      "generatedAt": "2026-12-04T10:52:31.954Z",
+      "size": 6649
+    },
+    "guce-ef-frontend/messages/entities/exchange.fr.json": {
+      "sha256": "7fe8ed83410afc7ed879725afc392619980ab8c993f8acc759bd8ae6717c5760",
+      "templateRef": "entity-client/templates/i18n-fr.json.ejs",
+      "generator": "entity-client",
+      "generatedAt": "2026-12-04T10:52:32.003Z",
+      "size": 6203
+    },
+    "guce-ef-frontend/messages/entities/exchange.en.json": {
+      "sha256": "57acbeb78cc031b76cb8e4ec992d242a1ea02103084e371ed603f19d79ca5794",
+      "templateRef": "entity-client/templates/i18n-en.json.ejs",
+      "generator": "entity-client",
+      "generatedAt": "2026-12-04T10:52:32.036Z",
+      "size": 6135
+    },
+    "guce-ef-backend/src/main/resources/db/changelog/db.changelog-master.yaml": {
+      "sha256": "4b277c8b93523be154e544713f9e32ce88004230e8a04cd63e448b21bea5d25b",
+      "templateRef": null,
+      "generator": "liquibase",
+      "generatedAt": "2026-12-04T10:52:32.076Z",
+      "size": 1593
+    },
+    "guce-ef-backend/src/main/resources/db/changelog/20261204105231_added_entity_Exchange.yaml": {
+      "sha256": "662a97ff161536ad44b7e0c3d2d34739fa3ffd8411b6208cebfc312364ee3b58",
+      "templateRef": "liquibase/templates/added_entity.yaml.ejs",
+      "generator": "liquibase",
+      "generatedAt": "2026-12-04T10:52:32.097Z",
+      "size": 123461
+    }
+  }
+}
